@@ -1,0 +1,11 @@
+.gradle/
+**/build/
+local.properties
+*.jks
+*.keystore
+*.apk
+*.aab
+.env
+
+# Locally generated native library; not for source publication
+/native/app/libs/*.aar

@@ -1,0 +1,25 @@
+/* Optional shared styling for first-party PWAs. Never injected into public sites. */
+[data-ronin-theme] {
+  color-scheme: dark;
+  --ronin-bg: #09090b;
+  --ronin-surface: #19191d;
+  --ronin-border: #5b5b62;
+  --ronin-ink: #f3f2ef;
+  --ronin-muted: #c3c3c9;
+  --ronin-radius: 20px;
+  --ronin-pad: clamp(16px, 4vw, 24px);
+  background: var(--ronin-bg);
+  color: var(--ronin-ink);
+  font-family: system-ui, sans-serif;
+}
+[data-ronin-theme] .ronin-panel,
+[data-ronin-theme] .ronin-control {
+  color: var(--ronin-ink);
+  background: var(--ronin-surface);
+  border: 1px solid var(--ronin-border);
+  border-radius: var(--ronin-radius);
+  padding: var(--ronin-pad);
+}
+[data-ronin-theme] .ronin-control { min-width: 44px; min-height: 44px; }
+[data-ronin-theme] .ronin-control:focus-visible { outline: 2px solid var(--ronin-ink); outline-offset: 3px; }
+[data-ronin-theme] .ronin-muted { color: var(--ronin-muted); }

@@ -1,0 +1,18 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" tools:node="remove"/>
+    <application android:label="Ronin Orb Preview" tools:replace="android:label">
+        <activity android:name="org.ronininc.kingmaker.pixel.AssistantActivity" android:label="Ronin Orb Preview"
+                  android:exported="true" android:launchMode="singleTop" android:windowSoftInputMode="adjustResize" tools:node="replace">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="org.ronininc.kingmaker.pixel.HomeActivity" tools:node="remove"/>
+        <activity android:name="org.ronininc.kingmaker.pixel.PinShortcutActivity" tools:node="remove"/>
+        <service android:name="org.ronininc.kingmaker.pixel.PixelVoiceService" tools:node="remove"/>
+        <service android:name="org.ronininc.kingmaker.pixel.PixelSessionService" tools:node="remove"/>
+        <service android:name="org.ronininc.kingmaker.pixel.OrbNotifications$Listener" tools:node="remove"/>
+        <service android:name="org.ronininc.kingmaker.pixel.RestingWallpaper" tools:node="remove"/>
+    </application>
+</manifest>

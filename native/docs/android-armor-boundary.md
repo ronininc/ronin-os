@@ -1,0 +1,14 @@
+# Android Scripture Armor boundary
+
+Current Pixel build: Android security controls, private app storage, existing HTTPS-only Kingmaker transport and signed app updates remain in place. Scripture Armor is for the separately built Android adapter; do not label the app, tunnel, or device as Armor-protected until that adapter has an enforcement receipt.
+
+- The production Armor README describes its supported macOS distribution and daemon. Do not bundle those binaries, desktop firewall commands, signing material, or paid modules in the free Pixel APK. An Android API or shared core must be version-pinned and cleared for redistribution.
+- The Pixel's Linux Terminal runs inside a Debian VM managed by Android. If the owner enables it on a supported build, limit the tooling pilot to manually selected test files inside the VM. Keep the VM optional. No Android app-data access, packet capture, or security changes outside the VM. Do not expose a command bridge to the local model.
+- For a native port, start with APK-owned files and explicitly selected content. Keep Android-wide enforcement separate. A user-consented VPN is an Android networking boundary, not a whole-device scanner, and must not replace the user's mesh VPN without a tested, explicit design. Validate protection on both sides before advertising PQC.
+- Acceptance: on a physical Pixel, prove detection of an altered synthetic file, denial of out-of-scope paths, an owner-visible receipt with version/time/scope, and no active claims when the adapter or verifier is absent. Leave production and unrelated VPNs unchanged.
+
+## Separate offline reporting and encrypted DNS
+
+- For the first offline test, keep cellular enabled and disconnect only the synthetic Studio route. Give the phone a harmless, owner-selected fixture, get a local report with observed evidence and limitations, and confirm no upload. A Linux Terminal workbench can remain an optional, manually enabled second layer for trusted defensive tools against artifacts the user is authorized to inspect. Do not let web content, reports, or model output dispatch tools against live targets.
+- Android Private DNS configures a resolver; it doesn't prove a post-quantum key exchange, protect other app traffic, or make DNSSEC post-quantum. Treat DNS filtering and connection cryptography as separate checks.
+- For a required hybrid DNS channel, both the actual phone client and resolver must negotiate TLS 1.3 with X25519MLKEM768 or another explicitly approved hybrid group. Verify endpoint identity and the negotiated group with an isolated test profile, and verify a conventional-only resolver is rejected rather than silently accepted. Never infer negotiation from the configured hostname, a desktop probe, or supported-group lists. Until there's a phone-side receipt, show “PQC DNS not verified.” Keep existing network and mesh DNS policy unchanged while testing.
