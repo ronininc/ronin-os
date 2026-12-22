@@ -144,9 +144,24 @@ public final class MainActivity extends Activity {
    if(info!=null&&widgetHost!=null){
      try{AppWidgetHostView v=widgetHost.createView(this,id,info);panel.addView(v,new LinearLayout.LayoutParams(-1,0,1));v.addOnLayoutChangeListener((w,l,t,r,b,ol,ot,or,ob)->{if(r-l!=or-ol||b-t!=ob-ot){float den=getResources().getDisplayMetrics().density;int width=Math.max(1,Math.round((r-l)/den)),height=Math.max(1,Math.round((b-t)/den));v.updateAppWidgetSize(null,width,height,width,height);}});return panel;}catch(RuntimeException ignored){}
    }
-   TextView empty=text("No project feed connected",16,SILVER);empty.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);panel.addView(empty,new LinearLayout.LayoutParams(-1,0,1));
-   TextView detail=text("Select an installed status widget",12,MUTED);detail.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);panel.addView(detail,new LinearLayout.LayoutParams(-1,dp(24)));
+   LinearLayout disconnected=horizontal();
+   MissionGlyph glyph=new MissionGlyph(this);disconnected.addView(glyph,new LinearLayout.LayoutParams(dp(88),-1));
+   LinearLayout copy=vertical();copy.setGravity(Gravity.CENTER_VERTICAL);TextView empty=text("No project feed",15,SILVER);empty.setGravity(Gravity.START);copy.addView(empty);
+   TextView detail=text("Not connected · progress —%",12,MUTED);detail.setGravity(Gravity.START);copy.addView(detail);disconnected.addView(copy,new LinearLayout.LayoutParams(0,-1,1));panel.addView(disconnected,new LinearLayout.LayoutParams(-1,0,1));
    return panel;
+ }
+  private View nodeStats(){
+   LinearLayout row=horizontal();
+   String[] labels={"CAPACITY","RAM USED","SYSTEM LOAD"};
+   for(String name:labels){
+     LinearLayout card=vertical();card.setGravity(Gravity.CENTER);card.setPadding(dp(4),dp(5),dp(4),dp(5));card.setBackground(favoriteSurface(false));
+     TextView title=text(name,10,MUTED);title.setSingleLine(true);card.addView(title,new LinearLayout.LayoutParams(-1,dp(18)));
+     TextView value=text("—",23,SILVER);card.addView(value,new LinearLayout.LayoutParams(-1,0,1));
+     TextView state=text("No node feed",10,MUTED);state.setSingleLine(true);card.addView(state,new LinearLayout.LayoutParams(-1,dp(17)));
+     card.setContentDescription(name+": home node telemetry not connected");
+     LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-1,1);lp.setMargins(dp(5),dp(3),dp(5),dp(3));row.addView(card,lp);
+   }
+   return row;
  }
  private View favoritesPage(){
    LinearLayout screen=vertical();screen.setPadding(dp(10),dp(12),dp(10),dp(8));
@@ -156,6 +171,7 @@ public final class MainActivity extends Activity {
    TextView edit=button("Edit",()->editFavorites());edit.setContentDescription("Edit favorites");
    header.addView(edit,new LinearLayout.LayoutParams(dp(74),dp(44)));screen.addView(header);
    LinearLayout.LayoutParams statusLp=new LinearLayout.LayoutParams(-1,0,1.15f);statusLp.setMargins(dp(5),dp(5),dp(5),dp(5));screen.addView(missionStatus(),statusLp);
+   screen.addView(nodeStats(),new LinearLayout.LayoutParams(-1,dp(80)));
    java.util.List<String> chosen=Favorites.get(this,apps);
    for(int r=0;r<3;r++){
      LinearLayout row=horizontal();screen.addView(row,new LinearLayout.LayoutParams(-1,0,1));

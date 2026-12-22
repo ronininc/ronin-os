@@ -1,8 +1,9 @@
-Ronin Home 1.9 candidate
-Source: bce6ffdb9b3480846103e0dd1d81c3c602e963f0
-SHA256: beebd8aef1a34df345d906e6a01586e54c873d60df634bed1485aed1d8df39e0
+Ronin Home 1.10 candidate
+Source: d07098b8973e6e99fa1ea14321d4469caad81b13
+SHA256: 91d860c383e2d09949a9d9c5cffd6daa343b2a4d05a11c3fcbf07eb04201f1f6
 Signer SHA256: b726bd9e477301e21f080d2085201b05e25c7ef169a0f340e7508fe1276204ba (same as 1.8)
 PASS: Java Android 35 compile, D8, resource packaging, v3 signing, 48 local checks.
 Requested permissions: VIBRATE only.
-Mission Command on page 0; existing app pages follow; optional local favorites and native widget picker.
+Mission Command on first page; existing app pages follow; native widget selection optional.
+Memory capacity/RAM/load cards disconnected until a real node feed is available.
 No project feed connected. No live Pixel or emulator test for this candidate yet.
