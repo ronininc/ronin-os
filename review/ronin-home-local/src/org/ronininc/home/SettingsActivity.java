@@ -1,0 +1,65 @@
+package org.ronininc.home;
+import android.app.*;
+import android.content.*;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.*;
+import android.os.Bundle;
+import android.provider.Settings;
+import android.view.*;
+import android.widget.*;
+
+public final class SettingsActivity extends Activity {
+ private LinearLayout body,section;
+ private static final int SILVER=0xffe5e5e5, MUTED=0xffa9a9a9;
+ private int dp(float n){return Math.round(n*getResources().getDisplayMetrics().density);}
+ @Override public void onCreate(Bundle b){super.onCreate(b);render();}
+ @Override protected void onResume(){super.onResume();render();}
+ private GradientDrawable shape(int top,int bottom,int edge,int radius){GradientDrawable d=new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{top,bottom});d.setCornerRadius(dp(radius));d.setStroke(dp(1),edge);return d;}
+ private TextView text(String s,int size,int color){TextView t=new TextView(this);t.setText(s);t.setTextSize(size);t.setTextColor(color);return t;}
+ private void render(){
+   LinearLayout root=new LinearLayout(this);root.setOrientation(1);root.setBackgroundColor(0xff080808);
+   root.setOnApplyWindowInsetsListener((v,in)->{android.graphics.Insets i=in.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());v.setPadding(dp(20)+i.left,dp(12)+i.top,dp(20)+i.right,dp(12)+i.bottom);return in;});
+   ScrollView scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.setVerticalScrollBarEnabled(false);body=new LinearLayout(this);body.setOrientation(1);scroll.addView(body);root.addView(scroll,new LinearLayout.LayoutParams(-1,-1));setContentView(root);root.requestApplyInsets();
+   TextView back=text("‹  Home",16,MUTED);back.setPadding(0,dp(10),0,dp(12));back.setOnClickListener(v->{Haptics.tap(v,false);finish();});body.addView(back);
+   TextView brand=text("R O N I N",13,MUTED);body.addView(brand);
+   TextView title=text("Settings",38,SILVER);title.setTypeface(Typeface.create("sans-serif-light",0));body.addView(title);
+   group("HOME & APPEARANCE");
+   android.content.SharedPreferences appearance=getSharedPreferences("appearance",0);
+   row("App grid",appearance.getInt("columns",4)+" columns",()->choose("App grid","columns",new String[]{"3 columns","4 columns","5 columns"},new int[]{3,4,5},4));
+   row("Icon size",appearance.getInt("iconSize",56)+" dp",()->choose("Icon size","iconSize",new String[]{"Compact","Balanced","Large"},new int[]{46,56,64},56));
+   row("App labels",appearance.getBoolean("labels",true)?"Visible":"Hidden",()->{appearance.edit().putBoolean("labels",!appearance.getBoolean("labels",true)).apply();render();});
+   row("Keyboard colors",appearance.getBoolean("silverKeys",false)?"Silver keys · black text":"Obsidian keys · silver text",()->new AlertDialog.Builder(this).setTitle("Keyboard colors").setSingleChoiceItems(new String[]{"Obsidian / silver","Silver / obsidian"},appearance.getBoolean("silverKeys",false)?1:0,(d,i)->{appearance.edit().putBoolean("silverKeys",i==1).apply();d.dismiss();render();}).setNegativeButton("Cancel",null).show());
+   row("Default Home",HomeRole.held(this)?"Ronin Home is active":"Choose Ronin as your Android launcher",()->HomeRole.request(this));
+   row("Wallpaper","Use Android’s wallpaper picker",()->open(new Intent(Intent.ACTION_SET_WALLPAPER)));
+   row("App arrangement","Reset only the Ronin app layout",()->new AlertDialog.Builder(this).setTitle("Reset app arrangement?").setNegativeButton("Cancel",null).setPositiveButton("Reset",(d,w)->{getSharedPreferences("MainActivity",0).edit().remove("order").apply();Toast.makeText(this,"Arrangement reset",Toast.LENGTH_SHORT).show();}).show());
+   group("TOUCH & HAPTICS");
+   row("Touch feedback",Haptics.enabled(this)?"On · short vibration":"Off",()->{getSharedPreferences("appearance",0).edit().putBoolean("haptics",!Haptics.enabled(this)).apply();render();});
+   row("Test vibration","Feel a short touch pulse",()->Toast.makeText(this,Haptics.test(this),Toast.LENGTH_LONG).show());
+   row("System vibration settings","Adjust Android touch vibration intensity",()->open(new Intent(Settings.ACTION_SOUND_SETTINGS)));
+   group("KEYBOARD");
+   row("Enable Ronin Keyboard","Open Android’s keyboard settings",()->open(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)));
+   row("Choose keyboard","Select Ronin Keyboard as your system input method",()->{android.view.inputmethod.InputMethodManager im=getSystemService(android.view.inputmethod.InputMethodManager.class);if(im!=null)im.showInputMethodPicker();});
+   row("Choose a GIF","Select an image from Android’s file picker",()->open(new Intent(this,org.ronininc.input.GifPickerActivity.class)));
+   group("ANDROID DEVICE SETTINGS");
+   row("All Android settings","Open the real device settings",()->open(new Intent(Settings.ACTION_SETTINGS)));
+   row("Device security","Android lock screen and device protection",()->open(new Intent(Settings.ACTION_SECURITY_SETTINGS)));
+   row("Network & VPN","Android VPN and always-on options",()->open(new Intent(Settings.ACTION_VPN_SETTINGS)));
+   row("Private DNS","Open Android network settings",()->open(new Intent(Settings.ACTION_WIRELESS_SETTINGS)));
+   row("System updates","Android security and platform updates",()->open(new Intent("android.settings.SYSTEM_UPDATE_SETTINGS")));
+   row("Protection status","Local operation · vibration only",()->new AlertDialog.Builder(this).setTitle("Protection status").setMessage("Ronin Home requests only vibration permission, not network, microphone, camera, notification, accessibility or device-admin permissions. Android retains verified boot and its app sandbox. No Android-compatible Scripture Armor PQC or firewall implementation is bundled.").setPositiveButton("Close",null).show());
+   group("ABOUT");row("Ronin Home","1.6 · native Android launcher",()->new AlertDialog.Builder(this).setTitle("Ronin Home 1.6").setMessage("Runs locally. No orb, no account, no Studio link. Selected emoji art: Microsoft Fluent Emoji (MIT); Unicode fallback for other emoji.").setPositiveButton("Close",null).show());
+ }
+ private void group(String label){TextView t=text(label,12,MUTED);t.setTypeface(Typeface.create("sans-serif-medium",0));t.setPadding(dp(10),dp(24),0,dp(10));body.addView(t);section=new LinearLayout(this);section.setOrientation(1);section.setBackground(shape(0xff202020,0xff151515,0xff333333,22));section.setClipToOutline(true);body.addView(section);}
+ private void choose(String title,String key,String[] options,int[] values,int fallback){
+  android.content.SharedPreferences p=getSharedPreferences("appearance",0);int selected=0;for(int i=0;i<values.length;i++)if(values[i]==p.getInt(key,fallback))selected=i;
+  new AlertDialog.Builder(this).setTitle(title).setSingleChoiceItems(options,selected,(d,i)->{p.edit().putInt(key,values[i]).apply();d.dismiss();render();}).setNegativeButton("Cancel",null).show();
+ }
+ private void row(String title,String detail,Runnable click){
+   LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(dp(17),dp(12),dp(15),dp(12));row.setMinimumHeight(dp(62));row.setBackground(new RippleDrawable(ColorStateList.valueOf(0x28ffffff),new ColorDrawable(Color.TRANSPARENT),new ColorDrawable(Color.WHITE)));
+   LinearLayout labels=new LinearLayout(this);labels.setOrientation(1);TextView name=text(title,16,SILVER);name.setTypeface(Typeface.create("sans-serif-medium",0));labels.addView(name);TextView hint=text(detail,13,MUTED);hint.setPadding(0,dp(4),0,0);labels.addView(hint);row.addView(labels,new LinearLayout.LayoutParams(0,-2,1));TextView arrow=text("›",26,MUTED);row.addView(arrow);row.setOnClickListener(v->{Haptics.tap(v,false);click.run();});row.setContentDescription(title+". "+detail);
+   if(section.getChildCount()>0){View hairline=new View(this);hairline.setBackgroundColor(0xff303030);LinearLayout.LayoutParams line=new LinearLayout.LayoutParams(-1,dp(1));line.setMarginStart(dp(16));line.setMarginEnd(dp(16));section.addView(hairline,line);}section.addView(row,new LinearLayout.LayoutParams(-1,-2));
+ }
+ private void open(Intent i){try{startActivity(i);}catch(ActivityNotFoundException|SecurityException e){Toast.makeText(this,"Unavailable on this phone",Toast.LENGTH_SHORT).show();}}
+}

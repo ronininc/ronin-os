@@ -1,0 +1,12 @@
+Ronin Home 1.6 owner review candidate; not installed or production-approved.
+Original local source commit: 05186b8afa2b6a8b49bd476bcc516b63f37c7f45
+APK SHA-256:
+4ca1e334800304e5613f53b3e634b3ab0ea878f60e4c2e9e45129c15301bc707
+Verifies
+Verified using v3 scheme (APK Signature Scheme v3): true
+Signer #1 certificate SHA-256 digest: b726bd9e477301e21f080d2085201b05e25c7ef169a0f340e7508fe1276204ba
+package: org.ronininc.home
+uses-permission: name='android.permission.VIBRATE'
+10/10 viewport fit checks passed
+10/10 page snap checks passed
+No Pixel physical test, PQC integration, or deployment claim.
