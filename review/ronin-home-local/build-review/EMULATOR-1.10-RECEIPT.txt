@@ -1,0 +1,11 @@
+Ronin Home 1.10, tested 2026-12-22 UTC
+APK SHA256 91d860c383e2d09949a9d9c5cffd6daa343b2a4d05a11c3fcbf07eb04201f1f6
+Isolated existing Android API 37 emulator, read-only/no snapshot; exact APK hash verified before installation. Two fresh launches.
+PASS install and cold launch
+PASS Mission Command default first page, evidence disconnected state, three disconnected telemetry cards, six favorites
+PASS left swipe to existing app grid
+PASS reverse swipe back to Mission Command
+PASS favorites editor opens with explicit selected states and Save
+PASS Android native Choose widget activity opens; canceled without binding a provider
+48 local checks passed; same signing identity as 1.8.
+Not tested: actual favorite selection persistence through Android UI, binding/configuring a widget provider, real Pixel, project/node feed, physical haptics. No remote agent app launched, no network permission added, no PQC or firewall coverage claim. Temporary emulator stopped.
