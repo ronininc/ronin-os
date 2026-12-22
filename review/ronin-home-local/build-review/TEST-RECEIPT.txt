@@ -1,7 +1,7 @@
-Ronin Home 1.7 owner review candidate; not installed or production-approved.
-Original local source commit: 81a494524620385bd0af297535a330aabbaf1bbb
+Ronin Home 1.8 draft review candidate, not production-approved.
+Original local source commit: 43594717153cfe44752a3145196e1c085a43c3bf
 APK SHA-256:
-f2cca935ea43e2e5a7f2cbd0b0718f93dc9e41e8ab74300dae14d6f8b1c20391
+02b22734e5b711c3cf9b15fcdd56522a0878d50cfa0d7393b83278a9561f8706
 Verifies
 Verified using v3 scheme (APK Signature Scheme v3): true
 Signer #1 certificate SHA-256 digest: b726bd9e477301e21f080d2085201b05e25c7ef169a0f340e7508fe1276204ba
@@ -10,4 +10,5 @@ uses-permission: name='android.permission.VIBRATE'
 10/10 viewport fit checks passed
 10/10 page snap checks passed
 5/5 shortcut slot allowlist/order/limit checks passed
-No Pixel physical Settings launch, controller/haptics, PQC integration or deployment claim.
+8/8 modal tray selection checks passed
+1.7 emulator actual Settings tile passed, focus behind tray reproduced. 1.8 emulator retest pending; no physical Pixel or security layer claim.

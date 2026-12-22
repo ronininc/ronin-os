@@ -18,7 +18,7 @@ import android.text.*;
 public final class MainActivity extends Activity {
  private static final int SILVER=0xffe5e5e5, MUTED=0xffb9b9b9;
  private int cols=4,iconSize=56; private boolean labels=true; private HomePager pager; private LinearLayout indicators;
- private LinearLayout root, content, results, suggestions;private FrameLayout outer, tray;private View leftHandle,rightHandle;private final ArrayList<ResolveInfo> homeApps=new ArrayList<>();
+ private LinearLayout root, content, results, suggestions;private FrameLayout outer, tray;private View leftHandle,rightHandle,previousFocus;private final ArrayList<View> trayControls=new ArrayList<>();private int trayIndex;private final ArrayList<ResolveInfo> homeApps=new ArrayList<>();
  private final ArrayList<ResolveInfo> apps=new ArrayList<>();
  private final ArrayList<String> order=new ArrayList<>();
  private int page=0, rows=4; private boolean arranging;
@@ -56,7 +56,7 @@ public final class MainActivity extends Activity {
  private void base(boolean dark){
    root=vertical();root.setPadding(dp(17),dp(20),dp(17),dp(14));root.setBackgroundColor(dark?0xff080808:0x00000000);
    root.setOnApplyWindowInsetsListener((v,in)->{android.graphics.Insets i=in.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());v.setPadding(dp(17)+i.left,dp(12)+i.top,dp(17)+i.right,dp(12)+i.bottom);return in;});
-   outer=new FrameLayout(this);outer.addView(root,new FrameLayout.LayoutParams(-1,-1));tray=null;leftHandle=null;rightHandle=null;setContentView(outer);root.requestApplyInsets();
+   outer=new FrameLayout(this);outer.addView(root,new FrameLayout.LayoutParams(-1,-1));tray=null;leftHandle=null;rightHandle=null;previousFocus=null;trayControls.clear();setContentView(outer);root.requestApplyInsets();
  }
  private void home(boolean move,int direction){
    if(searchField!=null){InputMethodManager im=getSystemService(InputMethodManager.class);if(im!=null)im.hideSoftInputFromWindow(searchField.getWindowToken(),0);}
@@ -151,39 +151,62 @@ public final class MainActivity extends Activity {
    }});return v;
  }
  private void openTray(String side){
-   if(searching||arranging||outer==null)return;closeTray(false);boolean left=side.equals("left");
+   if(searching||arranging||outer==null)return;closeTray(false);previousFocus=getCurrentFocus();trayControls.clear();boolean left=side.equals("left");
    tray=new FrameLayout(this);tray.setBackgroundColor(0x4d000000);
+   root.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
+   root.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+   if(previousFocus!=null)previousFocus.clearFocus();
    tray.setOnClickListener(v->closeTray(true));
    LinearLayout panel=vertical();panel.setGravity(Gravity.CENTER_VERTICAL);panel.setPadding(dp(12),dp(16),dp(12),dp(16));panel.setBackground(shape(0xf2232323,0xf2080808,0xff777777,25));panel.setElevation(dp(14));panel.setClickable(true);
    TextView title=text(left?"L E F T":"R I G H T",12,MUTED);panel.addView(title,new LinearLayout.LayoutParams(-1,dp(24)));
    for(String id:ShortcutSlots.get(this,side,apps)){ResolveInfo a=ShortcutSlots.resolve(id,apps);if(a==null)continue;
-     LinearLayout line=horizontal();line.setPadding(dp(8),dp(4),dp(8),dp(4));line.setBackground(satin());line.setFocusable(true);line.setClickable(true);
+     LinearLayout line=horizontal();line.setPadding(dp(8),dp(4),dp(8),dp(4));line.setBackground(satin());line.setFocusable(true);line.setFocusableInTouchMode(true);line.setClickable(true);trayControls.add(line);line.setOnFocusChangeListener((v,focus)->v.setBackground(focus?shape(0xff393939,0xff161616,0xffededed,14):satin()));
      ImageView icon=new ImageView(this);icon.setImageDrawable(a.loadIcon(getPackageManager()));line.addView(icon,new LinearLayout.LayoutParams(dp(36),dp(36)));
      TextView label=text(label(a),14,SILVER);label.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);label.setSingleLine(true);label.setEllipsize(android.text.TextUtils.TruncateAt.END);label.setPadding(dp(8),0,0,0);line.addView(label,new LinearLayout.LayoutParams(0,dp(48),1));
      LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,dp(56));lp.bottomMargin=dp(7);panel.addView(line,lp);line.setOnClickListener(v->{Haptics.tap(v,false);closeTray(false);launch(a);});
    }
-   TextView edit=button("Edit shortcuts",this::settings);panel.addView(edit,new LinearLayout.LayoutParams(-1,dp(48)));
+   TextView edit=button("Edit shortcuts",this::settings);edit.setFocusable(true);edit.setFocusableInTouchMode(true);edit.setOnFocusChangeListener((v,focus)->v.setBackground(focus?shape(0xff393939,0xff161616,0xffededed,14):satin()));trayControls.add(edit);panel.addView(edit,new LinearLayout.LayoutParams(-1,dp(48)));
    FrameLayout.LayoutParams p=new FrameLayout.LayoutParams(Math.min(dp(216),Math.max(dp(152),outer.getWidth()*2/3)),FrameLayout.LayoutParams.WRAP_CONTENT,Gravity.CENTER_VERTICAL|(left?Gravity.LEFT:Gravity.RIGHT));
    if(left)p.leftMargin=dp(8);else p.rightMargin=dp(8);
    tray.addView(panel,p);outer.addView(tray,new FrameLayout.LayoutParams(-1,-1));tray.setTag(panel);
    if(leftHandle!=null)leftHandle.setVisibility(View.GONE);if(rightHandle!=null)rightHandle.setVisibility(View.GONE);
    panel.setPivotX(left?0:dp(216));panel.setTranslationX(left?-dp(175):dp(175));panel.setScaleX(.78f);panel.setAlpha(.25f);
    panel.animate().translationX(0).scaleX(1f).alpha(1f).setDuration(230).setInterpolator(new android.view.animation.DecelerateInterpolator(1.7f)).start();
-   edit.requestFocus();
+   trayIndex=TrayFocus.first(trayControls.size());focusTraySelection();
  }
  private void closeTray(boolean animate){
-   if(tray==null)return;FrameLayout old=tray;tray=null;
-   View panel=(View)old.getTag();Runnable done=()->{if(old.getParent() instanceof ViewGroup)((ViewGroup)old.getParent()).removeView(old);if(tray==null){if(leftHandle!=null)leftHandle.setVisibility(View.VISIBLE);if(rightHandle!=null)rightHandle.setVisibility(View.VISIBLE);}};
+   if(tray==null)return;FrameLayout old=tray;tray=null;View restore=previousFocus;trayControls.clear();
+   View panel=(View)old.getTag();Runnable done=()->{if(old.getParent() instanceof ViewGroup)((ViewGroup)old.getParent()).removeView(old);if(tray==null){root.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);root.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);if(leftHandle!=null)leftHandle.setVisibility(View.VISIBLE);if(rightHandle!=null)rightHandle.setVisibility(View.VISIBLE);if(restore!=null&&restore.isAttachedToWindow())restore.requestFocus();}};
    if(animate&&panel!=null)panel.animate().alpha(0f).scaleX(.88f).setDuration(150).withEndAction(done).start();else done.run();
  }
+ private void focusTraySelection(){
+   if(trayIndex<0||trayIndex>=trayControls.size())return;
+   View selection=trayControls.get(trayIndex);selection.requestFocus();
+ }
  @Override public boolean dispatchKeyEvent(KeyEvent event){
-   if(event.getAction()!=KeyEvent.ACTION_DOWN||event.getRepeatCount()!=0)return super.dispatchKeyEvent(event);
-   int code=event.getKeyCode();
-   if(code==KeyEvent.KEYCODE_ESCAPE||code==KeyEvent.KEYCODE_BUTTON_B){if(tray!=null){closeTray(true);return true;}if(searching){home(false,0);return true;}}
+   int code=event.getKeyCode();boolean down=event.getAction()==KeyEvent.ACTION_DOWN;
+   if(tray!=null){
+     if(down){
+       if(code==KeyEvent.KEYCODE_ESCAPE||code==KeyEvent.KEYCODE_BUTTON_B){closeTray(true);return true;}
+       if(code==KeyEvent.KEYCODE_BUTTON_L1||code==KeyEvent.KEYCODE_BUTTON_R1){if(event.getRepeatCount()==0)openTray(code==KeyEvent.KEYCODE_BUTTON_L1?"left":"right");return true;}
+       if(code==KeyEvent.KEYCODE_DPAD_UP||code==KeyEvent.KEYCODE_DPAD_DOWN||code==KeyEvent.KEYCODE_TAB){
+         int delta=code==KeyEvent.KEYCODE_DPAD_UP||(code==KeyEvent.KEYCODE_TAB&&event.isShiftPressed())?-1:1;
+         trayIndex=TrayFocus.move(trayIndex,trayControls.size(),delta);focusTraySelection();return true;
+       }
+       if(code==KeyEvent.KEYCODE_ENTER||code==KeyEvent.KEYCODE_DPAD_CENTER||code==KeyEvent.KEYCODE_BUTTON_A){
+         if(event.getRepeatCount()==0&&trayIndex>=0&&trayIndex<trayControls.size())trayControls.get(trayIndex).performClick();return true;
+       }
+     }
+     // Modal shortcut tray never passes controller/keyboard navigation to hidden home tiles.
+     if(code==KeyEvent.KEYCODE_DPAD_LEFT||code==KeyEvent.KEYCODE_DPAD_RIGHT||code==KeyEvent.KEYCODE_DPAD_UP||code==KeyEvent.KEYCODE_DPAD_DOWN||code==KeyEvent.KEYCODE_DPAD_CENTER||code==KeyEvent.KEYCODE_TAB||code==KeyEvent.KEYCODE_ENTER||code==KeyEvent.KEYCODE_BUTTON_A||code==KeyEvent.KEYCODE_BUTTON_B||code==KeyEvent.KEYCODE_BUTTON_L1||code==KeyEvent.KEYCODE_BUTTON_R1||code==KeyEvent.KEYCODE_ESCAPE)return true;
+     return super.dispatchKeyEvent(event);
+   }
+   if(!down||event.getRepeatCount()!=0)return super.dispatchKeyEvent(event);
+   if(code==KeyEvent.KEYCODE_ESCAPE||code==KeyEvent.KEYCODE_BUTTON_B){if(searching){home(false,0);return true;}}
    if(!searching&&!arranging){
      if(code==KeyEvent.KEYCODE_BUTTON_L1){openTray("left");return true;}
      if(code==KeyEvent.KEYCODE_BUTTON_R1){openTray("right");return true;}
-     if(tray==null&&pager!=null&&(code==KeyEvent.KEYCODE_PAGE_UP||code==KeyEvent.KEYCODE_PAGE_DOWN)){pager.page(page+(code==KeyEvent.KEYCODE_PAGE_UP?-1:1),true);return true;}
+     if(pager!=null&&(code==KeyEvent.KEYCODE_PAGE_UP||code==KeyEvent.KEYCODE_PAGE_DOWN)){pager.page(page+(code==KeyEvent.KEYCODE_PAGE_UP?-1:1),true);return true;}
      if(code==KeyEvent.KEYCODE_BUTTON_A){View focus=getCurrentFocus();if(focus!=null&&focus.isClickable()){focus.performClick();return true;}}
    }
    return super.dispatchKeyEvent(event);

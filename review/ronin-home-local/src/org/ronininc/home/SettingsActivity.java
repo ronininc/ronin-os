@@ -61,7 +61,7 @@ public final class SettingsActivity extends Activity {
    row("Private DNS","Open Android network settings",()->open(new Intent(Settings.ACTION_WIRELESS_SETTINGS)));
    row("System updates","Android security and platform updates",()->open(new Intent("android.settings.SYSTEM_UPDATE_SETTINGS")));
    row("Protection status","Local operation · vibration only",()->new AlertDialog.Builder(this).setTitle("Protection status").setMessage("Ronin Home requests only vibration permission, not network, microphone, camera, notification, accessibility or device-admin permissions. Android retains verified boot and its app sandbox. No Android-compatible Scripture Armor PQC or firewall implementation is bundled.").setPositiveButton("Close",null).show());
-   group("ABOUT");row("Ronin Home","1.7 · native Android launcher",()->new AlertDialog.Builder(this).setTitle("Ronin Home 1.7").setMessage("Runs locally. No orb, no account, no Studio link. Selected emoji art: Microsoft Fluent Emoji (MIT); Unicode fallback for other emoji.").setPositiveButton("Close",null).show());
+   group("ABOUT");row("Ronin Home","1.8 · native Android launcher",()->new AlertDialog.Builder(this).setTitle("Ronin Home 1.8").setMessage("Runs locally. No orb, no account, no Studio link. Selected emoji art: Microsoft Fluent Emoji (MIT); Unicode fallback for other emoji.").setPositiveButton("Close",null).show());
  }
  private void editSlots(String side){
    java.util.List<android.content.pm.ResolveInfo> all=ShortcutSlots.inventory(this);
@@ -70,8 +70,8 @@ public final class SettingsActivity extends Activity {
    for(int i=0;i<all.size();i++){names[i]=all.get(i).loadLabel(getPackageManager()).toString();checked[i]=selected.contains(ShortcutSlots.id(all.get(i)));}
    new AlertDialog.Builder(this).setTitle(side.equals("left")?"Left shortcuts":"Right shortcuts")
     .setMultiChoiceItems(names,checked,(dialog,index,on)->{
+      checked[index]=on;
       if(on){int count=0;for(boolean b:checked)if(b)count++;if(count>ShortcutSlots.LIMIT){checked[index]=false;((AlertDialog)dialog).getListView().setItemChecked(index,false);Toast.makeText(this,"Four shortcuts per side",Toast.LENGTH_SHORT).show();}}
-      else checked[index]=false;
     }).setNegativeButton("Cancel",null).setPositiveButton("Save",(d,w)->{
       java.util.List<String> chosen=new java.util.ArrayList<>();for(int i=0;i<checked.length;i++)if(checked[i])chosen.add(ShortcutSlots.id(all.get(i)));
       ShortcutSlots.set(this,side,chosen,all);safeRender();
