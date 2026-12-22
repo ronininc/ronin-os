@@ -32,3 +32,6 @@ Mission Command is the dedicated first Home page. A wide black/silver status car
 
 ## 1.10
 Mission Command includes a silver evidence glyph with an explicit disconnected state and three separate home-node telemetry cards: memory capacity, RAM used, system load. Unconnected cards display dashes, never invented percentages or machine health. A user-selected native Android status widget is optional; real per-project characters, progress, and node metrics require an existing authorized provider. No remote connection, polling, notifications, or new permissions are added. Existing app pages and side shortcuts retain their prior layout.
+
+## 1.11
+Ronin Settings includes a protection-provider selection and an explicit normal app launcher shortcut, plus Android VPN settings and a read-only report of Android's current active-network VPN transport. User selects an already installed provider; no provider trust, actual coverage, identity, PQC, or firewall claim is inferred from its name or the transport flag. No protection commands or tool execution, background service, network connections, or credential handling. ACCESS_NETWORK_STATE is added only for local Android connectivity readback (VIBRATE retained). Scripture Armor and any other installed apps are untouched.

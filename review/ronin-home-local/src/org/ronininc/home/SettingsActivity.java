@@ -61,8 +61,12 @@ public final class SettingsActivity extends Activity {
    row("Network & VPN","Android VPN and always-on options",()->open(new Intent(Settings.ACTION_VPN_SETTINGS)));
    row("Private DNS","Open Android network settings",()->open(new Intent(Settings.ACTION_WIRELESS_SETTINGS)));
    row("System updates","Android security and platform updates",()->open(new Intent("android.settings.SYSTEM_UPDATE_SETTINGS")));
-   row("Protection status","Local operation · vibration only",()->new AlertDialog.Builder(this).setTitle("Protection status").setMessage("Ronin Home requests only vibration permission, not network, microphone, camera, notification, accessibility or device-admin permissions. Android retains verified boot and its app sandbox. No Android-compatible Scripture Armor PQC or firewall implementation is bundled.").setPositiveButton("Close",null).show());
-   group("ABOUT");row("Ronin Home","1.10 · native Android launcher",()->new AlertDialog.Builder(this).setTitle("Ronin Home 1.10").setMessage("Runs locally. No orb, no account, no Studio link. Selected emoji art: Microsoft Fluent Emoji (MIT); Unicode fallback for other emoji.").setPositiveButton("Close",null).show());
+   group("PROTECTION PROVIDER");
+   row("Protection app",ProtectionProvider.label(this),()->ProtectionProvider.select(this,this::safeRender));
+   row("Open protection app","Open your selected installed app",()->ProtectionProvider.open(this));
+   row("Android VPN status",ProtectionProvider.networkState(this),()->open(new Intent(Settings.ACTION_VPN_SETTINGS)));
+   row("Protection evidence","PQC and firewall coverage not independently verified",()->new AlertDialog.Builder(this).setTitle("Protection evidence").setMessage("Ronin Home can launch your selected protection provider and read Android’s active network transport. It does not install, configure or run protection commands. Android’s VPN status alone cannot prove firewall coverage, encryption or post-quantum security. Configure the provider and always-on VPN in their own authorized interfaces.").setPositiveButton("Close",null).show());
+   group("ABOUT");row("Ronin Home","1.11 · native Android launcher",()->new AlertDialog.Builder(this).setTitle("Ronin Home 1.11").setMessage("Runs locally. No orb, no account, no Studio link. Selected emoji art: Microsoft Fluent Emoji (MIT); Unicode fallback for other emoji.").setPositiveButton("Close",null).show());
  }
  private void editSlots(String side){
    java.util.List<android.content.pm.ResolveInfo> all=ShortcutSlots.inventory(this);
