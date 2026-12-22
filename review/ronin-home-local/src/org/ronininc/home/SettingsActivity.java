@@ -14,10 +14,18 @@ public final class SettingsActivity extends Activity {
  private LinearLayout body,section;
  private static final int SILVER=0xffe5e5e5, MUTED=0xffa9a9a9;
  private int dp(float n){return Math.round(n*getResources().getDisplayMetrics().density);}
- @Override public void onCreate(Bundle b){super.onCreate(b);render();}
- @Override protected void onResume(){super.onResume();render();}
+ @Override public void onCreate(Bundle b){super.onCreate(b);safeRender();}
+ @Override protected void onResume(){super.onResume();safeRender();}
  private GradientDrawable shape(int top,int bottom,int edge,int radius){GradientDrawable d=new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{top,bottom});d.setCornerRadius(dp(radius));d.setStroke(dp(1),edge);return d;}
  private TextView text(String s,int size,int color){TextView t=new TextView(this);t.setText(s);t.setTextSize(size);t.setTextColor(color);return t;}
+ private void safeRender(){
+   try{render();}catch(RuntimeException failure){
+     LinearLayout fallback=new LinearLayout(this);fallback.setOrientation(1);fallback.setPadding(dp(24),dp(48),dp(24),dp(24));fallback.setBackgroundColor(0xff080808);
+     fallback.addView(text("Ronin Settings",32,SILVER));fallback.addView(text("The settings layout could not load. Android settings are still available.",16,MUTED));
+     Button real=new Button(this);real.setText("Open Android settings");real.setOnClickListener(v->open(new Intent(Settings.ACTION_SETTINGS)));fallback.addView(real);
+     Button retry=new Button(this);retry.setText("Retry Ronin settings");retry.setOnClickListener(v->safeRender());fallback.addView(retry);setContentView(fallback);
+   }
+ }
  private void render(){
    LinearLayout root=new LinearLayout(this);root.setOrientation(1);root.setBackgroundColor(0xff080808);
    root.setOnApplyWindowInsetsListener((v,in)->{android.graphics.Insets i=in.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());v.setPadding(dp(20)+i.left,dp(12)+i.top,dp(20)+i.right,dp(12)+i.bottom);return in;});
@@ -34,6 +42,10 @@ public final class SettingsActivity extends Activity {
    row("Default Home",HomeRole.held(this)?"Ronin Home is active":"Choose Ronin as your Android launcher",()->HomeRole.request(this));
    row("Wallpaper","Use Android’s wallpaper picker",()->open(new Intent(Intent.ACTION_SET_WALLPAPER)));
    row("App arrangement","Reset only the Ronin app layout",()->new AlertDialog.Builder(this).setTitle("Reset app arrangement?").setNegativeButton("Cancel",null).setPositiveButton("Reset",(d,w)->{getSharedPreferences("MainActivity",0).edit().remove("order").apply();Toast.makeText(this,"Arrangement reset",Toast.LENGTH_SHORT).show();}).show());
+   group("SIDE SHORTCUTS");
+   row("Left tray","Choose up to four apps",()->editSlots("left"));
+   row("Right tray","Choose up to four apps",()->editSlots("right"));
+   row("Hide pinned icons",getSharedPreferences("shortcut_slots",0).getBoolean("hidePinned",false)?"Pinned apps hidden from Home grid":"Pinned apps also shown on Home",()->{android.content.SharedPreferences sp=getSharedPreferences("shortcut_slots",0);sp.edit().putBoolean("hidePinned",!sp.getBoolean("hidePinned",false)).apply();safeRender();});
    group("TOUCH & HAPTICS");
    row("Touch feedback",Haptics.enabled(this)?"On · short vibration":"Off",()->{getSharedPreferences("appearance",0).edit().putBoolean("haptics",!Haptics.enabled(this)).apply();render();});
    row("Test vibration","Feel a short touch pulse",()->Toast.makeText(this,Haptics.test(this),Toast.LENGTH_LONG).show());
@@ -49,7 +61,21 @@ public final class SettingsActivity extends Activity {
    row("Private DNS","Open Android network settings",()->open(new Intent(Settings.ACTION_WIRELESS_SETTINGS)));
    row("System updates","Android security and platform updates",()->open(new Intent("android.settings.SYSTEM_UPDATE_SETTINGS")));
    row("Protection status","Local operation · vibration only",()->new AlertDialog.Builder(this).setTitle("Protection status").setMessage("Ronin Home requests only vibration permission, not network, microphone, camera, notification, accessibility or device-admin permissions. Android retains verified boot and its app sandbox. No Android-compatible Scripture Armor PQC or firewall implementation is bundled.").setPositiveButton("Close",null).show());
-   group("ABOUT");row("Ronin Home","1.6 · native Android launcher",()->new AlertDialog.Builder(this).setTitle("Ronin Home 1.6").setMessage("Runs locally. No orb, no account, no Studio link. Selected emoji art: Microsoft Fluent Emoji (MIT); Unicode fallback for other emoji.").setPositiveButton("Close",null).show());
+   group("ABOUT");row("Ronin Home","1.7 · native Android launcher",()->new AlertDialog.Builder(this).setTitle("Ronin Home 1.7").setMessage("Runs locally. No orb, no account, no Studio link. Selected emoji art: Microsoft Fluent Emoji (MIT); Unicode fallback for other emoji.").setPositiveButton("Close",null).show());
+ }
+ private void editSlots(String side){
+   java.util.List<android.content.pm.ResolveInfo> all=ShortcutSlots.inventory(this);
+   String[] names=new String[all.size()];boolean[] checked=new boolean[all.size()];
+   java.util.List<String> selected=ShortcutSlots.get(this,side,all);
+   for(int i=0;i<all.size();i++){names[i]=all.get(i).loadLabel(getPackageManager()).toString();checked[i]=selected.contains(ShortcutSlots.id(all.get(i)));}
+   new AlertDialog.Builder(this).setTitle(side.equals("left")?"Left shortcuts":"Right shortcuts")
+    .setMultiChoiceItems(names,checked,(dialog,index,on)->{
+      if(on){int count=0;for(boolean b:checked)if(b)count++;if(count>ShortcutSlots.LIMIT){checked[index]=false;((AlertDialog)dialog).getListView().setItemChecked(index,false);Toast.makeText(this,"Four shortcuts per side",Toast.LENGTH_SHORT).show();}}
+      else checked[index]=false;
+    }).setNegativeButton("Cancel",null).setPositiveButton("Save",(d,w)->{
+      java.util.List<String> chosen=new java.util.ArrayList<>();for(int i=0;i<checked.length;i++)if(checked[i])chosen.add(ShortcutSlots.id(all.get(i)));
+      ShortcutSlots.set(this,side,chosen,all);safeRender();
+    }).show();
  }
  private void group(String label){TextView t=text(label,12,MUTED);t.setTypeface(Typeface.create("sans-serif-medium",0));t.setPadding(dp(10),dp(24),0,dp(10));body.addView(t);section=new LinearLayout(this);section.setOrientation(1);section.setBackground(shape(0xff202020,0xff151515,0xff333333,22));section.setClipToOutline(true);body.addView(section);}
  private void choose(String title,String key,String[] options,int[] values,int fallback){
@@ -58,7 +84,7 @@ public final class SettingsActivity extends Activity {
  }
  private void row(String title,String detail,Runnable click){
    LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(dp(17),dp(12),dp(15),dp(12));row.setMinimumHeight(dp(62));row.setBackground(new RippleDrawable(ColorStateList.valueOf(0x28ffffff),new ColorDrawable(Color.TRANSPARENT),new ColorDrawable(Color.WHITE)));
-   LinearLayout labels=new LinearLayout(this);labels.setOrientation(1);TextView name=text(title,16,SILVER);name.setTypeface(Typeface.create("sans-serif-medium",0));labels.addView(name);TextView hint=text(detail,13,MUTED);hint.setPadding(0,dp(4),0,0);labels.addView(hint);row.addView(labels,new LinearLayout.LayoutParams(0,-2,1));TextView arrow=text("›",26,MUTED);row.addView(arrow);row.setOnClickListener(v->{Haptics.tap(v,false);click.run();});row.setContentDescription(title+". "+detail);
+   LinearLayout labels=new LinearLayout(this);labels.setOrientation(1);TextView name=text(title,16,SILVER);name.setTypeface(Typeface.create("sans-serif-medium",0));labels.addView(name);TextView hint=text(detail,13,MUTED);hint.setPadding(0,dp(4),0,0);labels.addView(hint);row.addView(labels,new LinearLayout.LayoutParams(0,-2,1));TextView arrow=text("›",26,MUTED);row.addView(arrow);row.setFocusable(true);row.setOnClickListener(v->{Haptics.tap(v,false);click.run();});row.setContentDescription(title+". "+detail);
    if(section.getChildCount()>0){View hairline=new View(this);hairline.setBackgroundColor(0xff303030);LinearLayout.LayoutParams line=new LinearLayout.LayoutParams(-1,dp(1));line.setMarginStart(dp(16));line.setMarginEnd(dp(16));section.addView(hairline,line);}section.addView(row,new LinearLayout.LayoutParams(-1,-2));
  }
  private void open(Intent i){try{startActivity(i);}catch(ActivityNotFoundException|SecurityException e){Toast.makeText(this,"Unavailable on this phone",Toast.LENGTH_SHORT).show();}}

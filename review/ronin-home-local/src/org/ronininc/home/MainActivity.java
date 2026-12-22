@@ -18,7 +18,7 @@ import android.text.*;
 public final class MainActivity extends Activity {
  private static final int SILVER=0xffe5e5e5, MUTED=0xffb9b9b9;
  private int cols=4,iconSize=56; private boolean labels=true; private HomePager pager; private LinearLayout indicators;
- private LinearLayout root, content, results, suggestions;
+ private LinearLayout root, content, results, suggestions;private FrameLayout outer, tray;private View leftHandle,rightHandle;private final ArrayList<ResolveInfo> homeApps=new ArrayList<>();
  private final ArrayList<ResolveInfo> apps=new ArrayList<>();
  private final ArrayList<String> order=new ArrayList<>();
  private int page=0, rows=4; private boolean arranging;
@@ -56,7 +56,7 @@ public final class MainActivity extends Activity {
  private void base(boolean dark){
    root=vertical();root.setPadding(dp(17),dp(20),dp(17),dp(14));root.setBackgroundColor(dark?0xff080808:0x00000000);
    root.setOnApplyWindowInsetsListener((v,in)->{android.graphics.Insets i=in.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());v.setPadding(dp(17)+i.left,dp(12)+i.top,dp(17)+i.right,dp(12)+i.bottom);return in;});
-   setContentView(root);root.requestApplyInsets();
+   outer=new FrameLayout(this);outer.addView(root,new FrameLayout.LayoutParams(-1,-1));tray=null;leftHandle=null;rightHandle=null;setContentView(outer);root.requestApplyInsets();
  }
  private void home(boolean move,int direction){
    if(searchField!=null){InputMethodManager im=getSystemService(InputMethodManager.class);if(im!=null)im.hideSoftInputFromWindow(searchField.getWindowToken(),0);}
@@ -67,7 +67,13 @@ public final class MainActivity extends Activity {
    android.view.WindowMetrics wm=getWindowManager().getCurrentWindowMetrics();
    android.graphics.Insets wi=wm.getWindowInsets().getInsetsIgnoringVisibility(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());
    int h=Math.round((wm.getBounds().height()-wi.top-wi.bottom)/getResources().getDisplayMetrics().density);
-   rows=GridFit.rows(h,arranging);int per=rows*cols;int pages=Math.max(1,(apps.size()+per-1)/per);
+   rows=GridFit.rows(h,arranging);int per=rows*cols;
+   homeApps.clear();homeApps.addAll(apps);
+   if(getSharedPreferences("shortcut_slots",0).getBoolean("hidePinned",false)){
+     java.util.Set<String> hidden=new java.util.HashSet<>(ShortcutSlots.get(this,"left",apps));hidden.addAll(ShortcutSlots.get(this,"right",apps));
+     homeApps.removeIf(a->hidden.contains(id(a))&&!a.activityInfo.name.equals(SettingsActivity.class.getName()));
+   }
+   int pages=Math.max(1,(homeApps.size()+per-1)/per);
    page=Math.max(0,Math.min(pages,page));base(false);
    root.setBackgroundColor(0x00000000);
    if(arranging){LinearLayout edit=horizontal();edit.setGravity(Gravity.END);edit.addView(button("Done",()->{arranging=false;home(false,0);}),new LinearLayout.LayoutParams(-2,dp(45)));root.addView(edit);}
@@ -80,7 +86,7 @@ public final class MainActivity extends Activity {
        blank.setOnLongClickListener(v->{settings();return true;});hint.setOnLongClickListener(v->{settings();return true;});screen.addView(blank,new LinearLayout.LayoutParams(-1,0,1));
      }else for(int r=0;r<rows;r++){
        LinearLayout row=horizontal();screen.addView(row,new LinearLayout.LayoutParams(-1,0,1));
-       for(int c=0;c<cols;c++){int n=pg*per+r*cols+c;if(n<apps.size())row.addView(tile(apps.get(n)),new LinearLayout.LayoutParams(0,-1,1));else row.addView(new View(this),new LinearLayout.LayoutParams(0,-1,1));}
+       for(int c=0;c<cols;c++){int n=pg*per+r*cols+c;if(n<homeApps.size())row.addView(tile(homeApps.get(n)),new LinearLayout.LayoutParams(0,-1,1));else row.addView(new View(this),new LinearLayout.LayoutParams(0,-1,1));}
      }
      deck.add(screen);
    }
@@ -88,7 +94,7 @@ public final class MainActivity extends Activity {
    indicators=horizontal();indicators.setGravity(Gravity.CENTER);root.addView(indicators,new LinearLayout.LayoutParams(-1,dp(32)));drawIndicators(deck.size());
    LinearLayout dock=horizontal();dock.setGravity(Gravity.CENTER);dock.setPadding(dp(12),dp(4),dp(12),dp(4));
    TextView search=button("⌕   Search",this::search);search.setTextSize(15);search.setBackground(new RippleDrawable(android.content.res.ColorStateList.valueOf(0x33ffffff),shape(0xab303030,0x8a0a0a0a,0x55ffffff,27),null));
-   dock.addView(search,new LinearLayout.LayoutParams(dp(160),dp(49)));root.addView(dock,new LinearLayout.LayoutParams(-1,dp(59)));
+   dock.addView(search,new LinearLayout.LayoutParams(dp(160),dp(49)));root.addView(dock,new LinearLayout.LayoutParams(-1,dp(59))); if(!arranging)addHandles();
  }
  private void drawIndicators(int count){
    if(indicators==null)return;indicators.removeAllViews();
@@ -96,7 +102,7 @@ public final class MainActivity extends Activity {
      hit.addView(marker,new FrameLayout.LayoutParams(dp(i==page?19:6),dp(6),Gravity.CENTER));hit.setContentDescription("Home page "+(i+1));hit.setOnClickListener(v->{Haptics.tap(v,false);if(pager!=null)pager.page(j,true);});indicators.addView(hit,new LinearLayout.LayoutParams(dp(24),-1));}
  }
  private View tile(ResolveInfo a){
-   FitTile tile=new FitTile(this);tile.setOrientation(LinearLayout.VERTICAL);tile.setGravity(Gravity.CENTER);tile.setPadding(dp(3),dp(4),dp(3),dp(4));tile.setContentDescription(label(a));
+   FitTile tile=new FitTile(this);tile.setOrientation(LinearLayout.VERTICAL);tile.setGravity(Gravity.CENTER);tile.setPadding(dp(3),dp(4),dp(3),dp(4));tile.setContentDescription(label(a));tile.setFocusable(true);tile.setClickable(true);tile.setOnFocusChangeListener((v,focus)->v.setBackground(focus?shape(0x33333333,0x22222222,0x99eeeeee,14):null));
    FrameLayout frame=new FrameLayout(this);frame.setElevation(dp(4));ImageView icon=new ImageView(this);icon.setImageDrawable(a.loadIcon(getPackageManager()));icon.setScaleType(ImageView.ScaleType.FIT_CENTER);FrameLayout.LayoutParams ip=new FrameLayout.LayoutParams(dp(iconSize),dp(iconSize),Gravity.CENTER);frame.addView(icon,ip);tile.addView(frame,new LinearLayout.LayoutParams(dp(iconSize+4),dp(iconSize+4)));
    TextView name=text(label(a),12,SILVER);name.setVisibility(labels||searching?View.VISIBLE:View.GONE);name.setMaxLines(2);name.setEllipsize(android.text.TextUtils.TruncateAt.END);name.setShadowLayer(dp(3),0,1,Color.BLACK);tile.addView(name,new LinearLayout.LayoutParams(-1,dp(30)));tile.bind(frame,icon,name,dp(iconSize));
    tile.setOnClickListener(v->{Haptics.tap(v,false);launch(a);});
@@ -109,10 +115,10 @@ public final class MainActivity extends Activity {
    }
    return tile;
  }
- private void launch(ResolveInfo a){Intent i=new Intent(Intent.ACTION_MAIN);i.addCategory(Intent.CATEGORY_LAUNCHER);i.setComponent(new ComponentName(a.activityInfo.packageName,a.activityInfo.name));i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);open(i);}
+ private void launch(ResolveInfo a){if(a.activityInfo.packageName.equals(getPackageName())&&a.activityInfo.name.equals(SettingsActivity.class.getName())){settings();return;}Intent i=new Intent(Intent.ACTION_MAIN);i.addCategory(Intent.CATEGORY_LAUNCHER);i.setComponent(new ComponentName(a.activityInfo.packageName,a.activityInfo.name));i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);open(i);}
  private void open(Intent i){try{startActivity(i);}catch(ActivityNotFoundException|SecurityException e){Toast.makeText(this,"Not available on this phone",Toast.LENGTH_SHORT).show();}}
  private void search(){
-   arranging=false;searching=true;base(true);LinearLayout bar=horizontal();TextView back=text("‹",32,SILVER);back.setContentDescription("Back to Home");back.setOnClickListener(v->{Haptics.tap(v,false);home(false,0);});bar.addView(back,new LinearLayout.LayoutParams(dp(44),dp(50)));TextView title=text("Search",24,SILVER);title.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);bar.addView(title,new LinearLayout.LayoutParams(0,dp(50),1));root.addView(bar);
+   closeTray(false);arranging=false;searching=true;base(true);LinearLayout bar=horizontal();TextView back=text("‹",32,SILVER);back.setContentDescription("Back to Home");back.setOnClickListener(v->{Haptics.tap(v,false);home(false,0);});bar.addView(back,new LinearLayout.LayoutParams(dp(44),dp(50)));TextView title=text("Search",24,SILVER);title.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);bar.addView(title,new LinearLayout.LayoutParams(0,dp(50),1));root.addView(bar);
    searchField=new EditText(this);searchField.setSingleLine(true);searchField.setTextColor(SILVER);searchField.setHintTextColor(0xff999999);searchField.setHint("Search apps");searchField.setContentDescription("Search installed apps");
    searchField.setBackground(shape(0xff1a1a1a,0xff141414,0xff303030,14));searchField.setPadding(dp(16),0,dp(16),0);searchField.setInputType(InputType.TYPE_CLASS_TEXT);searchField.setImeOptions(EditorInfo.IME_ACTION_SEARCH|EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);searchField.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);searchField.setSaveEnabled(false);searchField.setFilters(new InputFilter[]{new InputFilter.LengthFilter(96)});root.addView(searchField,new LinearLayout.LayoutParams(-1,dp(53)));
    resultScroll=new ScrollView(this);results=vertical();resultScroll.addView(results);root.addView(resultScroll,new LinearLayout.LayoutParams(-1,0,1));
@@ -125,7 +131,63 @@ public final class MainActivity extends Activity {
    for(int j=0;j<Math.min(3,found.size());j++){ResolveInfo a=found.get(j);TextView b=text(label(a),14,SILVER);b.setOnClickListener(v->{Haptics.tap(v,false);launch(a);});b.setBackground(new RippleDrawable(android.content.res.ColorStateList.valueOf(0x33ffffff),new ColorDrawable(Color.TRANSPARENT),new ColorDrawable(Color.WHITE)));b.setSingleLine();b.setEllipsize(android.text.TextUtils.TruncateAt.END);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,dp(44),1);p.setMargins(dp(3),0,dp(3),0);suggestions.addView(b,p);}
    for(int j=0;j<found.size();j+=cols){LinearLayout row=horizontal();results.addView(row,new LinearLayout.LayoutParams(-1,dp(110)));for(int c=0;c<cols;c++)if(j+c<found.size())row.addView(tile(found.get(j+c)),new LinearLayout.LayoutParams(0,-1,1));else row.addView(new View(this),new LinearLayout.LayoutParams(0,-1,1));}
  }
- private void settings(){open(new Intent(this,SettingsActivity.class));}
+ private void settings(){closeTray(false);open(new Intent(this,SettingsActivity.class));}
+ private void addHandles(){
+   leftHandle=edgeHandle("left");rightHandle=edgeHandle("right");
+   outer.addView(leftHandle,handleParams(true));outer.addView(rightHandle,handleParams(false));
+ }
+ private FrameLayout.LayoutParams handleParams(boolean left){
+   FrameLayout.LayoutParams p=new FrameLayout.LayoutParams(dp(28),dp(85),Gravity.CENTER_VERTICAL|(left?Gravity.LEFT:Gravity.RIGHT));
+   android.graphics.Insets in=getWindowManager().getCurrentWindowMetrics().getWindowInsets().getInsetsIgnoringVisibility(WindowInsets.Type.displayCutout());
+   p.leftMargin=left?dp(3)+in.left:0;p.rightMargin=left?0:dp(3)+in.right;return p;
+ }
+ private View edgeHandle(String side){
+   boolean left=side.equals("left");TextView v=text(left?"›":"‹",23,SILVER);v.setContentDescription("Unfold "+side+" app shortcuts");v.setBackground(shape(0x8a333333,0x77070707,0x80aaaaaa,15));v.setFocusable(true);v.setClickable(true);
+   v.setOnClickListener(x->{Haptics.tap(v,false);openTray(side);});
+   v.setOnTouchListener(new View.OnTouchListener(){float start;public boolean onTouch(View w,MotionEvent e){
+     if(e.getActionMasked()==MotionEvent.ACTION_DOWN){start=e.getRawX();return true;}
+     if(e.getActionMasked()==MotionEvent.ACTION_UP){float dx=e.getRawX()-start;if(Math.abs(dx)<dp(14)||(left?dx>dp(14):dx<-dp(14)))w.performClick();return true;}
+     return true;
+   }});return v;
+ }
+ private void openTray(String side){
+   if(searching||arranging||outer==null)return;closeTray(false);boolean left=side.equals("left");
+   tray=new FrameLayout(this);tray.setBackgroundColor(0x4d000000);
+   tray.setOnClickListener(v->closeTray(true));
+   LinearLayout panel=vertical();panel.setGravity(Gravity.CENTER_VERTICAL);panel.setPadding(dp(12),dp(16),dp(12),dp(16));panel.setBackground(shape(0xf2232323,0xf2080808,0xff777777,25));panel.setElevation(dp(14));panel.setClickable(true);
+   TextView title=text(left?"L E F T":"R I G H T",12,MUTED);panel.addView(title,new LinearLayout.LayoutParams(-1,dp(24)));
+   for(String id:ShortcutSlots.get(this,side,apps)){ResolveInfo a=ShortcutSlots.resolve(id,apps);if(a==null)continue;
+     LinearLayout line=horizontal();line.setPadding(dp(8),dp(4),dp(8),dp(4));line.setBackground(satin());line.setFocusable(true);line.setClickable(true);
+     ImageView icon=new ImageView(this);icon.setImageDrawable(a.loadIcon(getPackageManager()));line.addView(icon,new LinearLayout.LayoutParams(dp(36),dp(36)));
+     TextView label=text(label(a),14,SILVER);label.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);label.setSingleLine(true);label.setEllipsize(android.text.TextUtils.TruncateAt.END);label.setPadding(dp(8),0,0,0);line.addView(label,new LinearLayout.LayoutParams(0,dp(48),1));
+     LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,dp(56));lp.bottomMargin=dp(7);panel.addView(line,lp);line.setOnClickListener(v->{Haptics.tap(v,false);closeTray(false);launch(a);});
+   }
+   TextView edit=button("Edit shortcuts",this::settings);panel.addView(edit,new LinearLayout.LayoutParams(-1,dp(48)));
+   FrameLayout.LayoutParams p=new FrameLayout.LayoutParams(Math.min(dp(216),Math.max(dp(152),outer.getWidth()*2/3)),FrameLayout.LayoutParams.WRAP_CONTENT,Gravity.CENTER_VERTICAL|(left?Gravity.LEFT:Gravity.RIGHT));
+   if(left)p.leftMargin=dp(8);else p.rightMargin=dp(8);
+   tray.addView(panel,p);outer.addView(tray,new FrameLayout.LayoutParams(-1,-1));tray.setTag(panel);
+   if(leftHandle!=null)leftHandle.setVisibility(View.GONE);if(rightHandle!=null)rightHandle.setVisibility(View.GONE);
+   panel.setPivotX(left?0:dp(216));panel.setTranslationX(left?-dp(175):dp(175));panel.setScaleX(.78f);panel.setAlpha(.25f);
+   panel.animate().translationX(0).scaleX(1f).alpha(1f).setDuration(230).setInterpolator(new android.view.animation.DecelerateInterpolator(1.7f)).start();
+   edit.requestFocus();
+ }
+ private void closeTray(boolean animate){
+   if(tray==null)return;FrameLayout old=tray;tray=null;
+   View panel=(View)old.getTag();Runnable done=()->{if(old.getParent() instanceof ViewGroup)((ViewGroup)old.getParent()).removeView(old);if(tray==null){if(leftHandle!=null)leftHandle.setVisibility(View.VISIBLE);if(rightHandle!=null)rightHandle.setVisibility(View.VISIBLE);}};
+   if(animate&&panel!=null)panel.animate().alpha(0f).scaleX(.88f).setDuration(150).withEndAction(done).start();else done.run();
+ }
+ @Override public boolean dispatchKeyEvent(KeyEvent event){
+   if(event.getAction()!=KeyEvent.ACTION_DOWN||event.getRepeatCount()!=0)return super.dispatchKeyEvent(event);
+   int code=event.getKeyCode();
+   if(code==KeyEvent.KEYCODE_ESCAPE||code==KeyEvent.KEYCODE_BUTTON_B){if(tray!=null){closeTray(true);return true;}if(searching){home(false,0);return true;}}
+   if(!searching&&!arranging){
+     if(code==KeyEvent.KEYCODE_BUTTON_L1){openTray("left");return true;}
+     if(code==KeyEvent.KEYCODE_BUTTON_R1){openTray("right");return true;}
+     if(tray==null&&pager!=null&&(code==KeyEvent.KEYCODE_PAGE_UP||code==KeyEvent.KEYCODE_PAGE_DOWN)){pager.page(page+(code==KeyEvent.KEYCODE_PAGE_UP?-1:1),true);return true;}
+     if(code==KeyEvent.KEYCODE_BUTTON_A){View focus=getCurrentFocus();if(focus!=null&&focus.isClickable()){focus.performClick();return true;}}
+   }
+   return super.dispatchKeyEvent(event);
+ }
  private void offerDefaultHome(){
    Intent entry=getIntent();
    if(entry==null||!entry.hasCategory(Intent.CATEGORY_LAUNCHER)||HomeRole.held(this)||getPreferences(0).getBoolean("homeOfferSeenV2",false))return;
@@ -134,7 +196,7 @@ public final class MainActivity extends Activity {
     .setNegativeButton("Not now",null).setPositiveButton("Set as Home",(d,w)->HomeRole.request(this)).show();
  }
  @Override public boolean dispatchTouchEvent(MotionEvent e){
-   if(arranging)return super.dispatchTouchEvent(e);
+   if(arranging||tray!=null)return super.dispatchTouchEvent(e);
    int a=e.getActionMasked();
    if(a==MotionEvent.ACTION_DOWN){sx=e.getX();sy=e.getY();gestureConsumed=false;returning=false;}
    float dx=e.getX()-sx,dy=e.getY()-sy;
@@ -154,5 +216,5 @@ public final class MainActivity extends Activity {
    }
    return super.dispatchTouchEvent(e);
  }
- @Override public void onBackPressed(){if(arranging){arranging=false;home(false,0);}else if(searching){home(false,0);}else if(page!=0){if(pager!=null)pager.page(0,true);else{page=0;home(false,0);}}else super.onBackPressed();}
+ @Override public void onBackPressed(){if(tray!=null){closeTray(true);return;}if(arranging){arranging=false;home(false,0);}else if(searching){home(false,0);}else if(page!=0){if(pager!=null)pager.page(0,true);else{page=0;home(false,0);}}else super.onBackPressed();}
 }

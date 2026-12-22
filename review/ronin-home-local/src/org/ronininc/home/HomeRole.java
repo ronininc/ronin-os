@@ -4,7 +4,7 @@ import android.app.role.RoleManager;
 import android.content.Intent;
 import android.provider.Settings;
 final class HomeRole {
- static boolean held(Activity a){RoleManager r=a.getSystemService(RoleManager.class);return r!=null&&r.isRoleAvailable(RoleManager.ROLE_HOME)&&r.isRoleHeld(RoleManager.ROLE_HOME);}
+ static boolean held(Activity a){try{RoleManager r=a.getSystemService(RoleManager.class);return r!=null&&r.isRoleAvailable(RoleManager.ROLE_HOME)&&r.isRoleHeld(RoleManager.ROLE_HOME);}catch(RuntimeException unavailable){return false;}}
  static void request(Activity a){
    RoleManager r=a.getSystemService(RoleManager.class);
    if(r!=null&&r.isRoleAvailable(RoleManager.ROLE_HOME)&&!r.isRoleHeld(RoleManager.ROLE_HOME)){

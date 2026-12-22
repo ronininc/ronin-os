@@ -14,7 +14,7 @@ import android.view.View;
 /** User-controlled, one short pulse per deliberate tap. No system settings are changed. */
 public final class Haptics {
  public static boolean enabled(Context c){return c.getSharedPreferences("appearance",0).getBoolean("haptics",true);}
- private static boolean systemEnabled(Context c){return Settings.System.getInt(c.getContentResolver(),Settings.System.HAPTIC_FEEDBACK_ENABLED,1)!=0;}
+ private static boolean systemEnabled(Context c){try{return Settings.System.getInt(c.getContentResolver(),Settings.System.HAPTIC_FEEDBACK_ENABLED,1)!=0;}catch(RuntimeException denied){return false;}}
  private static Vibrator motor(Context c){VibratorManager m=c.getSystemService(VibratorManager.class);return m==null?null:m.getDefaultVibrator();}
  private static boolean pulse(Context c,boolean key){
    if(!enabled(c)||!systemEnabled(c))return false;
@@ -27,8 +27,10 @@ public final class Haptics {
    }catch(SecurityException|IllegalArgumentException ignored){return false;}
  }
  public static void tap(View view,boolean key){
-   if(!enabled(view.getContext())||!systemEnabled(view.getContext()))return;
-   if(!pulse(view.getContext(),key))view.performHapticFeedback(key?HapticFeedbackConstants.KEYBOARD_TAP:HapticFeedbackConstants.VIRTUAL_KEY);
+   try {
+     if(!enabled(view.getContext())||!systemEnabled(view.getContext()))return;
+     if(!pulse(view.getContext(),key))view.performHapticFeedback(key?HapticFeedbackConstants.KEYBOARD_TAP:HapticFeedbackConstants.VIRTUAL_KEY);
+   }catch(RuntimeException ignored){/* A failed haptic must never intercept the user's tap. */}
  }
  public static String test(Context c){
    if(!enabled(c))return "Ronin touch feedback is off.";
