@@ -35,6 +35,7 @@ public final class SettingsActivity extends Activity {
    TextView title=text("Settings",38,SILVER);title.setTypeface(Typeface.create("sans-serif-light",0));body.addView(title);
    group("HOME & APPEARANCE");
    android.content.SharedPreferences appearance=getSharedPreferences("appearance",0);
+   row("Favorites home","Choose up to six large tiles, or use most launched",()->Favorites.edit(this,ShortcutSlots.inventory(this),this::safeRender));
    row("App grid",appearance.getInt("columns",4)+" columns",()->choose("App grid","columns",new String[]{"3 columns","4 columns","5 columns"},new int[]{3,4,5},4));
    row("Icon size",appearance.getInt("iconSize",56)+" dp",()->choose("Icon size","iconSize",new String[]{"Compact","Balanced","Large"},new int[]{46,56,64},56));
    row("App labels",appearance.getBoolean("labels",true)?"Visible":"Hidden",()->{appearance.edit().putBoolean("labels",!appearance.getBoolean("labels",true)).apply();render();});
@@ -61,7 +62,7 @@ public final class SettingsActivity extends Activity {
    row("Private DNS","Open Android network settings",()->open(new Intent(Settings.ACTION_WIRELESS_SETTINGS)));
    row("System updates","Android security and platform updates",()->open(new Intent("android.settings.SYSTEM_UPDATE_SETTINGS")));
    row("Protection status","Local operation · vibration only",()->new AlertDialog.Builder(this).setTitle("Protection status").setMessage("Ronin Home requests only vibration permission, not network, microphone, camera, notification, accessibility or device-admin permissions. Android retains verified boot and its app sandbox. No Android-compatible Scripture Armor PQC or firewall implementation is bundled.").setPositiveButton("Close",null).show());
-   group("ABOUT");row("Ronin Home","1.8 · native Android launcher",()->new AlertDialog.Builder(this).setTitle("Ronin Home 1.8").setMessage("Runs locally. No orb, no account, no Studio link. Selected emoji art: Microsoft Fluent Emoji (MIT); Unicode fallback for other emoji.").setPositiveButton("Close",null).show());
+   group("ABOUT");row("Ronin Home","1.9 · native Android launcher",()->new AlertDialog.Builder(this).setTitle("Ronin Home 1.9").setMessage("Runs locally. No orb, no account, no Studio link. Selected emoji art: Microsoft Fluent Emoji (MIT); Unicode fallback for other emoji.").setPositiveButton("Close",null).show());
  }
  private void editSlots(String side){
    java.util.List<android.content.pm.ResolveInfo> all=ShortcutSlots.inventory(this);

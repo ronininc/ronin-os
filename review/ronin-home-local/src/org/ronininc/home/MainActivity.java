@@ -1,5 +1,6 @@
 package org.ronininc.home;
 import android.app.Activity;
+import android.appwidget.*;
 import android.app.AlertDialog;
 import android.content.*;
 import android.content.pm.ResolveInfo;
@@ -21,6 +22,8 @@ public final class MainActivity extends Activity {
  private LinearLayout root, content, results, suggestions;private FrameLayout outer, tray;private View leftHandle,rightHandle,previousFocus;private final ArrayList<View> trayControls=new ArrayList<>();private int trayIndex;private final ArrayList<ResolveInfo> homeApps=new ArrayList<>();
  private final ArrayList<ResolveInfo> apps=new ArrayList<>();
  private final ArrayList<String> order=new ArrayList<>();
+ private AppWidgetHost widgetHost; private AppWidgetManager widgetManager; private int pendingWidget=-1;
+ private static final int WIDGET_PICK=701,WIDGET_CONFIG=702;
  private int page=0, rows=4; private boolean arranging;
  private static final class LocalDrag {final String app; LocalDrag(String a){app=a;}}
  private void moveApp(String app,int target){if(target<0||!order.contains(app))return;order.remove(app);order.add(Math.min(target,order.size()),app);saveOrder();refresh();home(false,0);} private boolean searching=false;
@@ -29,8 +32,8 @@ public final class MainActivity extends Activity {
  private int dp(float n){return Math.round(n*getResources().getDisplayMetrics().density);}
  private String id(ResolveInfo a){return a.activityInfo.packageName+"/"+a.activityInfo.name;}
  private String label(ResolveInfo a){return a.loadLabel(getPackageManager()).toString();}
- @Override public void onCreate(Bundle b){super.onCreate(b);getWindow().setFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER,WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER); getWindow().setStatusBarColor(Color.TRANSPARENT);getWindow().setNavigationBarColor(Color.TRANSPARENT);refresh();home(false,0);offerDefaultHome();}
- @Override public void onResume(){super.onResume();if(root!=null&&!searching){refresh();home(false,0);}}
+ @Override public void onCreate(Bundle b){super.onCreate(b);widgetManager=AppWidgetManager.getInstance(this);widgetHost=new AppWidgetHost(this,1901);if(b!=null)pendingWidget=b.getInt("pendingWidget",-1);getWindow().setFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER,WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER); getWindow().setStatusBarColor(Color.TRANSPARENT);getWindow().setNavigationBarColor(Color.TRANSPARENT);refresh();home(false,0);offerDefaultHome();}
+ @Override public void onResume(){super.onResume();if(root!=null&&!searching){page=0;refresh();home(false,0);}}
  @Override protected void onNewIntent(Intent i){super.onNewIntent(i);setIntent(i);searching=false;page=0;refresh();home(false,0);offerDefaultHome();}
  private void refresh(){
    apps.clear(); Intent q=new Intent(Intent.ACTION_MAIN);q.addCategory(Intent.CATEGORY_LAUNCHER);
@@ -74,10 +77,11 @@ public final class MainActivity extends Activity {
      homeApps.removeIf(a->hidden.contains(id(a))&&!a.activityInfo.name.equals(SettingsActivity.class.getName()));
    }
    int pages=Math.max(1,(homeApps.size()+per-1)/per);
-   page=Math.max(0,Math.min(pages,page));base(false);
+   page=Math.max(0,Math.min(pages+1,page));base(false);
    root.setBackgroundColor(0x00000000);
    if(arranging){LinearLayout edit=horizontal();edit.setGravity(Gravity.END);edit.addView(button("Done",()->{arranging=false;home(false,0);}),new LinearLayout.LayoutParams(-2,dp(45)));root.addView(edit);}
    ArrayList<View> deck=new ArrayList<>();
+   deck.add(favoritesPage());
    for(int pg=0;pg<=pages;pg++){
      LinearLayout screen=vertical();screen.setPadding(dp(3),dp(16),dp(3),dp(6));
      if(pg==pages){
@@ -96,10 +100,100 @@ public final class MainActivity extends Activity {
    TextView search=button("⌕   Search",this::search);search.setTextSize(15);search.setBackground(new RippleDrawable(android.content.res.ColorStateList.valueOf(0x33ffffff),shape(0xab303030,0x8a0a0a0a,0x55ffffff,27),null));
    dock.addView(search,new LinearLayout.LayoutParams(dp(160),dp(49)));root.addView(dock,new LinearLayout.LayoutParams(-1,dp(59))); if(!arranging)addHandles();
  }
+  @Override protected void onStart(){super.onStart();if(widgetHost!=null)try{widgetHost.startListening();}catch(RuntimeException ignored){}}
+ @Override protected void onStop(){if(widgetHost!=null)try{widgetHost.stopListening();}catch(RuntimeException ignored){}super.onStop();}
+ @Override protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);b.putInt("pendingWidget",pendingWidget);}
+ private int activeWidget(){return getSharedPreferences("mission_widget",0).getInt("id",-1);}
+ private void deleteWidget(int id){if(id>=0&&widgetHost!=null)try{widgetHost.deleteAppWidgetId(id);}catch(RuntimeException ignored){}}
+ private void chooseWidget(){
+   if(widgetHost==null||pendingWidget>=0)return;
+   try{
+     pendingWidget=widgetHost.allocateAppWidgetId();
+     Intent pick=new Intent(AppWidgetManager.ACTION_APPWIDGET_PICK).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,pendingWidget);
+     startActivityForResult(pick,WIDGET_PICK);
+   }catch(RuntimeException e){deleteWidget(pendingWidget);pendingWidget=-1;Toast.makeText(this,"Android widget picker unavailable",Toast.LENGTH_SHORT).show();}
+ }
+ private void clearWidget(){
+   deleteWidget(activeWidget());getSharedPreferences("mission_widget",0).edit().remove("id").apply();home(false,0);
+ }
+ private void widgetOptions(){
+   if(activeWidget()<0){chooseWidget();return;}
+   new AlertDialog.Builder(this).setTitle("Mission status widget").setItems(new String[]{"Replace widget","Remove widget"},(d,i)->{if(i==0)chooseWidget();else clearWidget();}).setNegativeButton("Cancel",null).show();
+ }
+ @Override protected void onActivityResult(int request,int result,Intent data){
+   super.onActivityResult(request,result,data);
+   if(request!=WIDGET_PICK&&request!=WIDGET_CONFIG)return;
+   if(pendingWidget<0)return;
+   // The returned ID must match the exact allocation this host made.
+   int returned=data==null?pendingWidget:data.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,pendingWidget);
+   AppWidgetProviderInfo info=widgetManager.getAppWidgetInfo(pendingWidget);
+   if(result!=RESULT_OK||returned!=pendingWidget||info==null){deleteWidget(pendingWidget);pendingWidget=-1;return;}
+   if(request==WIDGET_PICK&&info.configure!=null){
+     try{widgetHost.startAppWidgetConfigureActivityForResult(this,pendingWidget,0,WIDGET_CONFIG,null);return;}
+     catch(RuntimeException failure){deleteWidget(pendingWidget);pendingWidget=-1;Toast.makeText(this,"Widget configuration unavailable",Toast.LENGTH_SHORT).show();return;}
+   }
+   int previous=activeWidget();
+   getSharedPreferences("mission_widget",0).edit().putInt("id",pendingWidget).apply();
+   pendingWidget=-1;if(previous!=activeWidget())deleteWidget(previous);page=0;home(false,0);
+ }
+ private View missionStatus(){
+   LinearLayout panel=vertical();panel.setPadding(dp(14),dp(8),dp(14),dp(8));panel.setBackground(favoriteSurface(false));
+   LinearLayout top=horizontal();TextView title=text("PROJECT STATUS",11,MUTED);title.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);title.setLetterSpacing(.12f);top.addView(title,new LinearLayout.LayoutParams(0,dp(32),1));
+   TextView edit=text(activeWidget()<0?"+ Add widget":"Edit widget",12,SILVER);edit.setMinimumHeight(dp(40));edit.setContentDescription("Choose mission status widget");edit.setOnClickListener(v->{Haptics.tap(v,false);widgetOptions();});top.addView(edit,new LinearLayout.LayoutParams(-2,dp(40)));panel.addView(top);
+   int id=activeWidget();AppWidgetProviderInfo info=id>=0?widgetManager.getAppWidgetInfo(id):null;
+   if(info!=null&&widgetHost!=null){
+     try{AppWidgetHostView v=widgetHost.createView(this,id,info);panel.addView(v,new LinearLayout.LayoutParams(-1,0,1));v.addOnLayoutChangeListener((w,l,t,r,b,ol,ot,or,ob)->{if(r-l!=or-ol||b-t!=ob-ot){float den=getResources().getDisplayMetrics().density;int width=Math.max(1,Math.round((r-l)/den)),height=Math.max(1,Math.round((b-t)/den));v.updateAppWidgetSize(null,width,height,width,height);}});return panel;}catch(RuntimeException ignored){}
+   }
+   TextView empty=text("No project feed connected",16,SILVER);empty.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);panel.addView(empty,new LinearLayout.LayoutParams(-1,0,1));
+   TextView detail=text("Select an installed status widget",12,MUTED);detail.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);panel.addView(detail,new LinearLayout.LayoutParams(-1,dp(24)));
+   return panel;
+ }
+ private View favoritesPage(){
+   LinearLayout screen=vertical();screen.setPadding(dp(10),dp(12),dp(10),dp(8));
+   LinearLayout header=horizontal();
+   TextView title=text("Mission Command",25,SILVER);title.setTypeface(Typeface.create("sans-serif-light",0));title.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);title.setShadowLayer(dp(3),0,1,Color.BLACK);
+   header.addView(title,new LinearLayout.LayoutParams(0,dp(48),1));
+   TextView edit=button("Edit",()->editFavorites());edit.setContentDescription("Edit favorites");
+   header.addView(edit,new LinearLayout.LayoutParams(dp(74),dp(44)));screen.addView(header);
+   LinearLayout.LayoutParams statusLp=new LinearLayout.LayoutParams(-1,0,1.15f);statusLp.setMargins(dp(5),dp(5),dp(5),dp(5));screen.addView(missionStatus(),statusLp);
+   java.util.List<String> chosen=Favorites.get(this,apps);
+   for(int r=0;r<3;r++){
+     LinearLayout row=horizontal();screen.addView(row,new LinearLayout.LayoutParams(-1,0,1));
+     for(int c=0;c<2;c++){
+       int n=r*2+c;ResolveInfo a=n<chosen.size()?ShortcutSlots.resolve(chosen.get(n),apps):null;
+       LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-1,1);lp.setMargins(dp(5),dp(6),dp(5),dp(6));
+       row.addView(favoriteTile(a),lp);
+     }
+   }
+   return screen;
+ }
+ private View favoriteTile(ResolveInfo a){
+   LinearLayout card=vertical();card.setGravity(Gravity.CENTER);card.setPadding(dp(12),dp(10),dp(12),dp(8));
+   card.setBackground(favoriteSurface(false));card.setElevation(dp(3));card.setFocusable(true);card.setClickable(true);
+   card.setOnFocusChangeListener((v,f)->v.setBackground(favoriteSurface(f)));
+   FrameLayout iconFrame=new FrameLayout(this);
+   if(a!=null){
+     ImageView icon=new ImageView(this);icon.setImageDrawable(a.loadIcon(getPackageManager()));icon.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+     iconFrame.addView(icon,new FrameLayout.LayoutParams(dp(76),-1,Gravity.CENTER));
+   }else{
+     TextView plus=text("+",32,MUTED);plus.setTypeface(Typeface.create("sans-serif-light",0));iconFrame.addView(plus,new FrameLayout.LayoutParams(-1,-1));
+   }
+   card.addView(iconFrame,new LinearLayout.LayoutParams(-1,0,1));
+   TextView name=text(a==null?"Add app":label(a),14,SILVER);name.setTypeface(Typeface.create("sans-serif-medium",0));name.setMaxLines(1);name.setEllipsize(android.text.TextUtils.TruncateAt.END);
+   card.addView(name,new LinearLayout.LayoutParams(-1,dp(27)));
+   card.setContentDescription(a==null?"Add favorite app":"Favorite: "+label(a));
+   card.setOnClickListener(v->{Haptics.tap(v,false);if(a==null)editFavorites();else launch(a);});
+   card.setOnLongClickListener(v->{editFavorites();return true;});
+   return card;
+ }
+ private Drawable favoriteSurface(boolean focused){
+   return new RippleDrawable(android.content.res.ColorStateList.valueOf(0x48ffffff),shape(0xed252525,0xf00c0c0c,focused?0xffe9e9e9:0xff555555,23),null);
+ }
+ private void editFavorites(){closeTray(false);Favorites.edit(this,apps,()->{page=0;refresh();home(false,0);});}
  private void drawIndicators(int count){
    if(indicators==null)return;indicators.removeAllViews();
    for(int i=0;i<count;i++){final int j=i;FrameLayout hit=new FrameLayout(this);View marker=new View(this);GradientDrawable dot=new GradientDrawable();dot.setColor(i==page?0xfff5f7fb:0x80e1e5e9);dot.setCornerRadius(dp(5));marker.setBackground(dot);
-     hit.addView(marker,new FrameLayout.LayoutParams(dp(i==page?19:6),dp(6),Gravity.CENTER));hit.setContentDescription("Home page "+(i+1));hit.setOnClickListener(v->{Haptics.tap(v,false);if(pager!=null)pager.page(j,true);});indicators.addView(hit,new LinearLayout.LayoutParams(dp(24),-1));}
+     hit.addView(marker,new FrameLayout.LayoutParams(dp(i==page?19:6),dp(6),Gravity.CENTER));hit.setContentDescription(i==0?"Favorites home page":i==count-1?"Customize page":"App page "+i);hit.setOnClickListener(v->{Haptics.tap(v,false);if(pager!=null)pager.page(j,true);});indicators.addView(hit,new LinearLayout.LayoutParams(dp(24),-1));}
  }
  private View tile(ResolveInfo a){
    FitTile tile=new FitTile(this);tile.setOrientation(LinearLayout.VERTICAL);tile.setGravity(Gravity.CENTER);tile.setPadding(dp(3),dp(4),dp(3),dp(4));tile.setContentDescription(label(a));tile.setFocusable(true);tile.setClickable(true);tile.setOnFocusChangeListener((v,focus)->v.setBackground(focus?shape(0x33333333,0x22222222,0x99eeeeee,14):null));
@@ -115,7 +209,7 @@ public final class MainActivity extends Activity {
    }
    return tile;
  }
- private void launch(ResolveInfo a){if(a.activityInfo.packageName.equals(getPackageName())&&a.activityInfo.name.equals(SettingsActivity.class.getName())){settings();return;}Intent i=new Intent(Intent.ACTION_MAIN);i.addCategory(Intent.CATEGORY_LAUNCHER);i.setComponent(new ComponentName(a.activityInfo.packageName,a.activityInfo.name));i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);open(i);}
+ private void launch(ResolveInfo a){if(a.activityInfo.packageName.equals(getPackageName())&&a.activityInfo.name.equals(SettingsActivity.class.getName())){settings();return;}Intent i=new Intent(Intent.ACTION_MAIN);i.addCategory(Intent.CATEGORY_LAUNCHER);i.setComponent(new ComponentName(a.activityInfo.packageName,a.activityInfo.name));i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);try{startActivity(i);Favorites.record(this,id(a));}catch(ActivityNotFoundException|SecurityException e){Toast.makeText(this,"Not available on this phone",Toast.LENGTH_SHORT).show();}}
  private void open(Intent i){try{startActivity(i);}catch(ActivityNotFoundException|SecurityException e){Toast.makeText(this,"Not available on this phone",Toast.LENGTH_SHORT).show();}}
  private void search(){
    closeTray(false);arranging=false;searching=true;base(true);LinearLayout bar=horizontal();TextView back=text("‹",32,SILVER);back.setContentDescription("Back to Home");back.setOnClickListener(v->{Haptics.tap(v,false);home(false,0);});bar.addView(back,new LinearLayout.LayoutParams(dp(44),dp(50)));TextView title=text("Search",24,SILVER);title.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);bar.addView(title,new LinearLayout.LayoutParams(0,dp(50),1));root.addView(bar);
