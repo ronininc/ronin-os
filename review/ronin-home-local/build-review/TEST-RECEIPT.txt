@@ -11,4 +11,10 @@ uses-permission: name='android.permission.VIBRATE'
 10/10 page snap checks passed
 5/5 shortcut slot allowlist/order/limit checks passed
 8/8 modal tray selection checks passed
-1.7 emulator actual Settings tile passed, focus behind tray reproduced. 1.8 emulator retest pending; no physical Pixel or security layer claim.
+1.7 emulator Settings tile passed; focus behind tray reproduced.
+1.8 exact APK on isolated API 37 QA emulator:
+PASS Settings actual controls; Settings launched from Home tile.
+PASS L1 tray reveal; first pinned Calendar focused; D-pad down/up remained in tray.
+PASS B dismissal.
+First A-launch check was not confirmed by its foreground parser. Separate retest selected only Clock and sent Android gamepad A: PASS, foreground component com.google.android.deskclock/com.android.deskclock.DeskClock.
+No physical Pixel, controller hardware, vibration, or security-layer validation. No real agent app was launched.
