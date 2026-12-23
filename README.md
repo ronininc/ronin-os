@@ -1,46 +1,89 @@
-# Ronin OS for Android
+# RONIN OS
 
-## Download for Android — Ronin Home 1.14
+**Your phone. Your workspace. Your choice.**
 
-[**Download the signed APK**](https://github.com/ronininc/ronin-os/raw/refs/heads/main/downloads/Ronin-Home.apk) · [Download details and verification](downloads/README.md) · [SHA-256](downloads/Ronin-Home.apk.sha256)
+Ronin Home is an open-source native Android launcher and keyboard that puts the apps and information you choose at the center of your phone. Its silver-and-black glass-inspired interface combines horizontal app pages, a fixed quick-access dock, customizable shortcuts and a first-page Mission Command dashboard. The launcher operates locally, without requiring an AI account or cloud connection.
 
-The default downloadable APK is the standalone Ronin Home launcher for Android
-12 or newer, with first-page Mission Command, a glass shortcut dock, horizontal
-app pages, touch-driven motion, custom wallpaper, Settings and Ronin Keyboard.
-Select it as Home using Android's standard settings. It does not replace
-Android firmware, root the device, or grant blanket permissions.
+## Download Ronin Home 1.14
 
-- [Source and revision notes for the downloadable launcher](review/ronin-home-local/README.md)
-- [Fresh 1.14 test receipt](review/ronin-home-local/build-review/TEST-RECEIPT-1.14.txt)
-- [License: Apache 2.0](LICENSE)
+[**↓ Download the signed Android APK**](https://github.com/ronininc/ronin-os/raw/refs/heads/main/downloads/Ronin-Home.apk)
 
-The repository also retains its separate Android assistant/transport source
-and design reference. Those components are not included in the downloadable
-Ronin Home APK, and their separate source-build instructions are
-[native/README.md](native/README.md). No models, private deployment settings
-or release signing credentials are distributed.
+Android 12 or newer (API 31+) · Package `org.ronininc.home` · Version code 15 · [SHA-256 checksum](downloads/Ronin-Home.apk.sha256) · [Download details](downloads/README.md) · [Apache License 2.0](LICENSE)
 
-## Access and connections
+## In action
 
-For the separate assistant source, Android grants Home, assistant, microphone, and notification access
-separately. Select files through Android's file picker. The Studio receives
-a file only after an explicit, scoped share over a configured and approved
-connection. Changing the launcher does not grant access to other apps'
-private data.
+Actual screenshots of the exact public 1.14 APK running in a dedicated Android API 37 emulator. These are not design mockups or screenshots of a connected Studio.
 
-Company connection addresses in this source copy are reserved placeholders;
-they do not enroll against a live CRM. A live Studio also needs its own
-enrollment, permissions, and backend setup. This repository does not claim
-that an unconfigured phone is paired or that third-party voice providers
-are connected.
+| Mission Command and quick dock | Horizontal app pages |
+|:---:|:---:|
+| <img src="docs/screenshots/ronin-home-1.14/01-home.png" width="280" alt="Mission Command with Home Node widget slot, favorites and four quick dock buttons"> | <img src="docs/screenshots/ronin-home-1.14/02-app-pages.png" width="280" alt="Native app grid over wallpaper with the persistent quick dock"> |
+| **Wallpaper-preserving app search and keyboard** | **Ronin Settings** |
+| <img src="docs/screenshots/ronin-home-1.14/03-search-keyboard.png" width="280" alt="Search for Camera using the native Ronin keyboard"> | <img src="docs/screenshots/ronin-home-1.14/04-settings.png" width="280" alt="Favorites, grid, icon size, wallpaper and keyboard settings"> |
+| **Unfolding shortcut tray** | **Motion, haptic and keyboard controls** |
+| <img src="docs/screenshots/ronin-home-1.14/06-side-tray.png" width="280" alt="Left shortcut tray containing four selected apps"> | <img src="docs/screenshots/ronin-home-1.14/05-settings-more.png" width="280" alt="Side shortcuts, reduced motion and touch feedback settings"> |
+
+Third-party app icons in screenshots are supplied by installed Android apps, not distributed as Ronin icon assets.
+
+## Features
+
+### Mission Command
+- Dedicated first page, with six large, editable favorites. Pick your own apps or use the local most-launched ranking. Ranking counts only explicit launches from Ronin Home.
+- One large native Android widget slot for an installed Home Node status provider or other compatible widget.
+- Honest disconnected state when no widget is chosen. Pairing and telemetry belong to the provider; the launcher does not invent project progress or RAM readings.
+
+### Navigation and quick access
+- Horizontally swipeable app pages that track finger movement and settle using distance-based transitions. The pill indicator tracks the selected page.
+- Long-press and drag app icons to reorder them; a final customization page provides access to settings.
+- Persistent glass dock for the native Phone, Messages, Browser and Camera apps. Tapping opens the corresponding app; Ronin does not automatically call, send messages, capture photos or navigate to a website.
+- Swipe up for local app search and swipe down or use Back to return home. Search initially shows no results until a name is typed.
+- Two unfolding edge shortcut trays, up to four installed apps on each side. Optionally hide pinned apps from the regular app grid.
+- External keyboard navigation and controller bindings are implemented for supported focus and page controls.
+
+### Appearance and interaction
+- Black and silver translucent gradient surfaces, rounded choices, depth and pressed-state feedback.
+- Shared touch-driven motion for app pages, tiles, dock, trays, settings and Ronin Keyboard.
+- User-selectable photo wallpaper with local, private storage and center-crop rendering. The wallpaper remains visible under Search and Settings.
+- Adjustable three-, four- or five-column app grid, icon sizes and label visibility.
+- Reduced-motion option respects Android animation settings. Touch and keyboard feedback request short haptic pulses, subject to the device's vibration settings.
+
+### Ronin Keyboard
+- Native Android input method, enabled and selected using Android's standard settings.
+- Obsidian keys with silver lettering or the inverse silver-on-black style.
+- Inverted keypress colors and responsive press states, letters, symbols, number and phone layouts, Unicode emoji and included Microsoft Fluent Emoji artwork.
+- Local GIF picker and explicit insertion in editors that support GIF content. No cloud GIF search, input-history collection, clipboard monitoring or text personalization. Predictive typing is not included in this build.
+
+### Protection and device settings
+- Opens real Android default Home, keyboard, security, network/VPN, wallpaper, system update and vibration settings.
+- Choose an already installed protection provider and open its own interface. Displays a read-only view of Android's active network VPN transport.
+- **This APK is a launcher, not a replacement for Android firmware or its security model.** It requests only `VIBRATE` and `ACCESS_NETWORK_STATE`, has no `INTERNET` permission, and does not activate a device-wide firewall, PQC encryption or private remote network.
+
+## Get started
+
+1. [Download the APK](https://github.com/ronininc/ronin-os/raw/refs/heads/main/downloads/Ronin-Home.apk) and install through Android's normal package installer.
+2. Open **Ronin Home**, then open **Ronin Settings → Default Home** and select Ronin in Android's Home app chooser.
+3. Set your wallpaper and grid. Use **Favorites home** or **Left tray / Right tray** to customize shortcuts.
+4. To use the keyboard in other apps, select **Enable Ronin Keyboard**, then **Choose keyboard** in Ronin Settings.
+5. To restore your previous launcher or keyboard, use Android's corresponding default-app/input-method settings.
+
+## Verification and known limits
+
+The exact published APK is signed and independently re-downloadable. A fresh Android 35 source compile generated identical DEX and resource/manifest/asset bytes; **83/83 local regression checks passed**. The API 37 emulator subsequently confirmed cold launch, horizontal swipes, swipe-up search, native keyboard rendering, Settings, four configured side shortcuts and **all four dock targets opening**. It also confirmed Android's widget picker and an [optional native Analog Clock widget](docs/screenshots/ronin-home-1.14/widget-analog-result.png).
+
+Not everything is proven on a physical phone. The emulator Battery widget reported “Couldn't add widget,” and the system navigation indicator can overlap bottom keyboard controls on that emulator. Real Pixel gesture feel, haptics, physical controller behavior, GIF insertion in third-party editors, wallpaper persistence on device, live home-node metrics and device-wide PQC remain unverified. No fake telemetry or live backend is included.
+
+- [Fresh 83-check build receipt](review/ronin-home-local/build-review/TEST-RECEIPT-1.14.txt)
+- [Actual emulator test receipt and known limitations](review/ronin-home-local/build-review/EMULATOR-1.14-RECEIPT.md)
+- [Screenshot digests](docs/screenshots/ronin-home-1.14/screenshots-manifest.json)
+
+## Source and contributions
+
+- [Ronin Home 1.14 source and revision notes](review/ronin-home-local/README.md)
+- [Android launcher implementation](review/ronin-home-local/src)
+- [Local regression tests](review/ronin-home-local/tests)
+- [Download details and checksum](downloads/README.md)
+
+The repository separately retains Android assistant and native transport source and design references. Those components are not bundled in this Ronin Home APK; see [native source instructions](native/README.md). No Kingmaker or Solomon compute runtime, model weights, private deployment settings, live enrollment or release signing credentials are distributed in the launcher.
 
 ## License
 
-The Ronin OS launcher source in this repository is licensed by Ronin Inc.
-under [Apache License 2.0](LICENSE), which permits commercial and
-noncommercial use, modification, and redistribution under its terms.
-See [NOTICE](NOTICE) for attribution. Microsoft Fluent Emoji assets included in
-the APK remain [MIT-licensed](review/ronin-home-local/assets/emoji/LICENSE.txt).
-Third-party dependencies obtained during a build retain their own licenses. This license does not apply to
-separately distributed Studio services, Kingmaker or Solomon backends,
-model weights, or private release tooling.
+Ronin Inc.'s launcher code is licensed under [Apache License 2.0](LICENSE). See [NOTICE](NOTICE). Commercial and noncommercial use, modification and redistribution are permitted under the license's terms. Bundled Microsoft Fluent Emoji artwork remains [MIT-licensed](review/ronin-home-local/assets/emoji/LICENSE.txt); [asset provenance](review/ronin-home-local/assets/emoji/SOURCE.json) is included. Other third-party components retain their own licenses. The launcher license does not extend to separately distributed Studio services, Kingmaker or Solomon backends, model weights or private release tooling.

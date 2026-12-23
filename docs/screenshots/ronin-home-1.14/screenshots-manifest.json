@@ -1,0 +1,44 @@
+[
+  {
+    "path": "01-home.png",
+    "sha256": "c848aff60f3cd0a9f4a863cc3f7befda84907d02ec7c7dc14bfdfc967a206bb4",
+    "bytes": 1060087,
+    "original_sha256": "9839230bdf08aed720204382a498883dbe0347ce8ed3802e7d16db2152ae67b6"
+  },
+  {
+    "path": "02-app-pages.png",
+    "sha256": "dcf2984ca8c07ba896d6f7b212bff9387b461de03c64f4457e638a97b0f25d56",
+    "bytes": 1389223,
+    "original_sha256": "1df401b8e4b3008e3a51b69980798a419c7580dcf1609bed4be03a7b2033f729"
+  },
+  {
+    "path": "03-search-keyboard.png",
+    "sha256": "dac122f345d2c56b0e00f696ccac14d9677d584f5b5906bf56eff0aae383df7c",
+    "bytes": 946615,
+    "original_sha256": "1179857b98de3e4cb3073380d3f07e6eacdf2d3e994f2c437d539453a6787eca"
+  },
+  {
+    "path": "04-settings.png",
+    "sha256": "af6fc0960bf52ded6db895973e495d25c1469a07a0916f335f896da9e1e1d702",
+    "bytes": 599237,
+    "original_sha256": "8b2db119c47d17bd602281b7df9594519d6f991d0b6961f5d9a57192a7568eca"
+  },
+  {
+    "path": "05-settings-more.png",
+    "sha256": "c08c65be5f684ee96f4c52d34d2df33948a381ab1fff079426d33250874c7883",
+    "bytes": 573206,
+    "original_sha256": "89815a013f01d0344758b0608627adc7ccd07360e38386985ccb4c84f9f023c2"
+  },
+  {
+    "path": "06-side-tray.png",
+    "sha256": "6cb04965d5c77fe5769f31b4d962e8dc65cb78897b0934420f3f34f743e5116b",
+    "bytes": 837042,
+    "original_sha256": "cafc8e9854202c3ed15f15e85fba64f159a26f4c28e31f2f4365753884c8a1d5"
+  },
+  {
+    "path": "widget-analog-result.png",
+    "sha256": "a7203bc5c3d5ee54ffd1f93c3d0cc1a904e38c9b44131f1db9a8f381e705efbb",
+    "bytes": 1019220,
+    "original_sha256": "f34715056e8a8783d892b6712d4a335994d8d20c65d55bceedda8f0142ce2a2b"
+  }
+]
