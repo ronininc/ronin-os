@@ -13,14 +13,15 @@ import java.util.function.IntConsumer;
 /** One-to-one drag of the actual neighboring views, not a post-release content swap. */
 final class HomePager extends ViewGroup {
  private final IntConsumer listener;
+ private final java.util.function.Consumer<Float> progress;
  private final int slop;
  private int selected, startPage, startScroll;
  private float x,y;
  private VelocityTracker velocity;
  private ValueAnimator animation;
  private boolean dragging,vertical;
- HomePager(Context c,List<View> pages,int initial,IntConsumer listener){
-   super(c);this.listener=listener;slop=ViewConfiguration.get(c).getScaledTouchSlop();
+ HomePager(Context c,List<View> pages,int initial,IntConsumer listener,java.util.function.Consumer<Float> progress){
+   super(c);this.listener=listener;this.progress=progress;slop=ViewConfiguration.get(c).getScaledTouchSlop();
    setClipChildren(true);setClipToPadding(true);setWillNotDraw(true);
    for(View page:pages)addView(page,new LayoutParams(LayoutParams.MATCH_PARENT,LayoutParams.MATCH_PARENT));
    selected=clamp(initial);
@@ -34,15 +35,21 @@ final class HomePager extends ViewGroup {
  }
  @Override protected void onLayout(boolean changed,int l,int t,int r,int b){
    int w=r-l,h=b-t;for(int i=0;i<getChildCount();i++)getChildAt(i).layout(i*w,0,(i+1)*w,h);
-   if(changed&&!dragging)scrollTo(selected*w,0);
+   if(changed&&!dragging)scrollTo(selected*w,0);updatePresentation();
  }
  int currentPage(){return selected;}
  void page(int next,boolean animate){
    selected=clamp(next);listener.accept(selected);int target=selected*getWidth();
    if(animation!=null)animation.cancel();
-   if(!animate||getWidth()==0){scrollTo(target,0);return;}
-   animation=ValueAnimator.ofInt(getScrollX(),target);animation.setDuration(220);animation.setInterpolator(new DecelerateInterpolator(1.5f));
+   if(!animate||getWidth()==0||!MotionFX.enabled(getContext())){scrollTo(target,0);return;}
+   animation=ValueAnimator.ofInt(getScrollX(),target);animation.setDuration(MotionPolicy.settleMillis((float)Math.abs(target-getScrollX())/getWidth()));animation.setInterpolator(MotionFX.ease());
    animation.addUpdateListener(a->scrollTo((Integer)a.getAnimatedValue(),0));animation.start();
+ }
+ @Override protected void onScrollChanged(int l,int t,int oldl,int oldt){super.onScrollChanged(l,t,oldl,oldt);updatePresentation();}
+ private void updatePresentation(){
+   if(getWidth()==0)return;float position=(float)getScrollX()/getWidth();boolean motion=MotionFX.enabled(getContext());
+   for(int i=0;i<getChildCount();i++){View child=getChildAt(i);float distance=i-position;float scale=motion?MotionPolicy.pageScale(distance):1f;child.setScaleX(scale);child.setScaleY(scale);child.setAlpha(motion?MotionPolicy.pageAlpha(distance):1f);}
+   progress.accept(position);
  }
  @Override public boolean dispatchTouchEvent(MotionEvent e){
    int a=e.getActionMasked();

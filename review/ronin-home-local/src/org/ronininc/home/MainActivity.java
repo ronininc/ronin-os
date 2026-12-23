@@ -27,15 +27,15 @@ public final class MainActivity extends Activity {
  private int page=0, rows=4; private boolean arranging;
  private static final class LocalDrag {final String app; LocalDrag(String a){app=a;}}
  private void moveApp(String app,int target){if(target<0||!order.contains(app))return;order.remove(app);order.add(Math.min(target,order.size()),app);saveOrder();refresh();home(false,0);} private boolean searching=false;
- private float sx,sy; private boolean gestureConsumed;
+ private float sx,sy; private boolean gestureConsumed,openingSearch;
  private EditText searchField; private ScrollView resultScroll; private boolean returning;
  private android.graphics.Bitmap homeWallpaper;
  private int dp(float n){return Math.round(n*getResources().getDisplayMetrics().density);}
  private String id(ResolveInfo a){return a.activityInfo.packageName+"/"+a.activityInfo.name;}
  private String label(ResolveInfo a){return a.loadLabel(getPackageManager()).toString();}
- @Override public void onCreate(Bundle b){super.onCreate(b);widgetManager=AppWidgetManager.getInstance(this);widgetHost=new AppWidgetHost(this,1901);if(b!=null)pendingWidget=b.getInt("pendingWidget",-1);getWindow().setFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER,WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER); getWindow().setStatusBarColor(Color.TRANSPARENT);getWindow().setNavigationBarColor(Color.TRANSPARENT);homeWallpaper=WallpaperStore.read(this);refresh();home(false,0);offerDefaultHome();}
+ @Override public void onCreate(Bundle b){super.onCreate(b);widgetManager=AppWidgetManager.getInstance(this);widgetHost=new AppWidgetHost(this,1901);if(b!=null)pendingWidget=b.getInt("pendingWidget",-1);getWindow().setFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER,WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER); getWindow().setStatusBarColor(Color.TRANSPARENT);getWindow().setNavigationBarColor(Color.TRANSPARENT);homeWallpaper=WallpaperStore.read(this);refresh();home(false,0);}
  @Override public void onResume(){super.onResume();if(root!=null&&!searching){page=0;homeWallpaper=WallpaperStore.read(this);refresh();home(false,0);}}
- @Override protected void onNewIntent(Intent i){super.onNewIntent(i);setIntent(i);searching=false;page=0;homeWallpaper=WallpaperStore.read(this);refresh();home(false,0);offerDefaultHome();}
+ @Override protected void onNewIntent(Intent i){super.onNewIntent(i);setIntent(i);searching=false;page=0;homeWallpaper=WallpaperStore.read(this);refresh();home(false,0);}
  private void refresh(){
    apps.clear(); Intent q=new Intent(Intent.ACTION_MAIN);q.addCategory(Intent.CATEGORY_LAUNCHER);
    for(ResolveInfo a:getPackageManager().queryIntentActivities(q,0))
@@ -52,9 +52,9 @@ public final class MainActivity extends Activity {
  private GradientDrawable shape(int a,int b,int stroke,int radius){
    GradientDrawable g=new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{a,b});g.setCornerRadius(dp(radius));g.setStroke(dp(1),stroke);return g;
  }
- private Drawable satin(){return new RippleDrawable(android.content.res.ColorStateList.valueOf(0x55ffffff),shape(0xff242424,0xff111111,0xff363636,14),null);}
+ private Drawable satin(){return MotionFX.glassButton(this,16);}
  private TextView text(String s,float size,int color){TextView t=new TextView(this);t.setText(s);t.setTextSize(size);t.setTextColor(color);t.setGravity(Gravity.CENTER);return t;}
- private TextView button(String s,Runnable r){TextView t=text(s,15,SILVER);t.setTypeface(Typeface.create("sans-serif-medium",0));t.setPadding(dp(14),0,dp(14),0);t.setMinHeight(dp(48));t.setBackground(satin());t.setElevation(dp(2));t.setOnClickListener(v->{Haptics.tap(v,false);r.run();});return t;}
+ private TextView button(String s,Runnable r){TextView t=text(s,15,SILVER);t.setTypeface(Typeface.create("sans-serif-medium",0));t.setPadding(dp(14),0,dp(14),0);t.setMinHeight(dp(48));t.setBackground(satin());t.setElevation(dp(2));MotionFX.press(t,false);t.setOnClickListener(v->{Haptics.tap(v,false);r.run();});return t;}
  private LinearLayout vertical(){LinearLayout l=new LinearLayout(this);l.setOrientation(1);return l;}
  private LinearLayout horizontal(){LinearLayout l=new LinearLayout(this);l.setGravity(Gravity.CENTER_VERTICAL);return l;}
  private void base(boolean dark){
@@ -69,7 +69,7 @@ public final class MainActivity extends Activity {
  }
  private void home(boolean move,int direction){
    if(searchField!=null){InputMethodManager im=getSystemService(InputMethodManager.class);if(im!=null)im.hideSoftInputFromWindow(searchField.getWindowToken(),0);}
-   searching=false;searchField=null;resultScroll=null;returning=false;
+   boolean wasSearching=searching;searching=false;searchField=null;resultScroll=null;returning=false;openingSearch=false;
    android.content.SharedPreferences prefs=getSharedPreferences("appearance",0);
    cols=Math.max(3,Math.min(5,prefs.getInt("columns",4)));
    iconSize=Math.max(42,Math.min(64,prefs.getInt("iconSize",56)));labels=prefs.getBoolean("labels",true);
@@ -100,11 +100,9 @@ public final class MainActivity extends Activity {
      }
      deck.add(screen);
    }
-   pager=new HomePager(this,deck,page,p->{page=p;drawIndicators(deck.size());});root.addView(pager,new LinearLayout.LayoutParams(-1,0,1));
-   indicators=horizontal();indicators.setGravity(Gravity.CENTER);root.addView(indicators,new LinearLayout.LayoutParams(-1,dp(32)));drawIndicators(deck.size());
-   LinearLayout dock=horizontal();dock.setGravity(Gravity.CENTER);dock.setPadding(dp(12),dp(4),dp(12),dp(4));
-   TextView search=button("⌕   Search",this::search);search.setTextSize(15);search.setBackground(new RippleDrawable(android.content.res.ColorStateList.valueOf(0x33ffffff),shape(0xab303030,0x8a0a0a0a,0x55ffffff,27),null));
-   dock.addView(search,new LinearLayout.LayoutParams(dp(160),dp(49)));root.addView(dock,new LinearLayout.LayoutParams(-1,dp(59))); if(!arranging)addHandles();
+   pager=new HomePager(this,deck,page,p->{page=p;},this::updateIndicators);root.addView(pager,new LinearLayout.LayoutParams(-1,0,1));
+   indicators=horizontal();indicators.setGravity(Gravity.CENTER);root.addView(indicators,new LinearLayout.LayoutParams(-1,dp(32)));drawIndicators(deck.size());if(wasSearching)MotionFX.enter(pager,-dp(12));
+   root.addView(QuickDock.create(this),new LinearLayout.LayoutParams(-1,dp(68)));if(!arranging)addHandles();
  }
   @Override protected void onStart(){super.onStart();if(widgetHost!=null)try{widgetHost.startListening();}catch(RuntimeException ignored){}}
  @Override protected void onStop(){if(widgetHost!=null)try{widgetHost.stopListening();}catch(RuntimeException ignored){}super.onStop();}
@@ -177,7 +175,7 @@ public final class MainActivity extends Activity {
  }
  private View favoriteTile(ResolveInfo a){
    LinearLayout card=vertical();card.setGravity(Gravity.CENTER);card.setPadding(dp(12),dp(10),dp(12),dp(8));
-   card.setBackground(favoriteSurface(false));card.setElevation(dp(3));card.setFocusable(true);card.setClickable(true);
+   card.setBackground(favoriteSurface(false));card.setElevation(dp(3));card.setFocusable(true);card.setClickable(true);MotionFX.press(card,false);
    card.setOnFocusChangeListener((v,f)->v.setBackground(favoriteSurface(f)));
    FrameLayout iconFrame=new FrameLayout(this);
    if(a!=null){
@@ -195,22 +193,26 @@ public final class MainActivity extends Activity {
    return card;
  }
  private Drawable favoriteSurface(boolean focused){
-   return new RippleDrawable(android.content.res.ColorStateList.valueOf(0x48ffffff),shape(0xed252525,0xf00c0c0c,focused?0xffe9e9e9:0xff555555,23),null);
+   return new RippleDrawable(android.content.res.ColorStateList.valueOf(0x48ffffff),focused?shape(0xdd3e3e3e,0xf0181818,0xffe9e9e9,23):MotionFX.glass(this,23,false),null);
  }
  private void editFavorites(){closeTray(false);Favorites.edit(this,apps,()->{page=0;refresh();home(false,0);});}
  private void drawIndicators(int count){
    if(indicators==null)return;indicators.removeAllViews();
-   for(int i=0;i<count;i++){final int j=i;FrameLayout hit=new FrameLayout(this);View marker=new View(this);GradientDrawable dot=new GradientDrawable();dot.setColor(i==page?0xfff5f7fb:0x80e1e5e9);dot.setCornerRadius(dp(5));marker.setBackground(dot);
-     hit.addView(marker,new FrameLayout.LayoutParams(dp(i==page?19:6),dp(6),Gravity.CENTER));hit.setContentDescription(i==0?"Favorites home page":i==count-1?"Customize page":"App page "+i);hit.setOnClickListener(v->{Haptics.tap(v,false);if(pager!=null)pager.page(j,true);});indicators.addView(hit,new LinearLayout.LayoutParams(dp(24),-1));}
+   for(int i=0;i<count;i++){final int j=i;FrameLayout hit=new FrameLayout(this);View marker=new View(this);GradientDrawable dot=new GradientDrawable();dot.setColor(0xfff5f5f5);dot.setCornerRadius(dp(5));marker.setBackground(dot);
+     hit.addView(marker,new FrameLayout.LayoutParams(dp(7),dp(6),Gravity.CENTER));hit.setTag(marker);hit.setContentDescription(i==0?"Favorites home page":i==count-1?"Customize page":"App page "+i);hit.setOnClickListener(v->{Haptics.tap(v,false);if(pager!=null)pager.page(j,true);});indicators.addView(hit,new LinearLayout.LayoutParams(dp(24),-1));}
+   updateIndicators(page);
+ }
+ private void updateIndicators(float position){
+   if(indicators==null)return;
+   for(int i=0;i<indicators.getChildCount();i++){View marker=(View)indicators.getChildAt(i).getTag();if(marker!=null){float delta=i-position;marker.setScaleX(MotionPolicy.indicator(delta));marker.setAlpha(MotionPolicy.indicatorAlpha(delta));}}
  }
  private View tile(ResolveInfo a){
-   FitTile tile=new FitTile(this);tile.setOrientation(LinearLayout.VERTICAL);tile.setGravity(Gravity.CENTER);tile.setPadding(dp(3),dp(4),dp(3),dp(4));tile.setContentDescription(label(a));tile.setFocusable(true);tile.setClickable(true);tile.setOnFocusChangeListener((v,focus)->v.setBackground(focus?shape(0x33333333,0x22222222,0x99eeeeee,14):null));
+   FitTile tile=new FitTile(this);tile.setOrientation(LinearLayout.VERTICAL);tile.setGravity(Gravity.CENTER);tile.setPadding(dp(3),dp(4),dp(3),dp(4));tile.setContentDescription(label(a));tile.setFocusable(true);tile.setClickable(true);MotionFX.press(tile,false);tile.setOnFocusChangeListener((v,focus)->v.setBackground(focus?shape(0x33333333,0x22222222,0x99eeeeee,14):null));
    FrameLayout frame=new FrameLayout(this);frame.setElevation(dp(4));ImageView icon=new ImageView(this);icon.setImageDrawable(a.loadIcon(getPackageManager()));icon.setScaleType(ImageView.ScaleType.FIT_CENTER);FrameLayout.LayoutParams ip=new FrameLayout.LayoutParams(dp(iconSize),dp(iconSize),Gravity.CENTER);frame.addView(icon,ip);tile.addView(frame,new LinearLayout.LayoutParams(dp(iconSize+4),dp(iconSize+4)));
    TextView name=text(label(a),12,SILVER);name.setVisibility(labels||searching?View.VISIBLE:View.GONE);name.setMaxLines(2);name.setEllipsize(android.text.TextUtils.TruncateAt.END);name.setShadowLayer(dp(3),0,1,Color.BLACK);tile.addView(name,new LinearLayout.LayoutParams(-1,dp(30)));tile.bind(frame,icon,name,dp(iconSize));
    tile.setOnClickListener(v->{Haptics.tap(v,false);launch(a);});
-   tile.setOnLongClickListener(v->{new AlertDialog.Builder(this).setTitle(label(a)).setItems(new String[]{"Rearrange by drag","Move earlier","Move later","Move to first page","App info"},(d,i)->{int n=order.indexOf(id(a));if(n<0)return;if(i==4){open(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,android.net.Uri.parse("package:"+a.activityInfo.packageName)));return;} if(i==0){Toast.makeText(this,"Hold an app and drag onto another app",Toast.LENGTH_SHORT).show(); arranging=true;home(false,0);return;} int target=i==1?Math.max(0,n-1):i==2?Math.min(order.size()-1,n+1):0;moveApp(id(a),target);}).show();return true;});
-   if(arranging&&!searching) {
-     tile.setOnLongClickListener(v->v.startDragAndDrop(ClipData.newPlainText("Ronin local rearrange",""),new View.DragShadowBuilder(v),new LocalDrag(id(a)),0));
+   if(!searching) {
+     tile.setOnLongClickListener(v->{Haptics.tap(v,false);return v.startDragAndDrop(ClipData.newPlainText("Ronin local rearrange",""),new View.DragShadowBuilder(v),new LocalDrag(id(a)),0);});
      tile.setOnDragListener((v,e)->{if(!(e.getLocalState() instanceof LocalDrag))return false;
        switch(e.getAction()){case DragEvent.ACTION_DRAG_STARTED:return true;case DragEvent.ACTION_DRAG_ENTERED:v.setAlpha(.55f);return true;case DragEvent.ACTION_DRAG_EXITED:case DragEvent.ACTION_DRAG_ENDED:v.setAlpha(1f);return true;case DragEvent.ACTION_DROP:LocalDrag drag=(LocalDrag)e.getLocalState();v.setAlpha(1f);moveApp(drag.app,order.indexOf(id(a)));return true;default:return true;}
      });
@@ -220,17 +222,17 @@ public final class MainActivity extends Activity {
  private void launch(ResolveInfo a){if(a.activityInfo.packageName.equals(getPackageName())&&a.activityInfo.name.equals(SettingsActivity.class.getName())){settings();return;}Intent i=new Intent(Intent.ACTION_MAIN);i.addCategory(Intent.CATEGORY_LAUNCHER);i.setComponent(new ComponentName(a.activityInfo.packageName,a.activityInfo.name));i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);try{startActivity(i);Favorites.record(this,id(a));}catch(ActivityNotFoundException|SecurityException e){Toast.makeText(this,"Not available on this phone",Toast.LENGTH_SHORT).show();}}
  private void open(Intent i){try{startActivity(i);}catch(ActivityNotFoundException|SecurityException e){Toast.makeText(this,"Not available on this phone",Toast.LENGTH_SHORT).show();}}
  private void search(){
-   closeTray(false);arranging=false;searching=true;base(true);LinearLayout bar=horizontal();TextView back=text("‹",32,SILVER);back.setContentDescription("Back to Home");back.setOnClickListener(v->{Haptics.tap(v,false);home(false,0);});bar.addView(back,new LinearLayout.LayoutParams(dp(44),dp(50)));TextView title=text("Search",24,SILVER);title.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);bar.addView(title,new LinearLayout.LayoutParams(0,dp(50),1));root.addView(bar);
+   closeTray(false);arranging=false;searching=true;openingSearch=false;base(false);root.setBackgroundColor(0x38000000);LinearLayout bar=horizontal();TextView back=text("‹",32,SILVER);back.setContentDescription("Back to Home");MotionFX.press(back,false);back.setOnClickListener(v->{Haptics.tap(v,false);home(false,0);});bar.addView(back,new LinearLayout.LayoutParams(dp(44),dp(50)));TextView title=text("Search",24,SILVER);title.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);bar.addView(title,new LinearLayout.LayoutParams(0,dp(50),1));root.addView(bar);
    searchField=new EditText(this);searchField.setSingleLine(true);searchField.setTextColor(SILVER);searchField.setHintTextColor(0xff999999);searchField.setHint("Search apps");searchField.setContentDescription("Search installed apps");
-   searchField.setBackground(shape(0xff1a1a1a,0xff141414,0xff303030,14));searchField.setPadding(dp(16),0,dp(16),0);searchField.setInputType(InputType.TYPE_CLASS_TEXT);searchField.setImeOptions(EditorInfo.IME_ACTION_SEARCH|EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);searchField.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);searchField.setSaveEnabled(false);searchField.setFilters(new InputFilter[]{new InputFilter.LengthFilter(96)});root.addView(searchField,new LinearLayout.LayoutParams(-1,dp(53)));
+   searchField.setBackground(MotionFX.glass(this,23,false));searchField.setPadding(dp(16),0,dp(16),0);searchField.setInputType(InputType.TYPE_CLASS_TEXT);searchField.setImeOptions(EditorInfo.IME_ACTION_SEARCH|EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);searchField.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);searchField.setSaveEnabled(false);searchField.setFilters(new InputFilter[]{new InputFilter.LengthFilter(96)});root.addView(searchField,new LinearLayout.LayoutParams(-1,dp(53)));
    resultScroll=new ScrollView(this);results=vertical();resultScroll.addView(results);root.addView(resultScroll,new LinearLayout.LayoutParams(-1,0,1));
    suggestions=horizontal();root.addView(suggestions,new LinearLayout.LayoutParams(-1,dp(46)));
    searchField.addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence s,int a,int c,int f){} public void onTextChanged(CharSequence s,int a,int b,int c){} public void afterTextChanged(Editable e){filter();}});
-   filter();searchField.requestFocus();searchField.post(()->{if(searching&&searchField!=null){InputMethodManager im=getSystemService(InputMethodManager.class);if(im!=null)im.showSoftInput(searchField,InputMethodManager.SHOW_IMPLICIT);}});
+   filter();MotionFX.enter(root,dp(18));searchField.requestFocus();searchField.post(()->{if(searching&&searchField!=null){InputMethodManager im=getSystemService(InputMethodManager.class);if(im!=null)im.showSoftInput(searchField,InputMethodManager.SHOW_IMPLICIT);}});
  }
  private void filter(){if(searchField==null)return;results.removeAllViews();suggestions.removeAllViews();String q=searchField.getText().toString().trim();if(q.isEmpty())return;
    List<ResolveInfo> found=new ArrayList<>();for(ResolveInfo a:apps)if(label(a).toLowerCase(Locale.ROOT).contains(q.toLowerCase(Locale.ROOT)))found.add(a);
-   for(int j=0;j<Math.min(3,found.size());j++){ResolveInfo a=found.get(j);TextView b=text(label(a),14,SILVER);b.setOnClickListener(v->{Haptics.tap(v,false);launch(a);});b.setBackground(new RippleDrawable(android.content.res.ColorStateList.valueOf(0x33ffffff),new ColorDrawable(Color.TRANSPARENT),new ColorDrawable(Color.WHITE)));b.setSingleLine();b.setEllipsize(android.text.TextUtils.TruncateAt.END);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,dp(44),1);p.setMargins(dp(3),0,dp(3),0);suggestions.addView(b,p);}
+   for(int j=0;j<Math.min(3,found.size());j++){ResolveInfo a=found.get(j);TextView b=text(label(a),14,SILVER);MotionFX.press(b,false);b.setOnClickListener(v->{Haptics.tap(v,false);launch(a);});b.setBackground(new RippleDrawable(android.content.res.ColorStateList.valueOf(0x33ffffff),new ColorDrawable(Color.TRANSPARENT),new ColorDrawable(Color.WHITE)));b.setSingleLine();b.setEllipsize(android.text.TextUtils.TruncateAt.END);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,dp(44),1);p.setMargins(dp(3),0,dp(3),0);suggestions.addView(b,p);}
    for(int j=0;j<found.size();j+=cols){LinearLayout row=horizontal();results.addView(row,new LinearLayout.LayoutParams(-1,dp(110)));for(int c=0;c<cols;c++)if(j+c<found.size())row.addView(tile(found.get(j+c)),new LinearLayout.LayoutParams(0,-1,1));else row.addView(new View(this),new LinearLayout.LayoutParams(0,-1,1));}
  }
  private void settings(){closeTray(false);open(new Intent(this,SettingsActivity.class));}
@@ -244,11 +246,12 @@ public final class MainActivity extends Activity {
    p.leftMargin=left?dp(3)+in.left:0;p.rightMargin=left?0:dp(3)+in.right;return p;
  }
  private View edgeHandle(String side){
-   boolean left=side.equals("left");TextView v=text(left?"›":"‹",23,SILVER);v.setContentDescription("Unfold "+side+" app shortcuts");v.setBackground(shape(0x8a333333,0x77070707,0x80aaaaaa,15));v.setFocusable(true);v.setClickable(true);
+   boolean left=side.equals("left");TextView v=text(left?"›":"‹",23,SILVER);v.setContentDescription("Unfold "+side+" app shortcuts");v.setBackground(MotionFX.glassButton(this,15));v.setFocusable(true);v.setClickable(true);MotionFX.press(v,false);
    v.setOnClickListener(x->{Haptics.tap(v,false);openTray(side);});
    v.setOnTouchListener(new View.OnTouchListener(){float start;public boolean onTouch(View w,MotionEvent e){
-     if(e.getActionMasked()==MotionEvent.ACTION_DOWN){start=e.getRawX();return true;}
-     if(e.getActionMasked()==MotionEvent.ACTION_UP){float dx=e.getRawX()-start;if(Math.abs(dx)<dp(14)||(left?dx>dp(14):dx<-dp(14)))w.performClick();return true;}
+     if(e.getActionMasked()==MotionEvent.ACTION_DOWN){start=e.getRawX();w.setPressed(true);return true;}
+     if(e.getActionMasked()==MotionEvent.ACTION_CANCEL){w.setPressed(false);return true;}
+     if(e.getActionMasked()==MotionEvent.ACTION_UP){w.setPressed(false);float dx=e.getRawX()-start;if(Math.abs(dx)<dp(14)||(left?dx>dp(14):dx<-dp(14)))w.performClick();return true;}
      return true;
    }});return v;
  }
@@ -262,7 +265,7 @@ public final class MainActivity extends Activity {
    LinearLayout panel=vertical();panel.setGravity(Gravity.CENTER_VERTICAL);panel.setPadding(dp(12),dp(16),dp(12),dp(16));panel.setBackground(shape(0xf2232323,0xf2080808,0xff777777,25));panel.setElevation(dp(14));panel.setClickable(true);
    TextView title=text(left?"L E F T":"R I G H T",12,MUTED);panel.addView(title,new LinearLayout.LayoutParams(-1,dp(24)));
    for(String id:ShortcutSlots.get(this,side,apps)){ResolveInfo a=ShortcutSlots.resolve(id,apps);if(a==null)continue;
-     LinearLayout line=horizontal();line.setPadding(dp(8),dp(4),dp(8),dp(4));line.setBackground(satin());line.setFocusable(true);line.setFocusableInTouchMode(true);line.setClickable(true);trayControls.add(line);line.setOnFocusChangeListener((v,focus)->v.setBackground(focus?shape(0xff393939,0xff161616,0xffededed,14):satin()));
+     LinearLayout line=horizontal();line.setPadding(dp(8),dp(4),dp(8),dp(4));line.setBackground(satin());line.setFocusable(true);line.setFocusableInTouchMode(true);line.setClickable(true);MotionFX.press(line,false);trayControls.add(line);line.setOnFocusChangeListener((v,focus)->v.setBackground(focus?shape(0xff393939,0xff161616,0xffededed,14):satin()));
      ImageView icon=new ImageView(this);icon.setImageDrawable(a.loadIcon(getPackageManager()));line.addView(icon,new LinearLayout.LayoutParams(dp(36),dp(36)));
      TextView label=text(label(a),14,SILVER);label.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);label.setSingleLine(true);label.setEllipsize(android.text.TextUtils.TruncateAt.END);label.setPadding(dp(8),0,0,0);line.addView(label,new LinearLayout.LayoutParams(0,dp(48),1));
      LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,dp(56));lp.bottomMargin=dp(7);panel.addView(line,lp);line.setOnClickListener(v->{Haptics.tap(v,false);closeTray(false);launch(a);});
@@ -272,14 +275,14 @@ public final class MainActivity extends Activity {
    if(left)p.leftMargin=dp(8);else p.rightMargin=dp(8);
    tray.addView(panel,p);outer.addView(tray,new FrameLayout.LayoutParams(-1,-1));tray.setTag(panel);
    if(leftHandle!=null)leftHandle.setVisibility(View.GONE);if(rightHandle!=null)rightHandle.setVisibility(View.GONE);
-   panel.setPivotX(left?0:dp(216));panel.setTranslationX(left?-dp(175):dp(175));panel.setScaleX(.78f);panel.setAlpha(.25f);
-   panel.animate().translationX(0).scaleX(1f).alpha(1f).setDuration(230).setInterpolator(new android.view.animation.DecelerateInterpolator(1.7f)).start();
+   if(MotionFX.enabled(this)){panel.setPivotX(left?0:dp(216));panel.setTranslationX(left?-dp(175):dp(175));panel.setScaleX(.88f);panel.setAlpha(.25f);
+   panel.animate().translationX(0).scaleX(1f).alpha(1f).setDuration(265).setInterpolator(MotionFX.ease()).start();}
    trayIndex=TrayFocus.first(trayControls.size());focusTraySelection();
  }
  private void closeTray(boolean animate){
    if(tray==null)return;FrameLayout old=tray;tray=null;View restore=previousFocus;trayControls.clear();
    View panel=(View)old.getTag();Runnable done=()->{if(old.getParent() instanceof ViewGroup)((ViewGroup)old.getParent()).removeView(old);if(tray==null){root.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);root.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);if(leftHandle!=null)leftHandle.setVisibility(View.VISIBLE);if(rightHandle!=null)rightHandle.setVisibility(View.VISIBLE);if(restore!=null&&restore.isAttachedToWindow())restore.requestFocus();}};
-   if(animate&&panel!=null)panel.animate().alpha(0f).scaleX(.88f).setDuration(150).withEndAction(done).start();else done.run();
+   if(animate&&panel!=null&&MotionFX.enabled(this))panel.animate().alpha(0f).scaleX(.88f).setDuration(150).withEndAction(done).start();else done.run();
  }
  private void focusTraySelection(){
    if(trayIndex<0||trayIndex>=trayControls.size())return;
@@ -313,17 +316,10 @@ public final class MainActivity extends Activity {
    }
    return super.dispatchKeyEvent(event);
  }
- private void offerDefaultHome(){
-   Intent entry=getIntent();
-   if(entry==null||!entry.hasCategory(Intent.CATEGORY_LAUNCHER)||HomeRole.held(this)||getPreferences(0).getBoolean("homeOfferSeenV2",false))return;
-   getPreferences(0).edit().putBoolean("homeOfferSeenV2",true).apply();
-   new AlertDialog.Builder(this).setTitle("Make Ronin your Home").setMessage("Choose Ronin Home as Android’s default launcher. You can switch back anytime in Ronin Settings.")
-    .setNegativeButton("Not now",null).setPositiveButton("Set as Home",(d,w)->HomeRole.request(this)).show();
- }
  @Override public boolean dispatchTouchEvent(MotionEvent e){
    if(arranging||tray!=null)return super.dispatchTouchEvent(e);
    int a=e.getActionMasked();
-   if(a==MotionEvent.ACTION_DOWN){sx=e.getX();sy=e.getY();gestureConsumed=false;returning=false;}
+   if(a==MotionEvent.ACTION_DOWN){sx=e.getX();sy=e.getY();gestureConsumed=false;returning=false;openingSearch=false;}
    float dx=e.getX()-sx,dy=e.getY()-sy;
    if(searching){
      if(a==MotionEvent.ACTION_MOVE&&!gestureConsumed&&dy>dp(14)&&dy>Math.abs(dx)*1.4f&&(resultScroll==null||!resultScroll.canScrollVertically(-1))){
@@ -331,13 +327,19 @@ public final class MainActivity extends Activity {
      }
      if(returning){
        if(a==MotionEvent.ACTION_MOVE){root.setTranslationY(Math.max(0,dy*.8f));return true;}
-       if(a==MotionEvent.ACTION_UP||a==MotionEvent.ACTION_CANCEL){returning=false;if(a==MotionEvent.ACTION_UP&&dy>dp(65)){home(false,0);}else root.animate().translationY(0).setDuration(180).start();return true;}
+       if(a==MotionEvent.ACTION_UP||a==MotionEvent.ACTION_CANCEL){returning=false;if(a==MotionEvent.ACTION_UP&&dy>dp(65)){home(false,0);}else MotionFX.settle(root);return true;}
        return true;
      }
      return super.dispatchTouchEvent(e);
    }
-   if(a==MotionEvent.ACTION_UP&&!gestureConsumed&&dy < -dp(65)&&Math.abs(dy)>1.4*Math.abs(dx)){
-     MotionEvent cancel=MotionEvent.obtain(e);cancel.setAction(MotionEvent.ACTION_CANCEL);super.dispatchTouchEvent(cancel);cancel.recycle();gestureConsumed=true;search();return true;
+   if(a==MotionEvent.ACTION_MOVE&&!gestureConsumed&&dy<-dp(24)&&Math.abs(dy)>1.4*Math.abs(dx)){
+     MotionEvent cancel=MotionEvent.obtain(e);cancel.setAction(MotionEvent.ACTION_CANCEL);super.dispatchTouchEvent(cancel);cancel.recycle();
+     gestureConsumed=true;openingSearch=true;
+   }
+   if(openingSearch){
+     if(a==MotionEvent.ACTION_MOVE&&pager!=null&&MotionFX.enabled(this)){pager.setTranslationY(getResources().getDisplayMetrics().density*MotionPolicy.searchShift(-dy/Math.max(1,getResources().getDisplayMetrics().density)));pager.setAlpha(.92f);return true;}
+     if(a==MotionEvent.ACTION_UP||a==MotionEvent.ACTION_CANCEL){openingSearch=false;if(a==MotionEvent.ACTION_UP&&dy<-dp(65)){search();}else if(pager!=null)MotionFX.settle(pager);return true;}
+     return true;
    }
    return super.dispatchTouchEvent(e);
  }

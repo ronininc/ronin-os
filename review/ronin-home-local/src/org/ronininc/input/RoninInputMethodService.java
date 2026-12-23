@@ -44,7 +44,7 @@ public final class RoninInputMethodService extends InputMethodService {
  private void render(){
    if(pad==null)return;
    silver=getSharedPreferences("appearance",0).getBoolean("silverKeys",false);pad.removeAllViews();
-   pad.setBackground(surface(0xff101010,0xff050505,0xff252525,15));
+   pad.setBackground(org.ronininc.home.MotionFX.glass(this,22,false));
    if(emoji&&mediaAllowed){renderEmoji();return;}
    String[] letters=digits?new String[]{"1234567890","@#$%&*()-","!?.,:/+"}:new String[]{"qwertyuiop","asdfghjkl","zxcvbnm"};
    if(numberField||phoneField)letters=phoneField?new String[]{"123","456","789","*0#"}:new String[]{"123","456","789",".0-"};
@@ -72,7 +72,7 @@ public final class RoninInputMethodService extends InputMethodService {
        android.widget.ImageView image=new android.widget.ImageView(this);boolean loaded=false;
        try(java.io.InputStream in=getAssets().open("emoji/"+code+".png")){android.graphics.Bitmap bmp=android.graphics.BitmapFactory.decodeStream(in);if(bmp!=null){image.setImageBitmap(bmp);tile.addView(image,new android.widget.FrameLayout.LayoutParams(dp(32),dp(32),Gravity.CENTER));loaded=true;}}catch(java.io.IOException ignored){}
        if(!loaded){TextView glyph=new TextView(this);glyph.setText(symbol);glyph.setTextSize(25);glyph.setGravity(Gravity.CENTER);tile.addView(glyph,new android.widget.FrameLayout.LayoutParams(-1,-1));}
-       tile.setContentDescription(symbol);tile.setClickable(true);tile.setOnClickListener(v->{org.ronininc.home.Haptics.tap(v,true);commit(symbol);});
+       tile.setContentDescription(symbol);tile.setClickable(true);org.ronininc.home.MotionFX.press(tile,true);tile.setOnClickListener(v->{org.ronininc.home.Haptics.tap(v,true);commit(symbol);});
    }}
    LinearLayout bottom=row();key(bottom,"space","Space",3,()->commit(" "),false);key(bottom,"⌫","Backspace",1,()->sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL),false);
  }
@@ -96,10 +96,10 @@ public final class RoninInputMethodService extends InputMethodService {
    key.setGravity(Gravity.CENTER);key.setSingleLine();key.setEllipsize(android.text.TextUtils.TruncateAt.END);key.setClickable(true);key.setFocusable(true);key.setActivated(active);
    int[][] states={{android.R.attr.state_pressed},{android.R.attr.state_activated},{android.R.attr.state_focused},{}};
    StateListDrawable d=new StateListDrawable();
-   GradientDrawable dark=surface(0xff272727,0xff080808,0xff303030,8),light=surface(0xfffafafa,0xffbdbdbd,0xffd4d4d4,8);
+   GradientDrawable dark=org.ronininc.home.MotionFX.glass(this,9,false),light=org.ronininc.home.MotionFX.glass(this,9,true);
    d.addState(states[0],silver?dark:light);d.addState(states[1],silver?dark:light);d.addState(states[2],surface(silver?0xfff1f1f1:0xff303030,silver?0xffbfbfbf:0xff111111,0xff969696,8));d.addState(states[3],silver?light:dark);
    key.setBackground(d);int fg=silver?0xff080808:0xffe7e7e7,inv=silver?0xffe7e7e7:0xff080808;key.setTextColor(new ColorStateList(states,new int[]{inv,inv,fg,fg}));
    LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,dp(52),weight);p.setMargins(dp(2),dp(3),dp(2),dp(3));row.addView(key,p);
-   key.setElevation(dp(1));key.setOnClickListener(v->{org.ronininc.home.Haptics.tap(v,true);action.run();});
+   key.setElevation(dp(2));org.ronininc.home.MotionFX.press(key,true);key.setOnClickListener(v->{org.ronininc.home.Haptics.tap(v,true);action.run();});
  }
 }
