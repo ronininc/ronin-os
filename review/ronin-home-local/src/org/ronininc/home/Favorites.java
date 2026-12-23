@@ -1,0 +1,48 @@
+package org.ronininc.home;
+import android.app.*;
+import android.content.*;
+import android.content.pm.ResolveInfo;
+import android.widget.Toast;
+import java.util.*;
+final class Favorites {
+ private static final String PREF="favorites_home";
+ static List<String> ids(List<ResolveInfo> list){ArrayList<String> ids=new ArrayList<>();for(ResolveInfo a:list)ids.add(ShortcutSlots.id(a));return ids;}
+ static List<String> get(Context c,List<ResolveInfo> all){
+  android.content.SharedPreferences p=c.getSharedPreferences(PREF,0);
+  List<String> installed=ids(all);
+  String custom=p.getString("pinned",null);
+  if(custom!=null)return FavoritePolicy.selected(Arrays.asList(custom.split("\n")),installed);
+  // Stable starter order, followed by launch counts recorded only inside Ronin.
+  ArrayList<String> preferred=new ArrayList<>();
+  for(String name:List.of("Phone","Messages","Camera","Chrome","Photos","Ronin Settings"))
+   for(ResolveInfo a:all)if(a.loadLabel(c.getPackageManager()).toString().equalsIgnoreCase(name)){preferred.add(ShortcutSlots.id(a));break;}
+  preferred.addAll(installed);
+  HashMap<String,Integer> counts=new HashMap<>();
+  for(String id:installed)counts.put(id,p.getInt("count:"+id,0));
+  return FavoritePolicy.ranked(preferred,counts);
+ }
+ static void record(Context c,String id){
+  android.content.SharedPreferences p=c.getSharedPreferences(PREF,0);
+  // Manual mode does not collect launch counts. No Android usage access or network.
+  if(p.contains("pinned"))return;
+  String key="count:"+id;p.edit().putInt(key,FavoritePolicy.increment(p.getInt(key,0))).apply();
+ }
+ static void edit(Activity a,List<ResolveInfo> all,Runnable changed){
+  android.content.SharedPreferences p=a.getSharedPreferences(PREF,0);
+  List<String> current=get(a,all);List<String> installed=ids(all);
+  String[] names=new String[all.size()];boolean[] checked=new boolean[all.size()];
+  for(int i=0;i<all.size();i++){names[i]=all.get(i).loadLabel(a.getPackageManager()).toString();checked[i]=current.contains(installed.get(i));}
+  new AlertDialog.Builder(a).setTitle("Choose favorite apps")
+   .setMultiChoiceItems(names,checked,(d,i,on)->{
+    checked[i]=on;int count=0;for(boolean b:checked)if(b)count++;
+    if(count>FavoritePolicy.LIMIT){checked[i]=false;((AlertDialog)d).getListView().setItemChecked(i,false);Toast.makeText(a,"Up to six favorites",Toast.LENGTH_SHORT).show();}
+   }).setNegativeButton("Cancel",null)
+   .setNeutralButton("Most launched",(d,w)->{p.edit().remove("pinned").apply();changed.run();})
+   .setPositiveButton("Save",(d,w)->{
+    ArrayList<String> chosen=new ArrayList<>();
+    for(String id:current){int i=installed.indexOf(id);if(i>=0&&checked[i])chosen.add(id);}
+    for(int i=0;i<checked.length;i++)if(checked[i]&&!chosen.contains(installed.get(i)))chosen.add(installed.get(i));
+    p.edit().clear().putString("pinned",String.join("\n",FavoritePolicy.selected(chosen,installed))).apply();changed.run();
+   }).show();
+ }
+}

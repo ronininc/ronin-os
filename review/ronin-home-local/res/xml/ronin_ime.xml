@@ -1,0 +1,3 @@
+<input-method xmlns:android="http://schemas.android.com/apk/res/android" android:settingsActivity="org.ronininc.home.SettingsActivity" android:supportsSwitchingToNextInputMethod="true">
+ <subtype android:label="Ronin Keyboard" android:imeSubtypeLocale="en_US" android:imeSubtypeMode="keyboard"/>
+</input-method>

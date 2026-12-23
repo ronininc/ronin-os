@@ -1,22 +1,28 @@
 # Ronin OS for Android
 
-Ronin OS is an open-source Android launcher and assistant harness. It can
-be selected as the default Home app and digital assistant. It does not
-replace Android firmware, root the device, or acquire blanket permissions.
+## Download for Android — Ronin Home 1.14
 
-This repository contains Android and native transport source, a screen
-design reference, and test fixtures. It does not distribute a signed APK,
-models, product logos from other vendors, private deployment settings, or
-release signing credentials. A local source build uses its own app ID and
-does not upgrade Ronin's privately distributed launcher.
+[**Download the signed APK**](https://github.com/ronininc/ronin-os/raw/refs/heads/main/downloads/Ronin-Home.apk) · [Download details and verification](downloads/README.md) · [SHA-256](downloads/Ronin-Home.apk.sha256)
 
-- [Build and test the launcher](native/README.md)
-- [Build the native transport](native/mesh-native/README.md)
+The default downloadable APK is the standalone Ronin Home launcher for Android
+12 or newer, with first-page Mission Command, a glass shortcut dock, horizontal
+app pages, touch-driven motion, custom wallpaper, Settings and Ronin Keyboard.
+Select it as Home using Android's standard settings. It does not replace
+Android firmware, root the device, or grant blanket permissions.
+
+- [Source and revision notes for the downloadable launcher](review/ronin-home-local/README.md)
+- [Fresh 1.14 test receipt](review/ronin-home-local/build-review/TEST-RECEIPT-1.14.txt)
 - [License: Apache 2.0](LICENSE)
+
+The repository also retains its separate Android assistant/transport source
+and design reference. Those components are not included in the downloadable
+Ronin Home APK, and their separate source-build instructions are
+[native/README.md](native/README.md). No models, private deployment settings
+or release signing credentials are distributed.
 
 ## Access and connections
 
-Android grants Home, assistant, microphone, and notification access
+For the separate assistant source, Android grants Home, assistant, microphone, and notification access
 separately. Select files through Android's file picker. The Studio receives
 a file only after an explicit, scoped share over a configured and approved
 connection. Changing the launcher does not grant access to other apps'
@@ -33,7 +39,8 @@ are connected.
 The Ronin OS launcher source in this repository is licensed by Ronin Inc.
 under [Apache License 2.0](LICENSE), which permits commercial and
 noncommercial use, modification, and redistribution under its terms.
-See [NOTICE](NOTICE) for attribution. Third-party dependencies obtained
-during a build retain their own licenses. This license does not apply to
+See [NOTICE](NOTICE) for attribution. Microsoft Fluent Emoji assets included in
+the APK remain [MIT-licensed](review/ronin-home-local/assets/emoji/LICENSE.txt).
+Third-party dependencies obtained during a build retain their own licenses. This license does not apply to
 separately distributed Studio services, Kingmaker or Solomon backends,
 model weights, or private release tooling.

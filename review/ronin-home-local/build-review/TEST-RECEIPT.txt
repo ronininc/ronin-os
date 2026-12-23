@@ -1,0 +1,9 @@
+Ronin Home 1.11 candidate
+Source: 1732411ad0698b9aef8ee49607976dac6af0a6b5
+SHA256: 74b6e94d52eb77bbab4d59bd063073fefc96c2a9210b65da399621e2a451c81f
+Signer SHA256: b726bd9e477301e21f080d2085201b05e25c7ef169a0f340e7508fe1276204ba (same as 1.10)
+PASS: Java Android 35 compile, D8, resource packaging, v3 signing, 55 local checks.
+Requested permissions: VIBRATE and ACCESS_NETWORK_STATE; no Internet permission.
+Owner-selected protection provider opens only via normal launcher intent; display Android default network VPN transport, not proof of protection.
+No individual protection provider opened, configured, activated, or modified.
+Physical Pixel and device-wide protection not verified.

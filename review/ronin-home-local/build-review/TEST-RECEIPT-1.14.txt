@@ -1,0 +1,7 @@
+Ronin Home 1.14 — public download candidate
+Original source commit: 892bcb0890cd2ca206b9b6d65732f8270e764fa7
+APK SHA-256: 1ae27ab0cbe23aad8bb807bae172b5616840640f77e43b08fe51040a4afab0a4
+Certificate SHA-256: b726bd9e477301e21f080d2085201b05e25c7ef169a0f340e7508fe1276204ba
+December 23, 2026 UTC: fresh Android SDK 35 compile, D8, 83/83 local checks (protection 7, slots 5, favorites 9, wallpaper 10, modal tray 8, motion 18, pager 10, fit 10, text edit 6).
+Freshly compiled classes.dex and all 35 manifest/resource/asset archive entries byte-identical to signed APK. APK v3 signature verified. 23/23 pinned Fluent Emoji image hashes matched package; MIT notice included. APK ZIP integrity passed. No key files in APK; no INTERNET permission; only VIBRATE and ACCESS_NETWORK_STATE declared. No direct call, message send, camera capture, or remote agent execution by dock.
+No test Android device attached to MacBook; Pixel visual/touch acceptance, native intent dispatch, actual haptics, widget provider integration, and physical keyboard behavior remain unverified. Device-wide firewall, PQC and Studio metrics are not implemented by this APK.
