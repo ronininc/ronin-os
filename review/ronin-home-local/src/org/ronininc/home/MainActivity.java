@@ -29,12 +29,13 @@ public final class MainActivity extends Activity {
  private void moveApp(String app,int target){if(target<0||!order.contains(app))return;order.remove(app);order.add(Math.min(target,order.size()),app);saveOrder();refresh();home(false,0);} private boolean searching=false;
  private float sx,sy; private boolean gestureConsumed;
  private EditText searchField; private ScrollView resultScroll; private boolean returning;
+ private android.graphics.Bitmap homeWallpaper;
  private int dp(float n){return Math.round(n*getResources().getDisplayMetrics().density);}
  private String id(ResolveInfo a){return a.activityInfo.packageName+"/"+a.activityInfo.name;}
  private String label(ResolveInfo a){return a.loadLabel(getPackageManager()).toString();}
- @Override public void onCreate(Bundle b){super.onCreate(b);widgetManager=AppWidgetManager.getInstance(this);widgetHost=new AppWidgetHost(this,1901);if(b!=null)pendingWidget=b.getInt("pendingWidget",-1);getWindow().setFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER,WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER); getWindow().setStatusBarColor(Color.TRANSPARENT);getWindow().setNavigationBarColor(Color.TRANSPARENT);refresh();home(false,0);offerDefaultHome();}
- @Override public void onResume(){super.onResume();if(root!=null&&!searching){page=0;refresh();home(false,0);}}
- @Override protected void onNewIntent(Intent i){super.onNewIntent(i);setIntent(i);searching=false;page=0;refresh();home(false,0);offerDefaultHome();}
+ @Override public void onCreate(Bundle b){super.onCreate(b);widgetManager=AppWidgetManager.getInstance(this);widgetHost=new AppWidgetHost(this,1901);if(b!=null)pendingWidget=b.getInt("pendingWidget",-1);getWindow().setFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER,WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER); getWindow().setStatusBarColor(Color.TRANSPARENT);getWindow().setNavigationBarColor(Color.TRANSPARENT);homeWallpaper=WallpaperStore.read(this);refresh();home(false,0);offerDefaultHome();}
+ @Override public void onResume(){super.onResume();if(root!=null&&!searching){page=0;homeWallpaper=WallpaperStore.read(this);refresh();home(false,0);}}
+ @Override protected void onNewIntent(Intent i){super.onNewIntent(i);setIntent(i);searching=false;page=0;homeWallpaper=WallpaperStore.read(this);refresh();home(false,0);offerDefaultHome();}
  private void refresh(){
    apps.clear(); Intent q=new Intent(Intent.ACTION_MAIN);q.addCategory(Intent.CATEGORY_LAUNCHER);
    for(ResolveInfo a:getPackageManager().queryIntentActivities(q,0))
@@ -59,7 +60,12 @@ public final class MainActivity extends Activity {
  private void base(boolean dark){
    root=vertical();root.setPadding(dp(17),dp(20),dp(17),dp(14));root.setBackgroundColor(dark?0xff080808:0x00000000);
    root.setOnApplyWindowInsetsListener((v,in)->{android.graphics.Insets i=in.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());v.setPadding(dp(17)+i.left,dp(12)+i.top,dp(17)+i.right,dp(12)+i.bottom);return in;});
-   outer=new FrameLayout(this);outer.addView(root,new FrameLayout.LayoutParams(-1,-1));tray=null;leftHandle=null;rightHandle=null;previousFocus=null;trayControls.clear();setContentView(outer);root.requestApplyInsets();
+   outer=new FrameLayout(this);
+   if(!dark&&homeWallpaper!=null){
+     ImageView photo=new ImageView(this);photo.setImageBitmap(homeWallpaper);photo.setScaleType(ImageView.ScaleType.CENTER_CROP);
+     photo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);outer.addView(photo,new FrameLayout.LayoutParams(-1,-1));
+   }
+   outer.addView(root,new FrameLayout.LayoutParams(-1,-1));tray=null;leftHandle=null;rightHandle=null;previousFocus=null;trayControls.clear();setContentView(outer);root.requestApplyInsets();
  }
  private void home(boolean move,int direction){
    if(searchField!=null){InputMethodManager im=getSystemService(InputMethodManager.class);if(im!=null)im.hideSoftInputFromWindow(searchField.getWindowToken(),0);}
@@ -118,7 +124,7 @@ public final class MainActivity extends Activity {
  }
  private void widgetOptions(){
    if(activeWidget()<0){chooseWidget();return;}
-   new AlertDialog.Builder(this).setTitle("Mission status widget").setItems(new String[]{"Replace widget","Remove widget"},(d,i)->{if(i==0)chooseWidget();else clearWidget();}).setNegativeButton("Cancel",null).show();
+   new AlertDialog.Builder(this).setTitle("Home node widget").setItems(new String[]{"Replace widget","Remove widget"},(d,i)->{if(i==0)chooseWidget();else clearWidget();}).setNegativeButton("Cancel",null).show();
  }
  @Override protected void onActivityResult(int request,int result,Intent data){
    super.onActivityResult(request,result,data);
@@ -138,30 +144,17 @@ public final class MainActivity extends Activity {
  }
  private View missionStatus(){
    LinearLayout panel=vertical();panel.setPadding(dp(14),dp(8),dp(14),dp(8));panel.setBackground(favoriteSurface(false));
-   LinearLayout top=horizontal();TextView title=text("PROJECT STATUS",11,MUTED);title.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);title.setLetterSpacing(.12f);top.addView(title,new LinearLayout.LayoutParams(0,dp(32),1));
-   TextView edit=text(activeWidget()<0?"+ Add widget":"Edit widget",12,SILVER);edit.setMinimumHeight(dp(40));edit.setContentDescription("Choose mission status widget");edit.setOnClickListener(v->{Haptics.tap(v,false);widgetOptions();});top.addView(edit,new LinearLayout.LayoutParams(-2,dp(40)));panel.addView(top);
+   LinearLayout top=horizontal();TextView title=text("HOME NODE",11,MUTED);title.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);title.setLetterSpacing(.12f);top.addView(title,new LinearLayout.LayoutParams(0,dp(32),1));
+   TextView edit=text(activeWidget()<0?"+ Add widget":"Edit widget",12,SILVER);edit.setMinimumHeight(dp(40));edit.setContentDescription("Choose a home-node widget provider");edit.setOnClickListener(v->{Haptics.tap(v,false);widgetOptions();});top.addView(edit,new LinearLayout.LayoutParams(-2,dp(40)));panel.addView(top);
    int id=activeWidget();AppWidgetProviderInfo info=id>=0?widgetManager.getAppWidgetInfo(id):null;
    if(info!=null&&widgetHost!=null){
      try{AppWidgetHostView v=widgetHost.createView(this,id,info);panel.addView(v,new LinearLayout.LayoutParams(-1,0,1));v.addOnLayoutChangeListener((w,l,t,r,b,ol,ot,or,ob)->{if(r-l!=or-ol||b-t!=ob-ot){float den=getResources().getDisplayMetrics().density;int width=Math.max(1,Math.round((r-l)/den)),height=Math.max(1,Math.round((b-t)/den));v.updateAppWidgetSize(null,width,height,width,height);}});return panel;}catch(RuntimeException ignored){}
    }
    LinearLayout disconnected=horizontal();
    MissionGlyph glyph=new MissionGlyph(this);disconnected.addView(glyph,new LinearLayout.LayoutParams(dp(88),-1));
-   LinearLayout copy=vertical();copy.setGravity(Gravity.CENTER_VERTICAL);TextView empty=text("No project feed",15,SILVER);empty.setGravity(Gravity.START);copy.addView(empty);
-   TextView detail=text("Not connected · progress —%",12,MUTED);detail.setGravity(Gravity.START);copy.addView(detail);disconnected.addView(copy,new LinearLayout.LayoutParams(0,-1,1));panel.addView(disconnected,new LinearLayout.LayoutParams(-1,0,1));
+   LinearLayout copy=vertical();copy.setGravity(Gravity.CENTER_VERTICAL);TextView empty=text("No node widget selected",15,SILVER);empty.setGravity(Gravity.START);copy.addView(empty);
+   TextView detail=text("Choose an installed provider for your home node",12,MUTED);detail.setGravity(Gravity.START);copy.addView(detail);disconnected.addView(copy,new LinearLayout.LayoutParams(0,-1,1));panel.addView(disconnected,new LinearLayout.LayoutParams(-1,0,1));
    return panel;
- }
-  private View nodeStats(){
-   LinearLayout row=horizontal();
-   String[] labels={"CAPACITY","RAM USED","SYSTEM LOAD"};
-   for(String name:labels){
-     LinearLayout card=vertical();card.setGravity(Gravity.CENTER);card.setPadding(dp(4),dp(5),dp(4),dp(5));card.setBackground(favoriteSurface(false));
-     TextView title=text(name,10,MUTED);title.setSingleLine(true);card.addView(title,new LinearLayout.LayoutParams(-1,dp(18)));
-     TextView value=text("—",23,SILVER);card.addView(value,new LinearLayout.LayoutParams(-1,0,1));
-     TextView state=text("No node feed",10,MUTED);state.setSingleLine(true);card.addView(state,new LinearLayout.LayoutParams(-1,dp(17)));
-     card.setContentDescription(name+": home node telemetry not connected");
-     LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-1,1);lp.setMargins(dp(5),dp(3),dp(5),dp(3));row.addView(card,lp);
-   }
-   return row;
  }
  private View favoritesPage(){
    LinearLayout screen=vertical();screen.setPadding(dp(10),dp(12),dp(10),dp(8));
@@ -170,8 +163,7 @@ public final class MainActivity extends Activity {
    header.addView(title,new LinearLayout.LayoutParams(0,dp(48),1));
    TextView edit=button("Edit",()->editFavorites());edit.setContentDescription("Edit favorites");
    header.addView(edit,new LinearLayout.LayoutParams(dp(74),dp(44)));screen.addView(header);
-   LinearLayout.LayoutParams statusLp=new LinearLayout.LayoutParams(-1,0,1.15f);statusLp.setMargins(dp(5),dp(5),dp(5),dp(5));screen.addView(missionStatus(),statusLp);
-   screen.addView(nodeStats(),new LinearLayout.LayoutParams(-1,dp(80)));
+   LinearLayout.LayoutParams statusLp=new LinearLayout.LayoutParams(-1,0,1.8f);statusLp.setMargins(dp(5),dp(5),dp(5),dp(5));screen.addView(missionStatus(),statusLp);
    java.util.List<String> chosen=Favorites.get(this,apps);
    for(int r=0;r<3;r++){
      LinearLayout row=horizontal();screen.addView(row,new LinearLayout.LayoutParams(-1,0,1));

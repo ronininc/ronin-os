@@ -1,0 +1,5 @@
+Ronin Home 1.12 review, source e07e63bb9bcd2de3b7abc6623d24fdc760140a65
+Re-run on 2026-12-23 UTC: 65/65 local checks passed (wallpaper 10, fit 10, pager 10, protection status 7, slots 5, favorites 9, tray 8, input 6).
+Existing signed APK SHA-256 cbbce21156ce5e45092aa55ef777794692eab33387ef07b767988c8c81243adb.
+APK signer SHA-256 b726bd9e477301e21f080d2085201b05e25c7ef169a0f340e7508fe1276204ba; signature verification passed.
+Physical Android picker, live node provider pairing/telemetry not verified. No production deployment.

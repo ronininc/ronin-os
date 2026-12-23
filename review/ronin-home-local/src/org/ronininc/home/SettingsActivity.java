@@ -12,6 +12,8 @@ import android.widget.*;
 
 public final class SettingsActivity extends Activity {
  private LinearLayout body,section;
+ private static final int PHOTO_PICK=741;
+ private boolean importing;
  private static final int SILVER=0xffe5e5e5, MUTED=0xffa9a9a9;
  private int dp(float n){return Math.round(n*getResources().getDisplayMetrics().density);}
  @Override public void onCreate(Bundle b){super.onCreate(b);safeRender();}
@@ -41,7 +43,9 @@ public final class SettingsActivity extends Activity {
    row("App labels",appearance.getBoolean("labels",true)?"Visible":"Hidden",()->{appearance.edit().putBoolean("labels",!appearance.getBoolean("labels",true)).apply();render();});
    row("Keyboard colors",appearance.getBoolean("silverKeys",false)?"Silver keys · black text":"Obsidian keys · silver text",()->new AlertDialog.Builder(this).setTitle("Keyboard colors").setSingleChoiceItems(new String[]{"Obsidian / silver","Silver / obsidian"},appearance.getBoolean("silverKeys",false)?1:0,(d,i)->{appearance.edit().putBoolean("silverKeys",i==1).apply();d.dismiss();render();}).setNegativeButton("Cancel",null).show());
    row("Default Home",HomeRole.held(this)?"Ronin Home is active":"Choose Ronin as your Android launcher",()->HomeRole.request(this));
-   row("Wallpaper","Use Android’s wallpaper picker",()->open(new Intent(Intent.ACTION_SET_WALLPAPER)));
+   row("Home background",WallpaperStore.exists(this)?"Custom photo · tap to replace":"Choose a photo from your phone",this::pickBackground);
+   if(WallpaperStore.exists(this))row("Remove custom background","Return to Android’s current wallpaper",()->{if(!importing){WallpaperStore.clear(this);safeRender();}});
+   row("Android wallpaper","Use Android’s system wallpaper picker",()->open(new Intent(Intent.ACTION_SET_WALLPAPER)));
    row("App arrangement","Reset only the Ronin app layout",()->new AlertDialog.Builder(this).setTitle("Reset app arrangement?").setNegativeButton("Cancel",null).setPositiveButton("Reset",(d,w)->{getSharedPreferences("MainActivity",0).edit().remove("order").apply();Toast.makeText(this,"Arrangement reset",Toast.LENGTH_SHORT).show();}).show());
    group("SIDE SHORTCUTS");
    row("Left tray","Choose up to four apps",()->editSlots("left"));
@@ -66,7 +70,24 @@ public final class SettingsActivity extends Activity {
    row("Open protection app","Open your selected installed app",()->ProtectionProvider.open(this));
    row("Android VPN status",ProtectionProvider.networkState(this),()->open(new Intent(Settings.ACTION_VPN_SETTINGS)));
    row("Protection evidence","PQC and firewall coverage not independently verified",()->new AlertDialog.Builder(this).setTitle("Protection evidence").setMessage("Ronin Home can launch your selected protection provider and read Android’s active network transport. It does not install, configure or run protection commands. Android’s VPN status alone cannot prove firewall coverage, encryption or post-quantum security. Configure the provider and always-on VPN in their own authorized interfaces.").setPositiveButton("Close",null).show());
-   group("ABOUT");row("Ronin Home","1.11 · native Android launcher",()->new AlertDialog.Builder(this).setTitle("Ronin Home 1.11").setMessage("Runs locally. No orb, no account, no Studio link. Selected emoji art: Microsoft Fluent Emoji (MIT); Unicode fallback for other emoji.").setPositiveButton("Close",null).show());
+   group("ABOUT");row("Ronin Home","1.12 · native Android launcher",()->new AlertDialog.Builder(this).setTitle("Ronin Home 1.12").setMessage("Runs locally. Custom background is stored privately. Home-node status requires an installed Android widget provider. Selected emoji art: Microsoft Fluent Emoji (MIT); Unicode fallback for other emoji.").setPositiveButton("Close",null).show());
+ }
+ private void pickBackground(){
+   if(importing)return;
+   Intent pick=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+   try{startActivityForResult(pick,PHOTO_PICK);}catch(ActivityNotFoundException|SecurityException e){Toast.makeText(this,"Android photo picker unavailable",Toast.LENGTH_SHORT).show();}
+ }
+ @Override protected void onActivityResult(int request,int result,Intent data){
+   super.onActivityResult(request,result,data);
+   if(request!=PHOTO_PICK||result!=RESULT_OK||data==null||data.getData()==null||importing)return;
+   importing=true;
+   android.net.Uri photo=data.getData();Context app=getApplicationContext();
+   new Thread(()->{
+     boolean saved;
+     try{WallpaperStore.importPhoto(app,photo);saved=true;}catch(java.io.IOException|RuntimeException failure){saved=false;}
+     final boolean ok=saved;
+     runOnUiThread(()->{importing=false;if(!isFinishing()&&!isDestroyed()){safeRender();Toast.makeText(this,ok?"Home background saved":"Couldn't load that image; choose another photo (up to 24 MiB)",Toast.LENGTH_LONG).show();}});
+   },"RoninWallpaperImport").start();
  }
  private void editSlots(String side){
    java.util.List<android.content.pm.ResolveInfo> all=ShortcutSlots.inventory(this);
