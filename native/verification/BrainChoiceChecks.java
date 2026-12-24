@@ -17,6 +17,12 @@ public final class BrainChoiceChecks {
         require(BrainChoice.selected(BrainChoice.defaultAssistant(),false,false,false)==BrainChoice.STUDIO);
         require(BrainChoice.selected(BrainChoice.defaultAssistant(),false,true,true)==BrainChoice.STUDIO);
         require(BrainChoice.selected(BrainChoice.defaultAssistant(),true,true,false)==BrainChoice.PHONE);
-        System.out.println("14 brain selection and local-context checks passed");
+        // A picture goes only to a brain that can take one; the others say why in plain words.
+        for(var sees:new BrainChoice[]{BrainChoice.STUDIO,BrainChoice.NANO,BrainChoice.PHONE,BrainChoice.AUTO})require(sees.blind().isEmpty());
+        for(var words:new BrainChoice[]{BrainChoice.QWEN,BrainChoice.CRM,BrainChoice.CUSTOM,cloud})require(!words.blind().isEmpty());
+        require(BrainChoice.QWEN.blind().equals("Qwen on this phone cannot see pictures"));
+        require(BrainChoice.PHONE.withPicture()==BrainChoice.NANO);
+        require(BrainChoice.QWEN.withPicture()==BrainChoice.QWEN&&BrainChoice.STUDIO.withPicture()==BrainChoice.STUDIO);
+        System.out.println("25 brain selection, sight and local-context checks passed");
     }
 }
