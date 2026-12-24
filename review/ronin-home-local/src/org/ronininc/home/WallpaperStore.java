@@ -17,6 +17,8 @@ final class WallpaperStore {
    try(FileInputStream in=f.openRead()){return in.read()!=-1;}
    catch(IOException e){return false;}
  }
+ /** Changes whenever the saved photo does, so Home only decodes it again when it must. */
+ static synchronized long stamp(Context c){return new File(c.getFilesDir(),NAME).lastModified();}
  static synchronized void clear(Context c){file(c).delete();}
  static synchronized Bitmap read(Context c){
    try(FileInputStream in=file(c).openRead()){return BitmapFactory.decodeStream(in);}
