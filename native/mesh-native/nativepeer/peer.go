@@ -102,6 +102,19 @@ func (p *Peer) Turn(body, scopedSession string) (string, error) {
 	}
 	return p.request(http.MethodPost, "/api/mobile/kingmaker/turn", body, scopedSession)
 }
+
+// maxPictureTurn holds one 8,000,000 byte picture as base64, its JSON escapes
+// and the words. The phone keeps the same limit in StudioMesh.java.
+const maxPictureTurn = 11_500_000
+
+// PictureTurn is Turn for words that carry one phone picture in the same body,
+// so both arrive together or not at all. Turn keeps its small limit.
+func (p *Peer) PictureTurn(body, scopedSession string) (string, error) {
+	if len(body) == 0 || len(body) > maxPictureTurn {
+		return "", errors.New("invalid mesh request")
+	}
+	return p.request(http.MethodPost, "/api/mobile/kingmaker/turn", body, scopedSession)
+}
 func (p *Peer) Check(scopedSession string) (string, error) {
 	return p.request(http.MethodGet, "/api/mobile/kingmaker/status", "", scopedSession)
 }
