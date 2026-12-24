@@ -6,7 +6,7 @@ import android.graphics.drawable.Drawable;
 
 /** Silver linework and a consistent charcoal tile on all Ronin surfaces. */
 final class RoninIcons {
-    enum Glyph { PHONE, MESSAGE, CAMERA, APPS, KEYBOARD, SEARCH, SETTINGS, ATTACH, SEND, CLOSE, DIAGNOSTICS }
+    enum Glyph { PHONE, MESSAGE, CAMERA, APPS, KEYBOARD, SEARCH, SETTINGS, ATTACH, SEND, CLOSE, DIAGNOSTICS, LOOK, FLIP }
     private RoninIcons() {}
     static Drawable glyph(Glyph kind, int size) { return new Ink(kind, null, false, size); }
     static Drawable app(Drawable app, int size) {
@@ -76,6 +76,9 @@ final class RoninIcons {
                     for(int i=8;i<=16;i+=4) c.drawCircle(i,10.6f,.45f,p); break;
                 case CAMERA:
                     c.drawRoundRect(2.5f,6.5f,21.5f,20,3,3,p); line(c,8,6.5f,10,4); line(c,10,4,14,4); line(c,14,4,16,6.5f); c.drawCircle(12,13,3.3f,p); break;
+                case LOOK: // Sound around the lens. The plain CAMERA opens the phone's camera app.
+                    c.drawRoundRect(2.5f,6.5f,21.5f,20,3,3,p); line(c,8,6.5f,10,4); line(c,10,4,14,4); line(c,14,4,16,6.5f); c.drawCircle(12,13,2.2f,p);
+                    c.drawArc(6.5f,7.7f,17.5f,18.7f,-34,68,false,p); c.drawArc(6.5f,7.7f,17.5f,18.7f,146,68,false,p); break;
                 case APPS:
                     for(int x=4;x<21;x+=9) for(int y=4;y<21;y+=9) c.drawRoundRect(x,y,x+6.9f,y+6.9f,1.45f,1.45f,p); break;
                 case KEYBOARD:
@@ -97,6 +100,9 @@ final class RoninIcons {
                     line(c,3,12,7,12); line(c,7,12,10,6); line(c,10,6,13,18);
                     line(c,13,18,16,10); line(c,16,10,18,12); line(c,18,12,21,12); break;
                 case CLOSE: line(c,6,6,18,18); line(c,18,6,6,18); break;
+                case FLIP:
+                    c.drawArc(5,5,19,19,200,140,false,p); line(c,18.6f,9.6f,18.9f,5.8f); line(c,18.6f,9.6f,14.9f,9);
+                    c.drawArc(5,5,19,19,20,140,false,p); line(c,5.4f,14.4f,5.1f,18.2f); line(c,5.4f,14.4f,9.1f,15); break;
             }
         }
         private void line(Canvas c,float x,float y,float a,float b){ c.drawLine(x,y,a,b,p); }

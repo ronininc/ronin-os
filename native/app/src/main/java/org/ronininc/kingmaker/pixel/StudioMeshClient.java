@@ -38,19 +38,38 @@ final class StudioMeshClient {
     boolean ready(){return state==StudioMesh.State.VERIFIED&&remote!=null;}
     void connect(boolean manual){call(StudioMeshService.CONNECT,packet("manual",manual),90);}
     String approval(){return call(StudioMeshService.APPROVAL,new Bundle(),15).getString("value");}
-    private volatile boolean wrongWorkspace,phoneFileUnsupported;
+    private volatile boolean wrongWorkspace,phoneFileUnsupported,takesPictures,delivered,handedOff;
     boolean workspaceMismatch(){return wrongWorkspace;}
     boolean phoneFileUnsupported(){return phoneFileUnsupported;}
-    StudioMesh.Answer ask(String prompt,String id,String workspace,String selectedPhoneText){
-        wrongWorkspace=false;phoneFileUnsupported=false;
+    /** What the Studio last said about pictures. Every turn asks again before one is sent. */
+    boolean takesPictures(){return ready()&&takesPictures;}
+    /** False only when nothing of the last turn left this phone; a turn cut off half way counts as handed off. */
+    boolean handedOff(){return handedOff;}
+    StudioMesh.Answer ask(String prompt,String id,String workspace,String selectedPhoneText,byte[] picture){
+        wrongWorkspace=false;phoneFileUnsupported=false;handedOff=false;
         Bundle b=new Bundle();b.putString("prompt",prompt);b.putString("id",id);b.putString("workspace",workspace);
         b.putString("phoneText",selectedPhoneText);
-        var reply=call(StudioMeshService.TURN,b,90);
+        Bundle reply;
+        try(SharedMemory shared=picture==null?null:share(picture)){
+            if(shared!=null){b.putParcelable("phonePicture",shared);b.putInt("phonePictureBytes",picture.length);}
+            reply=call(StudioMeshService.TURN,b,90);
+        }catch(android.system.ErrnoException noMemory){return null;}
+        handedOff=delivered&&reply.getBoolean("handedOff",true);
         wrongWorkspace=reply.getBoolean("workspaceMismatch");
         phoneFileUnsupported=reply.getBoolean("phoneFileUnsupported");
         String text=reply.getString("value");
         return text==null?null:new StudioMesh.Answer(text,reply.getString("speaker",""),
-            StudioTurnMetrics.reported(reply.get("tokens"),reply.get("rate"),reply.get("percent")),reply.getString("phoneWriteDraft"));
+            StudioTurnMetrics.reported(reply.get("tokens"),reply.get("rate"),reply.get("percent")),reply.getString("phoneWriteDraft"),
+            reply.getBoolean("pictureSeen"));
+    }
+    private static SharedMemory share(byte[] picture) throws android.system.ErrnoException {
+        SharedMemory shared=SharedMemory.create("look",picture.length);
+        try{
+            var view=shared.mapReadWrite();
+            try{view.put(picture);}finally{SharedMemory.unmap(view);}
+            shared.setProtect(android.system.OsConstants.PROT_READ);
+            return shared;
+        }catch(RuntimeException | android.system.ErrnoException failed){shared.close();throw failed;}
     }
     void disconnect(){call(StudioMeshService.FORGET,new Bundle(),15);}
     void close(){
@@ -94,6 +113,7 @@ final class StudioMeshClient {
         return remote;
     }
     private Bundle call(int operation,Bundle args,int timeout){
+        delivered=false;
         if(state==StudioMesh.State.UNAVAILABLE)return Bundle.EMPTY;
         if(operation==StudioMeshService.CONNECT)state=StudioMesh.State.CONNECTING;
         Pending r=new Pending(++nextId,new CountDownLatch(1),new AtomicReference<>());
@@ -102,11 +122,11 @@ final class StudioMeshClient {
             if(service==null)throw new RemoteException();
             synchronized(lock){pending=r;}
             Message m=Message.obtain();m.what=operation;m.arg1=r.id;m.replyTo=receiver;m.setData(args);
-            service.send(m);
+            service.send(m);delivered=true;
             if(!r.done.await(timeout,TimeUnit.SECONDS)||r.result.get()==null)throw new RemoteException();
             Bundle result=r.result.get();
             state=StudioMesh.State.valueOf(result.getString("state","OFFLINE"));
-            profile=result.getBoolean("profile");
+            profile=result.getBoolean("profile");takesPictures=result.getBoolean("takesPictures");
             return result;
         }catch(InterruptedException cancelled){Thread.currentThread().interrupt();unbind();}
         catch(RuntimeException|RemoteException unavailable){unbind();state=StudioMesh.State.NATIVE_INTERRUPTED;}

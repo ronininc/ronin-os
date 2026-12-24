@@ -42,6 +42,7 @@ public class AssistantActivity extends Activity implements RecognitionListener {
     private static final int PICK_ORB = 46;
     private static final int SAVE_APP_INDEX = 47;
     private static final int SAVE_RESTING_WALLPAPER = 48;
+    private static final int LOOK = 49;
     private static final int MAX_FILE_BYTES = 6000;
     private static final String PREFS = "assistant_dock";
     private String origin;
@@ -83,6 +84,11 @@ public class AssistantActivity extends Activity implements RecognitionListener {
     private volatile int voiceGeneration;
     private java.util.concurrent.atomic.AtomicBoolean qwenDownloadCancel;
     private OrbNotifications orbNotices;
+    private LookAndTalk look;
+    /** Who looks at pictures while this camera stays open, when the brain in use cannot. */
+    private BrainChoice lookBrain;
+    private Dialog lookOffer;
+    private boolean lookWhenReady;
     private DeviceAppInventory appInventory;
     private ConnectedAccessories accessories;
     private android.widget.HorizontalScrollView accessoryStrip;
@@ -199,7 +205,7 @@ public class AssistantActivity extends Activity implements RecognitionListener {
         orb.setOnClickListener(v -> {
             v.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
             if (carousel != null && carousel.isOpen()) { carousel.close(); return; }
-            if(studioReport!=null&&mode.agentAllowed()){showStudioReport();return;}
+            if(studioReport!=null&&mode.agentAllowed()&&!look.isOpen()){showStudioReport();return;}
             clearStudioReply();
             if (mode.voiceAllowed()) beginSpeech(true);
             else if (mode.agentAllowed()) showComposer(true);
@@ -228,7 +234,8 @@ public class AssistantActivity extends Activity implements RecognitionListener {
             carousel = new OrbAppCarousel(this, field, orb, hint, this::orbHint, this::launchTrackedApp);
             nfcRipple = new NfcRipple(this);
         }
-        orbNotices = new OrbNotifications(this, field, orb, () -> mode.agentAllowed()
+        look = new LookAndTalk(this, field, orb, this::openLook, this::lookOpened, this::lookClosed);
+        orbNotices = new OrbNotifications(this, field, orb, () -> mode.agentAllowed() && !look.isOpen()
                 && orbRequest==null && !studioReplyVisible && (carousel == null || !carousel.isOpen()) && (silentSheet == null || !silentSheet.isShowing()));
         composer = new LinearLayout(this);
         composer.setGravity(Gravity.CENTER_VERTICAL);
@@ -293,7 +300,7 @@ public class AssistantActivity extends Activity implements RecognitionListener {
             LinearLayout dockRow = new LinearLayout(this);
             dockRow.setGravity(Gravity.CENTER);
             dockRow.setPadding(0, dp(10), 0, 0);
-            barButton(dockRow, iconButton("Phone", RoninIcons.Glyph.PHONE, callPad::show));
+            barButton(dockRow, iconButton("Phone", RoninIcons.Glyph.PHONE, () -> { look.close(null); callPad.show(); }));
             barButton(dockRow, iconButton("Messages", RoninIcons.Glyph.MESSAGE, () -> openDeviceIntent(new Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:")))));
             barButton(dockRow, iconButton("Camera", RoninIcons.Glyph.CAMERA, () -> openDeviceIntent(new Intent(android.provider.MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA))));
             barButton(dockRow, iconButton("Apps", RoninIcons.Glyph.APPS, this::showApps));
@@ -334,12 +341,13 @@ public class AssistantActivity extends Activity implements RecognitionListener {
     }
 
     private String orbHint() {
+        if (look != null && look.isOpen()) return "Tap the orb and ask about it";
         String base = mode == AssistantMode.OFF ? "Assistant off" : mode.voiceAllowed()
                 ? "Tap to talk" : "Tap to type";
         return carousel == null ? base : base + " · Drag for apps";
     }
     private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
-    private Button button(String label, Runnable click) {
+    Button button(String label, Runnable click) {
         Button b = new Button(this);
         b.setText(label);
         b.setAllCaps(false);
@@ -351,7 +359,7 @@ public class AssistantActivity extends Activity implements RecognitionListener {
         b.setOnClickListener(v -> click.run());
         return b;
     }
-    private Button iconButton(String accessible, RoninIcons.Glyph glyph, Runnable click) {
+    Button iconButton(String accessible, RoninIcons.Glyph glyph, Runnable click) {
         Button view = button("", click);
         view.setContentDescription(accessible);
         view.setTooltipText(accessible);
@@ -363,7 +371,7 @@ public class AssistantActivity extends Activity implements RecognitionListener {
         view.setBackground(layers);
         return view;
     }
-    private GradientDrawable surface(int fill, int stroke, int radius) {
+    GradientDrawable surface(int fill, int stroke, int radius) {
         GradientDrawable background = new GradientDrawable();
         background.setColor(fill);
         background.setCornerRadius(dp(radius));
@@ -560,6 +568,7 @@ public class AssistantActivity extends Activity implements RecognitionListener {
             reveal(silentBody);
         }
         if (keyboard) {
+            if (look.isOpen()) status.setText("Typed words go without a picture · Tap the orb to talk with it");
             draft.requestFocus();
             draft.post(() -> getSystemService(InputMethodManager.class).showSoftInput(draft, InputMethodManager.SHOW_IMPLICIT));
         }
@@ -575,6 +584,7 @@ public class AssistantActivity extends Activity implements RecognitionListener {
                 .setInterpolator(new android.view.animation.PathInterpolator(.18f,.85f,.22f,1f)).start();
     }
     private void showDiagnostics() {
+        look.close(null); // This page would hide the camera's mark.
         new DeviceDiagnostics(this, () -> "Qwen: " + (qwen.running() ? "generating" : qwen.ready() ? "installed · idle" : "not installed")
                 + (localRunning && !qwen.running() ? " · another request is active" : ""),
                 () -> "Studio: " + nativeMeshStatus(),
@@ -584,7 +594,7 @@ public class AssistantActivity extends Activity implements RecognitionListener {
     private void restingWallpaper(){
         new AlertDialog.Builder(this).setTitle("Ronin · Crab Nebula")
             .setMessage("A slowly rotating Crab Nebula behind a fixed clock. Android keeps the lock-screen clock. If your Pixel offers Show lock screen wallpaper under Always-on display, enable it to put the art behind the resting clock. Use the still if the live wallpaper doesn’t appear there.")
-            .setPositiveButton("Clock preview",(dialog,which)->new NebulaClockPreview(this,this::openNebulaWallpaperPicker).show())
+            .setPositiveButton("Clock preview",(dialog,which)->{look.close(null);new NebulaClockPreview(this,this::openNebulaWallpaperPicker).show();})
             .setNeutralButton("Save still",(dialog,which)->{
                 try { startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
                      .setType("image/png").putExtra(Intent.EXTRA_TITLE,"Ronin Crab Nebula.png"),SAVE_RESTING_WALLPAPER); }
@@ -687,8 +697,9 @@ public class AssistantActivity extends Activity implements RecognitionListener {
         studioMetrics.setText("Studio · "+tokens+" · "+rate+" · "+progress+(waiting?"  (waiting)":""));
     }
     private void showStudioReply(String value){showOrbReply(value,"Kingmaker");}
+    private String orbReply="";
     private void showOrbReply(String value,String label){
-        replyAgentLabel=label;
+        replyAgentLabel=label;orbReply=value;
         var flat=value.strip().replaceAll("[\\p{Z}\\s]+"," ");
         boolean shortReply=flat.codePointCount(0,flat.length())<=88
             &&value.strip().lines().count()<=1 && !flat.matches("(?i).*(https?://|www\\.).*");
@@ -696,6 +707,12 @@ public class AssistantActivity extends Activity implements RecognitionListener {
         studioReport=shortReply?null:value;
         if(phoneAnswer!=null)phoneAnswer.setVisibility(View.GONE);
         if(dock!=null&&dock.getTag() instanceof View view)view.setVisibility(View.GONE);
+        if(look.isOpen()){
+            // The orb is small now and stays free for the next question, so the answer stands over the live view.
+            look.used();look.note(label+": "+value.strip(),shortReply?null:this::showStudioReport);
+            if(orbCaption!=null){orbCaption.setAlpha(1f);orbCaption.setText(shortReply?"Tap the orb to ask again":"Tap orb to ask · Tap text to read on");}
+            return;
+        }
         if(orbCaption!=null){orbCaption.setAlpha(1f);orbCaption.setText(label+(shortReply?"  ·  Tap to ask again":"  ·  Tap to open report"));}
         orb.setAnswer(shortReply?flat:"Open report",!shortReply);
     }
@@ -1095,6 +1112,7 @@ public class AssistantActivity extends Activity implements RecognitionListener {
         });
     }
     private void showApps() {
+        look.close(null);
         if(silentSheet!=null&&silentSheet.isShowing())silentSheet.dismiss();
         var apps = RoninApps.list(this);
         Dialog dialog = new Dialog(this, android.R.style.Theme_Material_NoActionBar);
@@ -1208,16 +1226,18 @@ public class AssistantActivity extends Activity implements RecognitionListener {
         String[] labels = {"Muted — type only, mic off", "Ambient — listen when invoked", "Off — pause the assistant"};
         new AlertDialog.Builder(this).setTitle("Assistant mode")
                 .setSingleChoiceItems(labels, mode.ordinal(), (dialog, selected) -> {
-                    AssistantMode next = modes[selected];
-                    getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString("assistant_mode", next.name()).apply();
-                    applyMode(next);
+                    setMode(modes[selected]);
                     dialog.dismiss();
                 }).setNegativeButton("Cancel", null).show();
+    }
+    private void setMode(AssistantMode next) {
+        getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString("assistant_mode", next.name()).apply();
+        applyMode(next);
     }
     private void applyMode(AssistantMode next) {
         AssistantMode previous = mode;
         mode = next;
-        if (!next.voiceAllowed()) { handlingAssist = false; stopSpeech(); }
+        if (!next.voiceAllowed()) { handlingAssist = false; stopSpeech(); look.close(null); }
         if (next == AssistantMode.OFF && meshBadge != null) meshBadge.setText("Off");
         if (next == AssistantMode.OFF) {
             clearNotificationRead();
@@ -1286,6 +1306,7 @@ public class AssistantActivity extends Activity implements RecognitionListener {
     @Override public void onWindowFocusChanged(boolean focused) {
         super.onWindowFocusChanged(focused);
         if (!focused && orbNotices != null) orbNotices.hide();
+        if (focused && lookWhenReady) { lookWhenReady = false; showLook(); }
         if (focused && handlingAssist) beginSpeech(false);
     }
     private void selectAssistant() {
@@ -1409,12 +1430,12 @@ public class AssistantActivity extends Activity implements RecognitionListener {
         }
         if (listening || isFinishing() || !hasWindowFocus()) return;
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-            status.setText("TAP THE ORB TO ENABLE MIC, OR TYPE BELOW");
+            tell("TAP THE ORB TO ENABLE MIC, OR TYPE BELOW");
             if (userTapped) requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, MIC);
             return;
         }
         if (!SpeechRecognizer.isOnDeviceRecognitionAvailable(this)) {
-            status.setText("OFFLINE SPEECH NOT AVAILABLE · TYPE BELOW");
+            tell("OFFLINE SPEECH NOT AVAILABLE · TYPE BELOW");
             return;
         }
         try {
@@ -1422,14 +1443,15 @@ public class AssistantActivity extends Activity implements RecognitionListener {
             stopSpeech();
             recognizer = SpeechRecognizer.createOnDeviceSpeechRecognizer(this);
             final long token = ++speechEpoch;
+            final var speech = new LookSpeech(look::frames, android.os.SystemClock.elapsedRealtime());
             recognizer.setRecognitionListener(new RecognitionListener() {
                 private boolean current() { return token == speechEpoch && mode.voiceAllowed(); }
                 public void onReadyForSpeech(Bundle b) { if (current()) AssistantActivity.this.onReadyForSpeech(b); }
-                public void onBeginningOfSpeech() { if (current()) AssistantActivity.this.onBeginningOfSpeech(); }
+                public void onBeginningOfSpeech() { if (current()) { speech.began(android.os.SystemClock.elapsedRealtime()); AssistantActivity.this.onBeginningOfSpeech(); } }
                 public void onRmsChanged(float db) { if (current()) AssistantActivity.this.onRmsChanged(db); }
-                public void onEndOfSpeech() { if (current()) AssistantActivity.this.onEndOfSpeech(); }
+                public void onEndOfSpeech() { if (current()) { speech.ended(android.os.SystemClock.elapsedRealtime()); AssistantActivity.this.onEndOfSpeech(); } }
                 public void onError(int code) { if (current()) AssistantActivity.this.onError(code); }
-                public void onResults(Bundle b) { if (current()) AssistantActivity.this.onResults(b); }
+                public void onResults(Bundle b) { if (current()) heard(b, speech); }
                 public void onBufferReceived(byte[] bytes) {}
                 public void onPartialResults(Bundle b) {}
                 public void onEvent(int type, Bundle b) {}
@@ -1438,10 +1460,11 @@ public class AssistantActivity extends Activity implements RecognitionListener {
                     .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
             listening = allowedToListen = true;
             recognizer.startListening(request);
-            status.setText("LISTENING ON THIS PIXEL");
+            look.used();
+            tell("LISTENING ON THIS PIXEL");
         } catch (RuntimeException ex) {
             stopSpeech();
-            status.setText("COULD NOT START OFFLINE SPEECH · TYPE BELOW");
+            tell("COULD NOT START OFFLINE SPEECH · TYPE BELOW");
         }
     }
     @Override public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
@@ -1451,6 +1474,7 @@ public class AssistantActivity extends Activity implements RecognitionListener {
             return;
         }
         if(code == 75){accessories.initialize();return;}
+        if(code==LOOK){lookPermission(results.length!=0);return;}
         if (code == MIC && results.length != 0 && results[0] == PackageManager.PERMISSION_GRANTED && mode.voiceAllowed()) {
             status.setText("Microphone enabled");
             if (hasWindowFocus()) orb.post(() -> beginSpeech(false));
@@ -1470,10 +1494,11 @@ public class AssistantActivity extends Activity implements RecognitionListener {
     }
     @SuppressWarnings("deprecation")
     @Override public void onBackPressed() {
-        if (carousel != null && carousel.isOpen()) carousel.close();
+        if (look.isOpen()) look.close(null);
+        else if (carousel != null && carousel.isOpen()) carousel.close();
         else super.onBackPressed();
     }
-    @Override protected void onPause() { foreground = false; clearStudioReply(); stopJobOrb(); if(accessoryStrip!=null)accessoryStrip.removeCallbacks(refreshAccessories); clearNotificationRead(); if(callPad!=null)callPad.pause(); stopVoiceOutput(); if (orbNotices != null) orbNotices.pause(); if (nfcRipple != null) nfcRipple.stop(); if (carousel != null) carousel.close(); handlingAssist = false; stopSpeech(); super.onPause(); }
+    @Override protected void onPause() { foreground = false; clearStudioReply(); lookWhenReady = false; look.close(null); stopJobOrb(); if(accessoryStrip!=null)accessoryStrip.removeCallbacks(refreshAccessories); clearNotificationRead(); if(callPad!=null)callPad.pause(); stopVoiceOutput(); if (orbNotices != null) orbNotices.pause(); if (nfcRipple != null) nfcRipple.stop(); if (carousel != null) carousel.close(); handlingAssist = false; stopSpeech(); super.onPause(); }
     @Override protected void onDestroy() {
         if(accessories!=null)accessories.close();
         if(appInventory!=null)appInventory.close();
@@ -1495,24 +1520,182 @@ public class AssistantActivity extends Activity implements RecognitionListener {
     @Override public void onEndOfSpeech() { orb.setLevel(0f); }
     @Override public void onError(int code) {
         if (!allowedToListen || !mode.voiceAllowed()) return;
-        stopSpeech(); status.setText("NO TRANSCRIPT · TRY AGAIN OR TYPE");
+        stopSpeech(); tell("NO TRANSCRIPT · TRY AGAIN OR TYPE");
     }
-    @Override public void onResults(Bundle b) {
+    @Override public void onResults(Bundle b) { heard(b, null); }
+    private void heard(Bundle b, LookSpeech speech) {
         if (!allowedToListen || !mode.voiceAllowed()) return;
         var words = b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
         stopSpeech();
         if (words == null || words.isEmpty() || words.get(0).isBlank()) {
-            status.setText("No command heard · Try again");
+            tell("No command heard · Try again");
             return;
         }
+        var turn = speech == null ? null : speech.turn(words.get(0), android.os.SystemClock.elapsedRealtime());
+        if (turn != null && !phoneCommand(turn.words())) askAboutPicture(turn);
+        else sendWords(words.get(0));
+    }
+    private void sendWords(String words) {
         showComposer(false);
-        draft.setText(words.get(0));
+        draft.setText(words);
         status.setText("Voice command received");
         submitDraft(true);
     }
     @Override public void onBufferReceived(byte[] bytes) {}
     @Override public void onPartialResults(Bundle b) {}
     @Override public void onEvent(int type, Bundle b) {}
+
+    /** The typing panel with its status line stays shut while the camera is on, so the same words stand over the live view. */
+    private void tell(String message){status.setText(message);look.note(message);}
+    private void tellAloud(String message){tell(message);sayIfRequested(message,true,voiceGeneration);}
+    /** Only the camera button gets here. Android itself asks for the camera, and for the mic if it is still missing. */
+    private void openLook(){
+        if(look.isOpen()||!foreground)return;
+        if(!mode.voiceAllowed()){
+            new AlertDialog.Builder(this).setTitle("Turn on Ambient to talk with the camera?")
+                .setMessage((mode.agentAllowed()?"Ronin is muted":"The assistant is off")+", so it cannot hear you. In Ambient it listens only after you tap the orb or hold Power.")
+                .setNegativeButton("Cancel",null).setPositiveButton("Turn on Ambient",(d,w)->{
+                    if(!foreground)return;
+                    setMode(AssistantMode.AMBIENT);openLook();
+                }).show();
+            return;
+        }
+        var missing=new java.util.ArrayList<String>();
+        for(String permission:new String[]{Manifest.permission.CAMERA,Manifest.permission.RECORD_AUDIO})
+            if(checkSelfPermission(permission)!=PackageManager.PERMISSION_GRANTED)missing.add(permission);
+        if(missing.isEmpty())showLook();else requestPermissions(missing.toArray(new String[0]),LOOK);
+    }
+    private void lookPermission(boolean answered){
+        if(checkSelfPermission(Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED){
+            if(foreground&&hasWindowFocus())showLook();else lookWhenReady=true;
+        }else if(answered&&!shouldShowRequestPermissionRationale(Manifest.permission.CAMERA)){
+            new AlertDialog.Builder(this).setTitle("The camera is not allowed")
+                .setMessage("Nothing was opened. Tap the camera button to be asked again. If Android no longer asks, allow Camera for this app in Android settings.")
+                .setNegativeButton("Cancel",null).setPositiveButton("Open Android settings",(d,w)->openDeviceIntent(
+                    new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.fromParts("package",getPackageName(),null)))).show();
+        }else android.widget.Toast.makeText(this,"Camera not allowed · Nothing was opened",android.widget.Toast.LENGTH_LONG).show();
+    }
+    private void showLook(){
+        if(isFinishing()||isDestroyed()||!foreground||!mode.voiceAllowed())return;
+        if(silentSheet.isShowing())silentSheet.dismiss();
+        orbNotices.hide();
+        clearStudioReply();
+        lookBrain=null;
+        look.open();
+    }
+    private void lookOpened(){
+        if(carousel!=null)carousel.pause(true);
+        if(orbCaption!=null)orbCaption.setText(orbHint());
+        var route=lookRoute();
+        String problem=blindSpot(route);
+        if(problem.isEmpty()&&route.remote()&&!studioMesh.takesPictures())problem="Your Studio does not take pictures yet";
+        tell(problem.isEmpty()?"One picture goes with what you say to "+route.label()+". Tap the orb and talk."
+            :sentence(problem)+" Tap the orb and talk, then choose who looks.");
+    }
+    private void lookClosed(String why){
+        lookBrain=null;
+        if(lookOffer!=null)lookOffer.dismiss();
+        if(carousel!=null)carousel.pause(false);
+        if(orbCaption!=null)orbCaption.setText(orbHint());
+        if(studioReplyVisible)showOrbReply(orbReply,replyAgentLabel);
+        if(why!=null){status.setText(why);android.widget.Toast.makeText(this,why,android.widget.Toast.LENGTH_LONG).show();}
+    }
+    private static String sentence(String text){return text.replaceFirst("[.… ]+$","")+".";}
+    /** Words for the phone itself, such as "open Maps". They run here as always and no picture is used. */
+    private boolean phoneCommand(String words){
+        String search=LocalWebSearch.query(words);
+        return LookTurn.staysOnPhone(words,this::hasApp)||requestsLocalFileLabel(words)||asksAppIndex(words)
+            ||asksOroSoluTest(words)||(search!=null&&!LookTurn.points(search));
+    }
+    private boolean hasApp(String key){
+        for(var app:appInventory.launchable())
+            if(key.equals(LocalAppCommand.key(app.label()))||key.equals(LocalAppCommand.key(app.packageLabel()))||key.equals(app.packageName()))return true;
+        return false;
+    }
+    /** Null when the open agent is not one a picture may go to. */
+    private BrainChoice lookRoute(){
+        if(lookBrain!=null)return lookBrain;
+        if(activeOrbAgent!=null)return activeOrbAgent==OrbAgent.STUDIO?BrainChoice.STUDIO:null;
+        return BrainChoice.selected(chosenBrain,false,studioMesh.ready(),"phone".equals(httpsBackend.mode())).withPicture();
+    }
+    private String blindSpot(BrainChoice route){
+        if(route==null)return activeOrbAgent.label+" cannot take a picture";
+        if(!route.blind().isEmpty())return route.blind();
+        return route.remote()&&!studioMesh.ready()?nativeMeshStatus():"";
+    }
+    /** The words and their one picture go out together, or neither does and the owner is told. */
+    private void askAboutPicture(LookTurn turn){
+        if(!foreground||!mode.agentAllowed())return;
+        if(turn.words().getBytes(java.nio.charset.StandardCharsets.UTF_8).length>2400){tellAloud("That was too long for one request. Nothing was sent.");return;}
+        if(localRunning){tellAloud("The last question is still being finished, so this one was not sent. Ask again in a moment.");return;}
+        var route=lookRoute();
+        if(turn.picture()==null){offerSight(turn,"The camera had no picture of that moment",null,false);return;}
+        String problem=blindSpot(route);
+        if(!problem.isEmpty()){offerSight(turn,problem,route,false);return;}
+        if(route.remote())submitNativeStudio(turn.words(),true,turn.grant(),null,turn);
+        else lookOnPhone(turn);
+    }
+    private void lookOnPhone(LookTurn turn){
+        clearStudioReply();
+        localRunning=true;
+        int generation=voiceGeneration;
+        tell("“"+turn.words()+"”\nGemini Nano is looking. The picture stays on this phone.");
+        localIo.execute(()->{
+            var result=PhoneInference.respond(turn.words(),null,turn.picture());
+            runOnUiThread(()->{
+                if(isFinishing()||isDestroyed())return;
+                localRunning=false;
+                if(!foreground||!mode.agentAllowed()||voiceGeneration!=generation)return;
+                if(result.status()==PhoneInference.Status.DONE){
+                    deviceModelReady=true;recordBrain("Gemini Nano on this phone");
+                    status.setText("Answered by Gemini Nano on this phone");
+                    showOrbReply(result.answer(),"Gemini Nano");
+                    sayIfRequested(result.answer(),true,generation);
+                    return;
+                }
+                offerSight(turn,switch(result.status()){
+                    case SETUP_NEEDED -> "Gemini Nano is not set up on this phone";
+                    case MODEL_DOWNLOADING -> "Gemini Nano is still downloading";
+                    case TIMEOUT -> "Gemini Nano took too long";
+                    default -> "Gemini Nano could not look at it on this phone";
+                },BrainChoice.NANO,result.status()==PhoneInference.Status.SETUP_NEEDED);
+            });
+        });
+    }
+    /** The words were heard and no picture went anywhere. Say so, then let a button decide what happens next. */
+    private void offerSight(LookTurn turn,String why,BrainChoice tried,boolean setup){
+        if(isFinishing()||isDestroyed()||!foreground||!mode.agentAllowed())return;
+        String message="I heard your words, but the picture did not go. "+sentence(why)+" Nothing was sent.";
+        tellAloud(message);
+        var page=new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);page.setPadding(dp(22),dp(8),dp(22),dp(4));
+        var heard=new TextView(this);
+        heard.setText("“"+turn.words()+"”\n\n"+message);
+        heard.setTextSize(16);heard.setTextColor(0xfff2f0ea);
+        page.addView(heard);
+        var scroll=new ScrollView(this);scroll.addView(page);
+        var dialog=new AlertDialog.Builder(this).setTitle("The picture did not go").setView(scroll).setNegativeButton("Cancel",null).create();
+        if(turn.picture()!=null){
+            if(setup)sightChoice(page,dialog,"Set up Gemini Nano",this::provisionNano);
+            else sightChoice(page,dialog,tried==BrainChoice.NANO?"Try Gemini Nano again":"Ask Gemini Nano on this phone",()->lookWith(BrainChoice.NANO,turn));
+            if(tried!=BrainChoice.STUDIO&&studioMesh.ready())
+                sightChoice(page,dialog,"Ask Kingmaker in your Studio",()->lookWith(BrainChoice.STUDIO,turn));
+        }
+        sightChoice(page,dialog,"Send the words only",()->sendWords(turn.words()));
+        lookOffer=dialog;
+        dialog.setOnDismissListener(d->{if(lookOffer==dialog)lookOffer=null;});
+        dialog.show();
+    }
+    private void sightChoice(LinearLayout page,Dialog dialog,String label,Runnable choice){
+        var size=new LinearLayout.LayoutParams(-1,dp(52));size.topMargin=dp(10);
+        page.addView(button(label,()->{
+            dialog.dismiss();
+            if(!foreground||!mode.agentAllowed())return;
+            stopVoiceOutput();
+            choice.run();
+        }),size);
+    }
+    private void lookWith(BrainChoice eyes,LookTurn turn){lookBrain=eyes;askAboutPicture(turn);}
 
     private boolean personalStudioSelected(){
         return activeOrbAgent==OrbAgent.STUDIO||(activeOrbAgent==null&&chosenBrain==BrainChoice.STUDIO);
@@ -1556,7 +1739,7 @@ public class AssistantActivity extends Activity implements RecognitionListener {
                     .setMessage("This sends only the selected text and your instruction, for this turn. OroSolu and cloud agents receive nothing. Ronin cannot change the original file.")
                     .setNegativeButton("Cancel",null).setPositiveButton("Send once",(dialog,which)->{
                         if(!foreground||!mode.agentAllowed()||!personalStudioSelected())return;
-                        submitNativeStudio(order,false,new PhoneFileGrant(file),source);
+                        submitNativeStudio(order,false,new PhoneFileGrant(file),source,null);
                     }).show();
             });
         });
@@ -1838,7 +2021,7 @@ public class AssistantActivity extends Activity implements RecognitionListener {
     private void setBrain(BrainChoice choice){
         stopVoiceOutput();
         clearStudioReply();
-        activeOrbAgent=null;
+        activeOrbAgent=null;lookBrain=null;
         if(orb!=null)orb.setAgentRoster(choice==BrainChoice.STUDIO?OrbAgent.STUDIO:null);
         chosenBrain=choice;
         showOrbDestination(choice.label());
@@ -1968,7 +2151,7 @@ public class AssistantActivity extends Activity implements RecognitionListener {
         pendingWebSources=null;
         if(phoneAnswer!=null){phoneAnswer.setText("");phoneAnswer.setVisibility(View.GONE);}
         draft.setText("");
-        activeOrbAgent=agent;backgroundStudioReply=null;backgroundStudioWorkspace=null;showStudioMetrics(false,null);
+        activeOrbAgent=agent;lookBrain=null;backgroundStudioReply=null;backgroundStudioWorkspace=null;showStudioMetrics(false,null);
         if(orb!=null)orb.setAgentRoster(agent);
         if(!agent.cloud())chosenBrain=BrainChoice.STUDIO;
         showOrbDestination(agent.label);
@@ -1993,6 +2176,8 @@ public class AssistantActivity extends Activity implements RecognitionListener {
         }
     }
 
+    private static boolean asksOroSoluTest(String brief) { return brief.matches("(?i)(?:test|check) (?:my )?orosolu studio[.!?]?"); }
+    private static boolean asksAppIndex(String brief) { return brief.matches("(?i)(?:show |open )?app capabilities[?.!]?"); }
     private void submitDraft() { submitDraft(false); }
     private void submitDraft(boolean spoken) {
         if (!mode.agentAllowed()) { status.setText("Assistant is off"); return; }
@@ -2012,10 +2197,10 @@ public class AssistantActivity extends Activity implements RecognitionListener {
         if(activeOrbAgent!=null&&!activeOrbAgent.cloud()&&selectedLocalText==null&&pendingWebSources==null){
             submitNativeStudio(brief,spoken);return;
         }
-        if (selectedLocalText==null && brief.matches("(?i)(?:test|check) (?:my )?orosolu studio[.!?]?")) {
+        if (selectedLocalText==null && asksOroSoluTest(brief)) {
             draft.setText("");testOroSoluStudio(spoken);return;
         }
-        if(selectedLocalText==null && brief.matches("(?i)(?:show |open )?app capabilities[?.!]?")){
+        if(selectedLocalText==null && asksAppIndex(brief)){
             draft.setText("");showAppInventory();return;
         }
         if(selectedLocalText==null && appInventory.answer(brief,answer->{
@@ -2079,28 +2264,34 @@ public class AssistantActivity extends Activity implements RecognitionListener {
         if(route.remote()){submitNativeStudio(brief,spoken);return;}
         answerOnPhone(brief,spoken,route);
     }
-    private void submitNativeStudio(String brief,boolean spoken){submitNativeStudio(brief,spoken,null,null);}
-    private void submitNativeStudio(String brief,boolean spoken,PhoneFileGrant grant,Uri source){
-        if(!studioMesh.ready()){status.setText(nativeMeshStatus()+" · Nothing sent");return;}
+    private void submitNativeStudio(String brief,boolean spoken){submitNativeStudio(brief,spoken,null,null,null);}
+    /** {@code turn} is set only when the grant is that turn's own camera picture. */
+    private void submitNativeStudio(String brief,boolean spoken,PhoneFileGrant grant,Uri source,LookTurn turn){
+        if(!studioMesh.ready()){tell(nativeMeshStatus()+" · Nothing sent");return;}
         if(localRunning||!foreground||!mode.agentAllowed())return;
         if(brief.length()>2400){status.setText("Keep your private Studio request under 2,400 characters");return;}
         clearStudioReply();
         localRunning=true;
         int generation=voiceGeneration;
         String id=java.util.UUID.randomUUID().toString();
-        final OrbAgent destination=activeOrbAgent;
+        // A picture goes to the owner's own Studio only, also when the orb is on another agent.
+        final OrbAgent destination=turn!=null&&activeOrbAgent!=OrbAgent.STUDIO?null:activeOrbAgent;
         final String workspace=destination==null?OrbAgent.STUDIO.workspace:destination.workspace;
         final String attachment=grant==null?null:grant.consume(workspace,true);
-        if(grant!=null&&attachment==null){localRunning=false;status.setText("No phone data was shared");return;}
+        final byte[] picture=grant==null?null:grant.consumePicture(workspace,true);
+        if(grant!=null&&attachment==null&&picture==null){localRunning=false;tell("No phone data was shared");return;}
         orbRequest=id;
         showStudioMetrics(true,null);
         status.setText("Asking Kingmaker over private mesh…");
+        if(turn!=null)tell("“"+brief+"”\nSending your words with one picture over private mesh…");
         if(orbCaption!=null)orbCaption.setText("Kingmaker · Working over private mesh…");
         studioIo.execute(()->{
             StudioMesh.Answer answer=null;
+            boolean asked=false;
             if(foreground&&mode.agentAllowed()&&generation==voiceGeneration)
-                try{answer=studioMesh.ask(brief,id,workspace,attachment);}catch(Exception ignored){}
-            final StudioMesh.Answer result=answer;
+                try{asked=true;answer=studioMesh.ask(brief,id,workspace,attachment,picture);}catch(Exception ignored){}
+            final boolean handedOff=asked&&studioMesh.handedOff();
+            final StudioMesh.Answer result=answer==null||turn==null||answer.pictureSeen()?answer:answer.wordsOnly();
             runOnUiThread(()->{
                 if(id.equals(orbRequest))stopJobOrb();
                 localRunning=false;
@@ -2112,6 +2303,14 @@ public class AssistantActivity extends Activity implements RecognitionListener {
                 }
                 if(isFinishing()||isDestroyed()||!foreground||!mode.agentAllowed()||voiceGeneration!=generation)return;
                 updateMeshBadge();showStudioMetrics(false,result==null?null:result.metrics());
+                if(result==null&&turn!=null){
+                    if(orbCaption!=null)orbCaption.setText(orbHint());
+                    if(handedOff)tellAloud("I heard your words, but no verified answer came back from your Studio. The picture may have reached it. I did not try again.");
+                    else offerSight(turn,studioMesh.phoneFileUnsupported()?"Your Studio does not take pictures yet":
+                        studioMesh.workspaceMismatch()?"Your Studio did not verify this workspace":
+                        studioMesh.ready()?"This phone could not hand it to your Studio":nativeMeshStatus(),BrainChoice.STUDIO,false);
+                    return;
+                }
                 if(result==null){status.setText(studioMesh.phoneFileUnsupported()?"Studio did not confirm this file feature · Nothing sent":studioMesh.workspaceMismatch()?"Studio did not verify this workspace · Nothing sent":nativeMeshStatus()+" · Request not retried");if(orbCaption!=null)orbCaption.setText("Ask Kingmaker");return;}
                 if(brief.equals(draft.getText().toString().trim()))draft.setText("");
                 DeviceDiagnostics.observed(this,"studioSend");

@@ -29,8 +29,9 @@ public final class StudioMeshService extends Service {
                 case FORGET -> mesh.disconnect();
                 case CLOSE -> mesh.close();
                 case TURN -> {
-                    var answer=mesh.ask(args.getString("prompt"),args.getString("id"),args.getString("workspace"),args.getString("phoneText"));
+                    var answer=mesh.ask(args.getString("prompt"),args.getString("id"),args.getString("workspace"),args.getString("phoneText"),picture(args));
                     out.putString("value",answer.text());out.putString("speaker",answer.speaker());
+                    out.putBoolean("pictureSeen",answer.pictureSeen());
                     out.putString("phoneWriteDraft",answer.phoneWriteDraft());
                     out.putInt("tokens",answer.metrics().tokens());
                     out.putDouble("rate",answer.metrics().tokensPerSecond());
@@ -45,12 +46,26 @@ public final class StudioMeshService extends Service {
         }catch(Exception | LinkageError ignored){
             out.putBoolean("failed",true);
         }
+        if(in.what==TURN)out.putBoolean("handedOff",mesh.handedOff());
+        out.putBoolean("takesPictures",mesh.takesPictures());
         out.putString("state",mesh.state().name());
         out.putBoolean("profile",mesh.hasPairing());
         Message reply=Message.obtain();
         reply.arg1=in.arg1;reply.setData(out);
         try{in.replyTo.send(reply);}catch(RemoteException ignored){}
         return true;
+    }
+    /** A picture is far over the message limit, so it crosses from Home in shared memory and is never a file. */
+    private static byte[] picture(Bundle args) throws Exception {
+        if(!args.containsKey("phonePicture"))return null;
+        int length=args.getInt("phonePictureBytes");
+        try(SharedMemory shared=args.getParcelable("phonePicture")){
+            if(shared==null||length<1||length>PhoneFileGrant.MAX_PICTURE_BYTES||length>shared.getSize())
+                throw new StudioMesh.PhoneFileUnsupported();
+            var view=shared.mapReadOnly();
+            try{byte[] copy=new byte[length];view.get(copy);return copy;}
+            finally{SharedMemory.unmap(view);}
+        }
     }
     @Override public void onDestroy(){
         new Handler(worker.getLooper()).post(mesh::close);
