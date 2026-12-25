@@ -38,6 +38,14 @@ final class NativePeerBinding {
     String turn(Object peer,String request,String lease) throws Exception {
         return (String)peerType.getMethod("turn",String.class,String.class).invoke(peer,request,lease);
     }
+    /** An older transport has no picture turn. Then no picture is sent, rather than one cut down to fit. */
+    boolean takesPictures() {
+        try{peerType.getMethod("pictureTurn",String.class,String.class);return true;}
+        catch(NoSuchMethodException | LinkageError older){return false;}
+    }
+    String pictureTurn(Object peer,String request,String lease) throws Exception {
+        return (String)peerType.getMethod("pictureTurn",String.class,String.class).invoke(peer,request,lease);
+    }
     String nodeAddress(Object peer) throws Exception {
         return (String)peerType.getMethod("nodeAddress").invoke(peer);
     }

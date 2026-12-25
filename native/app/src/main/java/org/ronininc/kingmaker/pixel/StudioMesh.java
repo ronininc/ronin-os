@@ -26,7 +26,9 @@ final class StudioMesh {
     private NativePeerBinding transport;
     private Object peer;
     private String studioId,verifiedWorkspace;
-    private boolean supportsPhoneText;
+    private boolean supportsPhoneText,supportsPicture,handedOff;
+    /** One 8 MB picture as base64 with its JSON escapes, plus the words. Matches maxPictureTurn in mesh-native. */
+    private static final int MAX_PICTURE_TURN=11_500_000;
     static final class PhoneFileUnsupported extends Exception {}
     static final class WrongWorkspace extends Exception {}
     private volatile State state;
@@ -100,8 +102,18 @@ final class StudioMesh {
         catch(NeedsEnrollment noNode){close();state=State.APPROVAL_REQUIRED;}
         catch(Exception | LinkageError offline){close();state=State.OFFLINE;}
     }
-    record Answer(String text,String speaker,StudioTurnMetrics metrics,String phoneWriteDraft) {}
-    Answer ask(String prompt,String requestId,String workspace,String selectedPhoneText) throws Exception {
+    record Answer(String text,String speaker,StudioTurnMetrics metrics,String phoneWriteDraft,boolean pictureSeen) {
+        /** Without the Studio's own word for it, an answer is never shown or spoken as one that saw the picture. */
+        Answer wordsOnly(){
+            return new Answer("Your Studio answered the words only. It did not confirm that it saw the picture.\n\n"+text,
+                speaker,metrics,phoneWriteDraft,false);
+        }
+    }
+    boolean takesPictures(){return supportsPicture;}
+    /** False only when nothing of the last turn left this phone. */
+    boolean handedOff(){return handedOff;}
+    Answer ask(String prompt,String requestId,String workspace,String selectedPhoneText,byte[] picture) throws Exception {
+        handedOff=false;
         if(!ready()||peer==null||prompt==null||prompt.isBlank()||prompt.length()>2400)throw new IllegalStateException();
         try{
             Pair pair=decode(config.getString("paired",null));
@@ -116,9 +128,17 @@ final class StudioMesh {
                 if(granted==null)throw new PhoneFileUnsupported();
                 turn.put("phoneFile",new JSONObject().put("format","text/plain").put("text",granted));
             }
+            if(picture!=null){
+                String format=PhoneFileGrant.pictureFormat(picture);
+                byte[] granted=format==null||selectedPhoneText!=null?null:
+                    new PhoneFileGrant(picture).consumePicture(verifiedWorkspace,supportsPicture);
+                if(granted==null)throw new PhoneFileUnsupported();
+                turn.put("phoneFile",new JSONObject().put("format",format).put("data",Base64.getEncoder().encodeToString(granted)));
+            }
             String body=turn.toString();
-            if(body.getBytes(StandardCharsets.UTF_8).length>8192)throw new PhoneFileUnsupported();
-            JSONObject result=bounded(transport.turn(peer,body,lease.value));
+            if(body.getBytes(StandardCharsets.UTF_8).length>(picture==null?8192:MAX_PICTURE_TURN))throw new PhoneFileUnsupported();
+            handedOff=true;
+            JSONObject result=bounded(picture==null?transport.turn(peer,body,lease.value):transport.pictureTurn(peer,body,lease.value));
             if(!Boolean.TRUE.equals(result.opt("mesh"))||!requestId.equals(result.optString("requestId"))
                     ||!workspace.equals(result.optString("workspace"))
                     ||!(result.opt("answer") instanceof String answer)||answer.isBlank()) throw new IllegalStateException();
@@ -131,7 +151,7 @@ final class StudioMesh {
             String draft=selectedPhoneText!=null&&proposed!=null
                 &&"save-new-text".equals(proposed.optString("operation"))&&proposed.opt("text") instanceof String text
                 &&PhoneFileGrant.valid(text)?text:null;
-            return new Answer(answer,speaker,reported,draft);
+            return new Answer(answer,speaker,reported,draft,picture!=null&&Boolean.TRUE.equals(result.opt("pictureSeen")));
         }catch(WrongWorkspace | PhoneFileUnsupported mismatch){throw mismatch;}
         catch(SecurityException denied){close();state=State.APPROVAL_REQUIRED;throw denied;}
         catch(Exception | LinkageError offline){close();state=State.OFFLINE;throw new IllegalStateException();}
@@ -142,7 +162,7 @@ final class StudioMesh {
         if(state!=State.UNAVAILABLE)state=State.UNPAIRED;
     }
     void close(){
-        studioId=null;verifiedWorkspace=null;supportsPhoneText=false;
+        studioId=null;verifiedWorkspace=null;supportsPhoneText=false;supportsPicture=false;
         if(transport!=null)transport.close(peer);
         peer=null;
         if(state==State.VERIFIED)state=State.OFFLINE;
@@ -192,10 +212,12 @@ final class StudioMesh {
             ||(studioId!=null&&!studioId.equals(candidate)))throw new SecurityException();
         studioId=candidate;
         verifiedWorkspace=proof.optString("workspace","");
-        supportsPhoneText=false;
+        supportsPhoneText=false;supportsPicture=false;
         var capabilities=proof.optJSONArray("capabilities");
-        if(capabilities!=null)for(int i=0;i<Math.min(24,capabilities.length());i++)
+        if(capabilities!=null)for(int i=0;i<Math.min(24,capabilities.length());i++){
             if(PhoneFileGrant.CAPABILITY.equals(capabilities.optString(i)))supportsPhoneText=true;
+            if(PhoneFileGrant.PICTURE_CAPABILITY.equals(capabilities.optString(i)))supportsPicture=transport.takesPictures();
+        }
     }
     private static Pair decode(String input) throws Exception{
         JSONObject b=bounded(input);

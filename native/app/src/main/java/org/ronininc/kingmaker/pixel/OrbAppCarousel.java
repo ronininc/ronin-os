@@ -34,7 +34,7 @@ final class OrbAppCarousel {
     private final ArrayList<Button> tiles = new ArrayList<>();
     private final int slop;
     private Object backCallback;
-    private boolean open, dragging, vertical;
+    private boolean open, dragging, vertical, paused;
     private int pointer = MotionEvent.INVALID_POINTER_ID;
     private float x, y, angle, baseAngle;
 
@@ -72,6 +72,8 @@ final class OrbAppCarousel {
     }
 
     boolean isOpen() { return open; }
+    /** The live camera needs the space around the orb, so favorite apps wait until it closes. */
+    void pause(boolean value) { paused = value; if (value) close(); refreshCaption(); }
     void refreshCaption() {
         hint.setText(open ? "Tap an app to open it" : idleHint.get());
         orb.setContentDescription(open ? "Close favorite apps" : idleHint.get());
@@ -92,7 +94,7 @@ final class OrbAppCarousel {
     }
 
     private void show() {
-        if (open) return;
+        if (open || paused) return;
         var prefs=activity.getSharedPreferences(PREFS,Context.MODE_PRIVATE);
         var apps=RoninApps.list(activity);
         apps.sort((a,b)->{
