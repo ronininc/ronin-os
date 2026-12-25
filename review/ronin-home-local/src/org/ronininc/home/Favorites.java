@@ -19,9 +19,9 @@ final class Favorites {
   preferred.addAll(installed);
   HashMap<String,Integer> counts=new HashMap<>();
   for(String id:installed)counts.put(id,p.getInt("count:"+id,0));
-  List<String> before=Arrays.asList(p.getString("places","").split("\n")),now=FavoritePolicy.inPlace(before,FavoritePolicy.ranked(preferred,counts));
-  if(!now.equals(before))p.edit().putString("places",String.join("\n",now)).apply();
-  return now;
+  String before=p.getString("places","");List<String> six=FavoritePolicy.places(Arrays.asList(before.split("\n")),FavoritePolicy.ranked(preferred,counts));
+  String now=String.join("\n",six);if(!now.equals(before))p.edit().putString("places",now).apply();
+  return six;
  }
  /** What this phone calls, writes, takes pictures, browses and keeps photos with, whatever those apps are called in its language. */
  private static List<String> starters(Context c,List<ResolveInfo> all){
@@ -49,12 +49,12 @@ final class Favorites {
   if(p.contains("pinned"))return;
   String key="count:"+id;p.edit().putInt(key,FavoritePolicy.increment(p.getInt(key,0))).apply();
  }
- static void edit(Activity a,List<ResolveInfo> all,Runnable changed){
+ static AlertDialog edit(Activity a,List<ResolveInfo> all,Runnable changed){
   android.content.SharedPreferences p=a.getSharedPreferences(PREF,0);
   List<String> current=get(a,all);all=new ArrayList<>(all);all.sort(Comparator.comparing((ResolveInfo r)->!current.contains(ShortcutSlots.id(r))));List<String> installed=ids(all);
   CharSequence[] names=ShortcutSlots.names(a,all);boolean[] checked=new boolean[all.size()];
-  for(int i=0;i<all.size();i++){checked[i]=current.contains(installed.get(i));}
-  new AlertDialog.Builder(a).setTitle("Choose favorite apps")
+  for(int i=0;i<all.size();i++)checked[i]=current.contains(installed.get(i));
+  return new AlertDialog.Builder(a).setTitle("Choose favorite apps")
    .setMultiChoiceItems(names,checked,(d,i,on)->{
     checked[i]=on;int count=0;for(boolean b:checked)if(b)count++;
     if(count>FavoritePolicy.LIMIT){checked[i]=false;((AlertDialog)d).getListView().setItemChecked(i,false);Toast.makeText(a,"Six are chosen. Untick one first.",Toast.LENGTH_LONG).show();}

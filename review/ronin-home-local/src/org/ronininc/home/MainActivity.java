@@ -25,7 +25,7 @@ public final class MainActivity extends Activity {
  private final ArrayList<ResolveInfo> apps=new ArrayList<>();
  private final ArrayList<String> order=new ArrayList<>();
  private AppWidgetHost widgetHost; private AppWidgetManager widgetManager; private int pendingWidget=-1;
- private static final int WIDGET_BIND=701,WIDGET_CONFIG=702;
+ private static final int WIDGET_BIND=701,WIDGET_CONFIG=702,WIDGET_AGAIN=703;
  private int page=0, rows=4, nameHeight, drawn; private boolean side;
  private static final class LocalDrag {final String app; LocalDrag(String a){app=a;}}
  private void moveApp(String app,int target){if(target<0||!order.contains(app))return;order.remove(app);order.add(Math.min(target,order.size()),app);saveOrder();refresh();home(false,0);} private boolean searching=false;
@@ -46,7 +46,7 @@ public final class MainActivity extends Activity {
  }
  private String id(ResolveInfo a){return ShortcutSlots.id(a);}
  private String label(ResolveInfo a){return AppLooks.label(this,a);}
- @Override public void onCreate(Bundle b){super.onCreate(b);turn();widgetManager=AppWidgetManager.getInstance(this);widgetHost=new AppWidgetHost(this,1901);if(b!=null){pendingWidget=b.getInt("pendingWidget",-1);page=b.getInt("page",0);}getWindow().setFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER,WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER); getWindow().setStatusBarColor(Color.TRANSPARENT);getWindow().setNavigationBarColor(Color.TRANSPARENT);getWindow().setNavigationBarContrastEnforced(false);
+ @Override public void onCreate(Bundle b){super.onCreate(b);turn();widgetManager=AppWidgetManager.getInstance(this);widgetHost=new AppWidgetHost(this,1901);if(b!=null){pendingWidget=b.getInt("pendingWidget",-1);page=b.getInt("page",0);lastPage=b.getBoolean("lastPage");}getWindow().setFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER,WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER); getWindow().setStatusBarColor(Color.TRANSPARENT);getWindow().setNavigationBarColor(Color.TRANSPARENT);getWindow().setNavigationBarContrastEnforced(false);
    // Android 15 draws every app behind the bars. Ask for the same on 12 to 14, so the photo reaches every edge there too.
    getWindow().setDecorFitsSystemWindows(false);refresh();home(false,0);
    if(b!=null&&b.getBoolean("searching")){search();searchField.setText(b.getString("query",""));searchField.setSelection(searchField.length());}
@@ -54,17 +54,11 @@ public final class MainActivity extends Activity {
    changes.addDataScheme("package");registerReceiver(packages,changes);
    WallpaperManager.getInstance(this).addOnColorsChangedListener(wallpaperChanged,ui);
  }
- private boolean stale,resumed,dragging;private String shown="";private long wallpaperStamp=-1;private AlertDialog appMenu;
+ private boolean stale,resumed,dragging,lastPage;private String shown="";private long wallpaperStamp=-1;private AlertDialog appMenu;
  /** Apps installed, removed or updated. Bursts are joined, and a rearrange in progress is never pulled from under the finger. */
  private final android.os.Handler ui=new android.os.Handler(android.os.Looper.getMainLooper());
- private final Runnable appsChanged=()->{stale=true;if(resumed&&!dragging)sync();};
- private final BroadcastReceiver packages=new BroadcastReceiver(){@Override public void onReceive(Context c,Intent i){archived(i);ui.removeCallbacks(appsChanged);ui.postDelayed(appsChanged,250);}};
- /** From Android 15 on an app can be archived. Android then hides it from Ronin, so say where it went and offer the way back. */
- private void archived(Intent i){
-   if(!i.getBooleanExtra("android.intent.extra.ARCHIVAL",false)||i.getData()==null)return;
-   for(ResolveInfo a:apps)if(a.activityInfo.packageName.equals(i.getData().getSchemeSpecificPart())&&ShortcutSlots.own(a)){
-     new AlertDialog.Builder(this).setTitle(label(a)+" is archived").setMessage("What it saved is still there. Tap Restore on its App info page to get it back.").setNegativeButton("OK",null).setPositiveButton("App info",(d,w)->AppActions.info(this,a)).show();return;}
- }
+ private final Runnable appsChanged=()->{stale=true;if(resumed&&!dragging&&tray==null)sync();};
+ private final BroadcastReceiver packages=new BroadcastReceiver(){@Override public void onReceive(Context c,Intent i){ui.removeCallbacks(appsChanged);ui.postDelayed(appsChanged,250);}};
  private String state(){
    StringBuilder b=new StringBuilder();for(ResolveInfo a:apps)b.append(AppLooks.version(a)).append(label(a)).append('\n');
    b.append(getWindowManager().getCurrentWindowMetrics().getBounds()).append(WallpaperStore.stamp(this));
@@ -143,7 +137,7 @@ public final class MainActivity extends Activity {
      homeApps.removeIf(a->hidden.contains(id(a))&&!a.activityInfo.name.equals(SettingsActivity.class.getName()));
    }
    int pages=Math.max(1,(homeApps.size()+per-1)/per);
-   page=Math.max(0,Math.min(pages+1,page));base(false);
+   page=Math.max(0,page>pages?(lastPage?pages+1:pages):page);lastPage=page>pages;base(false);
    root.setBackgroundColor(ground());
    // On its side: the pages on the left, the dock standing on the right.
    LinearLayout place=root;if(side){root.setOrientation(LinearLayout.HORIZONTAL);place=vertical();place.setPadding(0,0,dp(17),0);root.addView(place,new LinearLayout.LayoutParams(0,-1,1));}
@@ -165,7 +159,7 @@ public final class MainActivity extends Activity {
      }
      deck.add(screen);
    }
-   pager=new HomePager(this,deck,page,p->{page=p;},this::updateIndicators);place.addView(pager,new LinearLayout.LayoutParams(-1,0,1));
+   pager=new HomePager(this,deck,page,p->{page=p;lastPage=p==deck.size()-1;},this::updateIndicators);place.addView(pager,new LinearLayout.LayoutParams(-1,0,1));
    // The way into search for everybody who does not know the swipe up, and beside it one dot for each page.
    LinearLayout below=horizontal();below.setGravity(Gravity.CENTER);ImageView find=new ImageView(this);find.setImageResource(R.drawable.home_search);find.setScaleType(ImageView.ScaleType.CENTER);find.setContentDescription("Search apps");find.setFocusable(true);find.setClickable(true);MotionFX.press(find,false);find.setOnClickListener(v->{Haptics.tap(v,false);search();});
    below.addView(find,new LinearLayout.LayoutParams(dp(44),-1));indicators=horizontal();below.addView(indicators,new LinearLayout.LayoutParams(-2,-1));place.addView(below,new LinearLayout.LayoutParams(-1,dp(32)));drawIndicators(deck.size(),dp(w-34-(side?85:0)-44));if(wasSearching)MotionFX.enter(pager,-dp(12));
@@ -174,9 +168,11 @@ public final class MainActivity extends Activity {
    // The page in view and its neighbors are there at once. The rest follow one by one, so many apps never hold up Home.
    int mine=++drawn;ui.post(new Runnable(){int i;public void run(){if(mine!=drawn||i>=later.size())return;later.get(i++).run();ui.post(this);}});
  }
-  @Override protected void onStart(){super.onStart();if(widgetHost!=null)try{widgetHost.startListening();}catch(RuntimeException ignored){}}
- @Override protected void onStop(){if(widgetHost!=null)try{widgetHost.stopListening();}catch(RuntimeException ignored){}super.onStop();}
- @Override protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);b.putInt("pendingWidget",pendingWidget);b.putInt("page",page);b.putBoolean("searching",searching);if(searchField!=null)b.putString("query",searchField.getText().toString());}
+ /** Android keeps one listener for all of Ronin. Of two Homes (one opened with its icon) only the one that listens may end it. */
+ private static MainActivity listening;
+ @Override protected void onStart(){super.onStart();if(widgetHost!=null)try{listening=this;widgetHost.startListening();}catch(RuntimeException ignored){}}
+ @Override protected void onStop(){if(widgetHost!=null&&listening==this)try{listening=null;widgetHost.stopListening();}catch(RuntimeException ignored){}super.onStop();}
+ @Override protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);b.putInt("pendingWidget",pendingWidget);b.putInt("page",page);b.putBoolean("lastPage",lastPage);b.putBoolean("searching",searching);if(searchField!=null)b.putString("query",searchField.getText().toString());}
  private int activeWidget(){return getSharedPreferences("mission_widget",0).getInt("id",-1);}
  private void deleteWidget(int id){if(id>=0&&widgetHost!=null)try{widgetHost.deleteAppWidgetId(id);}catch(RuntimeException ignored){}}
  private void chooseWidget(){
@@ -198,8 +194,16 @@ public final class MainActivity extends Activity {
  }
  private void widgetOptions(){
    if(activeWidget()<0||widgetManager.getAppWidgetInfo(activeWidget())==null){chooseWidget();return;}
-   new AlertDialog.Builder(this).setTitle("Home node widget").setItems(new String[]{"Replace widget","Remove widget"},(d,i)->{if(i==0)chooseWidget();else clearWidget();}).setNegativeButton("Cancel",null).show();
+   AppWidgetProviderInfo w=widgetManager.getAppWidgetInfo(activeWidget());boolean own=w.configure!=null&&(w.widgetFeatures&AppWidgetProviderInfo.WIDGET_FEATURE_RECONFIGURABLE)!=0;
+   if(appMenu!=null)appMenu.dismiss();
+   appMenu=new AlertDialog.Builder(this).setTitle("Home node widget").setItems(own?new String[]{"Replace widget","Remove widget","Widget settings"}:new String[]{"Replace widget","Remove widget"},(d,i)->{if(i==0)chooseWidget();else if(i==1)clearWidget();else widgetSettings();}).setNegativeButton("Cancel",null).show();
  }
+ private void widgetSettings(){
+   try{widgetHost.startAppWidgetConfigureActivityForResult(this,activeWidget(),0,WIDGET_AGAIN,front());}
+   catch(RuntimeException failure){Toast.makeText(this,"This widget could not open its settings.",Toast.LENGTH_LONG).show();}
+ }
+ /** From Android 14 on, an app says itself that a page it opens for another app may come to the front. */
+ private static Bundle front(){return android.os.Build.VERSION.SDK_INT<34?null:android.app.ActivityOptions.makeBasic().setPendingIntentBackgroundActivityStartMode(android.app.ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED).toBundle();}
  @Override protected void onActivityResult(int request,int result,Intent data){
    super.onActivityResult(request,result,data);
    if(request!=WIDGET_BIND&&request!=WIDGET_CONFIG)return;
@@ -285,7 +289,7 @@ public final class MainActivity extends Activity {
  private Drawable favoriteSurface(boolean focused){
    return new RippleDrawable(android.content.res.ColorStateList.valueOf(0x48ffffff),focused?shape(0xdd3e3e3e,0xf0181818,0xffe9e9e9,23):MotionFX.glass(this,23,false),null);
  }
- private void editFavorites(){closeTray(false);Favorites.edit(this,apps,()->{page=0;refresh();home(false,0);});}
+ private void editFavorites(){closeTray(false);if(appMenu!=null)appMenu.dismiss();appMenu=Favorites.edit(this,apps,()->{page=0;refresh();home(false,0);});}
  private void drawIndicators(int count,int room){
    if(indicators==null)return;indicators.removeAllViews();int each=GridFit.dot(dp(24),room,count);
    for(int i=0;i<count;i++){final int j=i;FrameLayout hit=new FrameLayout(this);View marker=new View(this);GradientDrawable dot=new GradientDrawable();dot.setColor(0xfff5f5f5);dot.setCornerRadius(dp(5));marker.setBackground(dot);
@@ -372,7 +376,8 @@ public final class MainActivity extends Activity {
  private void filter(){firstResult=null;if(searchField==null)return;results.removeAllViews();suggestions.removeAllViews();String q=searchField.getText().toString().trim();if(q.isEmpty())return;
    List<ResolveInfo> found=new ArrayList<>();for(ResolveInfo a:apps)if(AppSearch.finds(label(a),q))found.add(a);
    // Names that start with what was typed come first: Enter opens the first one.
-   found.sort(Comparator.comparingInt((ResolveInfo a)->AppSearch.plain(label(a)).startsWith(AppSearch.plain(q))?0:1));if(!found.isEmpty())firstResult=found.get(0);else results.addView(text("No app with this name on this phone",15,MUTED),new LinearLayout.LayoutParams(-1,dp(80)));
+   found.sort(Comparator.comparingInt((ResolveInfo a)->AppSearch.plain(label(a)).startsWith(AppSearch.plain(q))?0:1));if(!found.isEmpty())firstResult=found.get(0);
+   else results.addView(text("No app with that name.",15,SILVER),new LinearLayout.LayoutParams(-1,dp(80)));
    for(int j=0;j<Math.min(3,found.size());j++){ResolveInfo a=found.get(j);TextView b=fit(label(a),14,11,SILVER);MotionFX.press(b,false);b.setOnClickListener(v->{Haptics.tap(v,false);launch(a);});b.setBackground(new RippleDrawable(android.content.res.ColorStateList.valueOf(0x33ffffff),new ColorDrawable(Color.TRANSPARENT),new ColorDrawable(Color.WHITE)));LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,dp(44),1);p.setMargins(dp(3),0,dp(3),0);suggestions.addView(b,p);}
    for(int j=0;j<found.size();j+=cols){LinearLayout row=horizontal();results.addView(row,new LinearLayout.LayoutParams(-1,dp(80)+nameHeight));for(int c=0;c<cols;c++)if(j+c<found.size())row.addView(tile(found.get(j+c)),new LinearLayout.LayoutParams(0,-1,1));else row.addView(new View(this),new LinearLayout.LayoutParams(0,-1,1));}
  }
@@ -431,6 +436,7 @@ public final class MainActivity extends Activity {
    if(tray==null)return;FrameLayout old=tray;tray=null;View restore=previousFocus;trayControls.clear();
    View panel=(View)old.getTag();Runnable done=()->{if(old.getParent() instanceof ViewGroup)((ViewGroup)old.getParent()).removeView(old);if(tray==null){root.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);root.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);if(leftHandle!=null)leftHandle.setVisibility(View.VISIBLE);if(rightHandle!=null)rightHandle.setVisibility(View.VISIBLE);if(restore!=null&&restore.isAttachedToWindow())restore.requestFocus();}};
    if(animate&&panel!=null&&MotionFX.enabled(this))panel.animate().alpha(0f).scaleX(.88f).setDuration(150).withEndAction(done).start();else done.run();
+   if(stale&&resumed)ui.postDelayed(this::sync,200);
  }
  private void focusTraySelection(){
    if(trayIndex<0||trayIndex>=trayControls.size())return;
