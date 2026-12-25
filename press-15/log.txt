@@ -1,0 +1,44 @@
+ProductName:		macOS ProductVersion:		15.8.3 BuildVersion:		24H241 
+  PID COMM
+ 1273 /usr/bin/osascript
+40:120: execution error: Can’t get {{"loginwindow", "CoreServicesUIAgent", "universalaccessd", "SystemUIServer", "ControlCenter", "Dock", "WindowManager", "Finder", "WallpaperAgent", "ViewBridgeAuxiliary", "talagentd", "QuickLookUIService", "CoreLocationAgent", "AppSSOAgent", "com.apple.dock.extra", "UIKitSystem", "chronod", "IOUIAgent", "AirPlayUIAgent", "TextInputMenuAgent", "Spotlight", "CursorUIViewService", "TextInputSwitcher", "CalendarWidgetExtension", "SoftwareUpdateNotificationManager", "AppSSODaemon", "WiFiAgent", "BackgroundTaskManagementAgent", "osascript", "System Events", "osascript"}, {149, 307, 308, 314, 313, 312, 309, 316, 324, 347, 310, 322, 333, 388, 394, 399, 402, 443, 469, 472, 478, 487, 479, 446, 522, 391, 734, 975, 1273, 1333, 1332}, {true, true, true, true, true, true, true, false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true}} whose background only = false. (-1728)
+osascript, 1
+static text Sign it? of window Ronin Home of application process osascript, button Sign it of window Ronin Home of application process osascript, button Not now of window Ronin Home of application process osascript, static text Ronin Home of window Ronin Home of application process osascript
+.lab/press.sh: line 4:  1273 Terminated: 15          /usr/bin/osascript - ask "Sign it?" "Sign it"  > "$OUT/said-$1.txt" 2>&1 <<'S'
+on run argv
+  tell current application to activate
+  display dialog (item 2 of argv) with title "Ronin Home" buttons {"Not now", (item 3 of argv)} default button (item 3 of argv) cancel button "Not now"
+end run
+S
+
+button Sign it of window Ronin Home of application process osascript
+click: pressed, it said button returned:Sign it
+key: pressed, it said button returned:Sign it
+sent
+mouse: the window is still open
+kTCCServiceAccessibility|/bin/bash|2
+kTCCServiceAccessibility|/opt/hca/hosted-compute-agent|2
+kTCCServiceAccessibility|/opt/hca/start_hca.sh|2
+kTCCServiceAccessibility|/usr/bin/osascript|2
+kTCCServiceAccessibility|/usr/libexec/sshd-keygen-wrapper|2
+kTCCServiceAccessibility|/usr/local/opt/runner/provisioner/provisioner|2
+kTCCServiceAccessibility|/usr/local/opt/runner/runprovisioner.sh|2
+kTCCServiceAccessibility|com.apple.Terminal|2
+kTCCServiceAccessibility|com.apple.dt.Xcode-Helper|2
+kTCCServiceAppleEvents|/bin/bash|2
+kTCCServiceAppleEvents|/usr/bin/osascript|2
+kTCCServiceAppleEvents|/usr/bin/osascript|2
+kTCCServiceAppleEvents|/bin/bash|2
+kTCCServicePostEvent|/Library/Application Support/Veertu/Anka/addons/ankarund|2
+kTCCServicePostEvent|/opt/hca/start_hca.sh|2
+kTCCServicePostEvent|/usr/local/opt/runner/runprovisioner.sh|2
+kTCCServiceScreenCapture|/bin/bash|2
+kTCCServiceSystemPolicyAllFiles|/bin/bash|2
+kTCCServiceSystemPolicyNetworkVolumes|/bin/bash|2
+.lab/press.sh: line 21:  1447 Terminated: 15          /usr/bin/osascript - ask "Sign it?" "Sign it"  > "$OUT/said-$1.txt" 2>&1 <<'S'
+on run argv
+  tell current application to activate
+  display dialog (item 2 of argv) with title "Ronin Home" buttons {"Not now", (item 3 of argv)} default button (item 3 of argv) cancel button "Not now"
+end run
+S
+
