@@ -9,7 +9,7 @@
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.HOME"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity>
-  <activity android:name=".SettingsActivity" android:launchMode="singleTop" android:taskAffinity="org.ronininc.home.settings" android:label="Ronin Settings" android:icon="@drawable/ic_ronin_settings" android:exported="true" android:theme="@style/RoninSettings">
+  <activity android:name=".SettingsActivity" android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden" android:launchMode="singleTop" android:taskAffinity="org.ronininc.home.settings" android:label="Ronin Settings" android:icon="@drawable/ic_ronin_settings" android:exported="true" android:theme="@style/RoninSettings">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity>
   <service android:name="org.ronininc.input.RoninInputMethodService" android:label="Ronin Keyboard" android:exported="true" android:permission="android.permission.BIND_INPUT_METHOD">

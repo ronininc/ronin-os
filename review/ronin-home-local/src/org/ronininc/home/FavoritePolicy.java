@@ -12,5 +12,11 @@ final class FavoritePolicy {
   copy.sort(Comparator.comparingInt((String a)->Math.max(0,counts.getOrDefault(a,0))).reversed());
   return selected(copy,ordered);
  }
+ /** An app that stays among the six keeps its place. A new one takes the place that became free. */
+ static List<String> places(List<String> was,List<String> now){
+  ArrayList<String> fresh=new ArrayList<>(now),result=new ArrayList<>();fresh.removeAll(was);
+  for(String item:was)if(now.contains(item))result.add(item);else if(!fresh.isEmpty()&&!item.isEmpty())result.add(fresh.remove(0));
+  result.addAll(fresh);return result;
+ }
  static int increment(int n){return n<0?1:n>=1000000?1000000:n+1;}
 }
