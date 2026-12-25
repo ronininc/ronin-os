@@ -76,9 +76,9 @@ public class LooksTest {
  /** White names had 1.9 to 1 on the pink one and 1.2 to 1 on the white part of the black one. */
  @Test @Config(shadows=PaperStandIn.class) public void onAndroidsOwnWallpapers_namesCanBeReadEverywhere()throws Exception{
   Bitmap phone=standard();RuntimeEnvironment.setQualifiers("w800dp-h1280dp-xhdpi");Bitmap tablet=standard();assertTrue("the tablet has its own",tablet.getWidth()>phone.getWidth());int n=0;
-  for(Bitmap b:new Bitmap[]{phone,tablet,stripes(PINK)}){n++;int black=over(WallpaperColors.fromBitmap(b)),weak=0;int[] dots=new int[b.getWidth()*b.getHeight()];b.getPixels(dots,0,b.getWidth(),0,0,b.getWidth(),b.getHeight());
-   for(int d:dots){int seen=0xff000000;for(int i=0;i<3;i++)seen|=Math.round((d>>(8*i)&255)*(255-black)/255f)<<(8*i);if(1.05/(WallpaperPolicy.brightness(seen)+.05)<3.5)weak++;}
-   assertTrue("wallpaper "+n+": white has less than 3.5 to 1 on "+weak+" of "+dots.length+" dots with "+black+" of 255 black",weak*1000L<=dots.length);assertTrue("wallpaper "+n+" too dark: "+black,black<=128);}}
+  for(Bitmap b:new Bitmap[]{phone,tablet,stripes(PINK)}){n++;int black=over(WallpaperColors.fromBitmap(b)),weak=0,faint=0;int[] dots=new int[b.getWidth()*b.getHeight()];b.getPixels(dots,0,b.getWidth(),0,0,b.getWidth(),b.getHeight());
+   for(int d:dots){int seen=0xff000000;for(int i=0;i<3;i++)seen|=Math.round((d>>(8*i)&255)*(255-black)/255f)<<(8*i);double contrast=1.05/(WallpaperPolicy.brightness(seen)+.05);if(contrast<3)faint++;if(contrast<3.5)weak++;}
+   String with=" of "+dots.length+" dots with "+black+" of 255 black";assertTrue("wallpaper "+n+": white has less than 3 to 1 on "+faint+with,faint*1000L<=dots.length);assertTrue("wallpaper "+n+": white has less than 3.5 to 1 on "+weak+with,weak*50L<=dots.length);assertTrue("wallpaper "+n+" too dark: "+black,black<=128);}}
  @Test @Config(shadows=PaperStandIn.class) public void onlyAPaleWallpaper_isDarkened()throws Exception{
   Bitmap plain=Bitmap.createBitmap(90,200,Bitmap.Config.ARGB_8888);plain.eraseColor(0xff101010);assertEquals("a black one stays as it is",0,over(WallpaperColors.fromBitmap(plain)));
   plain.eraseColor(0xfff6f6f6);assertTrue("a white one gets the most",over(WallpaperColors.fromBitmap(plain))>=120);

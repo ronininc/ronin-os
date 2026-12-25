@@ -79,7 +79,7 @@ public class HomeScreensTest {
     if(turn==0){Phone.idle(300);Phone.shot(d.getWindow().getDecorView(),"widget-list");}
     l.performItemClick(l.getAdapter().getView(0,null,l),0,0);Phone.idle(200);
     org.robolectric.shadows.ShadowActivity.IntentForResult ask=shadowOf(a).getNextStartedActivityForResult();assertEquals("android.appwidget.action.APPWIDGET_BIND",ask.intent.getAction());
-    assertEquals(node.provider,ask.intent.getParcelableExtra("appWidgetProvider",ComponentName.class));int id=ask.intent.getIntExtra("appWidgetId",-1);assertTrue(id>=0);
+    assertEquals(node.provider,(ComponentName)ask.intent.getParcelableExtra("appWidgetProvider"));int id=ask.intent.getIntExtra("appWidgetId",-1);assertTrue(id>=0);
     if(turn==0){/* the person says no: nothing changes, and the button works again */shadowOf(a).receiveResult(ask.intent,Activity.RESULT_CANCELED,null);Phone.idle(300);assertNotNull(Phone.byText(a.getWindow().getDecorView(),"+ Add widget"));continue;}
     shadowOf(m).bindAppWidgetId(id,node.provider);shadowOf(a).receiveResult(ask.intent,Activity.RESULT_OK,new Intent().putExtra("appWidgetId",id));Phone.idle(600);
     boolean there=false;for(View v:Phone.all(a.getWindow().getDecorView()))there|=v instanceof android.appwidget.AppWidgetHostView;assertTrue("the chosen widget is not on the first page",there);assertNotNull(Phone.byText(a.getWindow().getDecorView(),"Edit widget"));}}}
