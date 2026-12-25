@@ -1,0 +1,39 @@
+[40, 72, 2520, 118] TextView | KEYBOARD | 
+[40, 118, 2520, 253] LinearLayout tap |  | Enable Ronin Keyboard. Open Android’s keyboard settings
+[74, 142, 2474, 185] TextView | Enable Ronin Keyboard | 
+[74, 185, 2474, 229] TextView | Open Android’s keyboard settings | 
+[2474, 150, 2490, 220] TextView | › | 
+[40, 255, 2520, 390] LinearLayout tap |  | Choose keyboard. Select Ronin Keyboard as your system input method
+[74, 279, 2474, 322] TextView | Choose keyboard | 
+[74, 322, 2474, 366] TextView | Select Ronin Keyboard as your system input method | 
+[2474, 287, 2490, 357] TextView | › | 
+[40, 392, 2520, 527] LinearLayout tap |  | Choose a GIF. Select an image from Android’s file picker
+[74, 416, 2474, 459] TextView | Choose a GIF | 
+[74, 459, 2474, 503] TextView | Select an image from Android’s file picker | 
+[2474, 424, 2490, 494] TextView | › | 
+[40, 527, 2520, 628] TextView | ANDROID DEVICE SETTINGS | 
+[40, 628, 2520, 763] LinearLayout tap |  | All Android settings. Open the real device settings
+[74, 652, 2474, 695] TextView | All Android settings | 
+[74, 695, 2474, 739] TextView | Open the real device settings | 
+[2474, 660, 2490, 730] TextView | › | 
+[40, 765, 2520, 900] LinearLayout tap |  | Device security. Android lock screen and device protection
+[74, 789, 2474, 832] TextView | Device security | 
+[74, 832, 2474, 876] TextView | Android lock screen and device protection | 
+[2474, 797, 2490, 867] TextView | › | 
+[40, 902, 2520, 1037] LinearLayout tap |  | Network & VPN. Android VPN and always-on options
+[74, 926, 2474, 969] TextView | Network & VPN | 
+[74, 969, 2474, 1013] TextView | Android VPN and always-on options | 
+[2474, 934, 2490, 1004] TextView | › | 
+[40, 1039, 2520, 1174] LinearLayout tap |  | Private DNS. Open Android network settings
+[74, 1063, 2474, 1106] TextView | Private DNS | 
+[74, 1106, 2474, 1150] TextView | Open Android network settings | 
+[2474, 1071, 2490, 1141] TextView | › | 
+[40, 1176, 2520, 1311] LinearLayout tap |  | System updates. Android security and platform updates
+[74, 1200, 2474, 1243] TextView | System updates | 
+[74, 1243, 2474, 1287] TextView | Android security and platform updates | 
+[2474, 1208, 2490, 1278] TextView | › | 
+[40, 1311, 2520, 1412] TextView | PROTECTION PROVIDER | 
+[40, 1412, 2520, 1512] LinearLayout tap |  | Protection app. Choose your installed protection app
+[74, 1436, 2474, 1479] TextView | Protection app | 
+[74, 1479, 2474, 1512] TextView | Choose your installed protection app | 
+[2474, 1444, 2490, 1512] TextView | › | 

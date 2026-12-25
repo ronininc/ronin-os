@@ -1,0 +1,25 @@
+[0, 0, 1080, 533] FrameLayout |  | App info
+[0, 63, 147, 210] ImageButton tap |  | Navigate up
+[434, 743, 645, 814] TextView | Calendar | 
+[42, 877, 372, 1108] Button tap | Open | 
+[375, 877, 705, 1108] Button tap | Disable | 
+[708, 877, 1038, 1108] Button tap | Force stop | 
+[0, 1129, 1080, 1335] LinearLayout tap |  | 
+[63, 1171, 363, 1242] TextView | Notifications | 
+[63, 1242, 480, 1293] TextView | ~0 notifications per week | 
+[0, 1335, 1080, 1541] LinearLayout tap |  | 
+[63, 1377, 354, 1448] TextView | Permissions | 
+[63, 1448, 436, 1499] TextView | Calendar and Contacts | 
+[0, 1541, 1080, 1747] LinearLayout tap |  | 
+[63, 1583, 446, 1654] TextView | Storage & cache | 
+[63, 1654, 570, 1705] TextView | 856 kB used in internal storage | 
+[0, 1747, 1080, 1953] LinearLayout tap |  | 
+[63, 1789, 517, 1860] TextView | Mobile data & Wi‑Fi | 
+[63, 1860, 281, 1911] TextView | No data used | 
+[0, 1953, 1080, 2159] LinearLayout tap |  | 
+[63, 1995, 342, 2066] TextView | Screen time | 
+[63, 2066, 326, 2117] TextView | 0 minutes today | 
+[0, 2159, 1080, 2274] LinearLayout tap |  | 
+[63, 2201, 231, 2272] TextView | Battery | 
+[63, 2272, 594, 2274] TextView | No battery use for past 24 hours | 
+[0, 0, 0, 0] LinearLayout tap |  | 

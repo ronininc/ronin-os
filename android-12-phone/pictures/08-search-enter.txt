@@ -1,0 +1,30 @@
+[891, 210, 1017, 336] ImageView tap |  | Profile picture, double tap to open Google Account
+[63, 336, 408, 463] TextView | Settings | 
+[42, 526, 1038, 663] ViewGroup tap |  | 
+[200, 559, 553, 630] TextView | Search settings | 
+[0, 705, 1080, 911] LinearLayout tap |  | 
+[189, 747, 625, 818] TextView | Network & internet | 
+[189, 818, 540, 869] TextView | Mobile, Wi‑Fi, hotspot | 
+[0, 911, 1080, 1117] LinearLayout tap |  | 
+[189, 953, 636, 1024] TextView | Connected devices | 
+[189, 1024, 476, 1075] TextView | Bluetooth, pairing | 
+[0, 1117, 1080, 1323] LinearLayout tap |  | 
+[189, 1159, 311, 1230] TextView | Apps | 
+[189, 1230, 774, 1281] TextView | Assistant, recent apps, default apps | 
+[0, 1323, 1080, 1529] LinearLayout tap |  | 
+[189, 1365, 489, 1436] TextView | Notifications | 
+[189, 1436, 745, 1487] TextView | Notification history, conversations | 
+[0, 1529, 1080, 1735] LinearLayout tap |  | 
+[189, 1571, 357, 1642] TextView | Battery | 
+[189, 1642, 279, 1693] TextView | 100% | 
+[0, 1735, 1080, 1941] LinearLayout tap |  | 
+[189, 1777, 371, 1848] TextView | Storage | 
+[189, 1848, 580, 1899] TextView | 52% used - 7.74 GB free | 
+[0, 1941, 1080, 2147] LinearLayout tap |  | 
+[189, 1983, 601, 2054] TextView | Sound & vibration | 
+[189, 2054, 707, 2105] TextView | Volume, haptics, Do Not Disturb | 
+[0, 2147, 1080, 2274] LinearLayout tap |  | 
+[189, 2189, 361, 2260] TextView | Display | 
+[189, 2260, 725, 2274] TextView | Dark theme, font size, brightness | 
+[0, 0, 0, 0] LinearLayout tap |  | 
+[0, 0, 0, 0] TextView | Wallpaper & style | 

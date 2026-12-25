@@ -1,0 +1,38 @@
+[40, 72, 2520, 126] LinearLayout tap |  | Hide pinned icons. Pinned apps also shown on Home
+[74, 72, 2474, 102] TextView | Pinned apps also shown on Home | 
+[2474, 72, 2490, 93] TextView | › | 
+[40, 126, 2520, 227] TextView | TOUCH & HAPTICS | 
+[40, 227, 2520, 362] LinearLayout tap |  | Motion effects. On · responsive glass and transitions
+[74, 251, 2474, 294] TextView | Motion effects | 
+[74, 294, 2474, 338] TextView | On · responsive glass and transitions | 
+[2474, 259, 2490, 329] TextView | › | 
+[40, 364, 2520, 499] LinearLayout tap |  | Touch feedback. On · short vibration
+[74, 388, 2474, 431] TextView | Touch feedback | 
+[74, 431, 2474, 475] TextView | On · short vibration | 
+[2474, 396, 2490, 466] TextView | › | 
+[40, 501, 2520, 636] LinearLayout tap |  | Test vibration. Feel a short touch pulse
+[74, 525, 2474, 568] TextView | Test vibration | 
+[74, 568, 2474, 612] TextView | Feel a short touch pulse | 
+[2474, 533, 2490, 603] TextView | › | 
+[40, 638, 2520, 773] LinearLayout tap |  | System vibration settings. Adjust Android touch vibration intensity
+[74, 662, 2474, 705] TextView | System vibration settings | 
+[74, 705, 2474, 749] TextView | Adjust Android touch vibration intensity | 
+[2474, 670, 2490, 740] TextView | › | 
+[40, 773, 2520, 874] TextView | KEYBOARD | 
+[40, 874, 2520, 1009] LinearLayout tap |  | Enable Ronin Keyboard. Open Android’s keyboard settings
+[74, 898, 2474, 941] TextView | Enable Ronin Keyboard | 
+[74, 941, 2474, 985] TextView | Open Android’s keyboard settings | 
+[2474, 906, 2490, 976] TextView | › | 
+[40, 1011, 2520, 1146] LinearLayout tap |  | Choose keyboard. Select Ronin Keyboard as your system input method
+[74, 1035, 2474, 1078] TextView | Choose keyboard | 
+[74, 1078, 2474, 1122] TextView | Select Ronin Keyboard as your system input method | 
+[2474, 1043, 2490, 1113] TextView | › | 
+[40, 1148, 2520, 1283] LinearLayout tap |  | Choose a GIF. Select an image from Android’s file picker
+[74, 1172, 2474, 1215] TextView | Choose a GIF | 
+[74, 1215, 2474, 1259] TextView | Select an image from Android’s file picker | 
+[2474, 1180, 2490, 1250] TextView | › | 
+[40, 1283, 2520, 1384] TextView | ANDROID DEVICE SETTINGS | 
+[40, 1384, 2520, 1512] LinearLayout tap |  | All Android settings. Open the real device settings
+[74, 1408, 2474, 1451] TextView | All Android settings | 
+[74, 1451, 2474, 1495] TextView | Open the real device settings | 
+[2474, 1416, 2490, 1486] TextView | › | 

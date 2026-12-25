@@ -1,0 +1,41 @@
+[40, 72, 2520, 106] LinearLayout tap |  | Pale wallpaper. Darkened a little so white names stay readable
+[74, 72, 2474, 82] TextView | Darkened a little so white names stay readable | 
+[2474, 72, 2490, 73] TextView | › | 
+[40, 108, 2520, 243] LinearLayout tap |  | Android wallpaper. Use Android’s system wallpaper picker
+[74, 132, 2474, 175] TextView | Android wallpaper | 
+[74, 175, 2474, 219] TextView | Use Android’s system wallpaper picker | 
+[2474, 140, 2490, 210] TextView | › | 
+[40, 245, 2520, 380] LinearLayout tap |  | App arrangement. Reset only the Ronin app layout
+[74, 269, 2474, 312] TextView | App arrangement | 
+[74, 312, 2474, 356] TextView | Reset only the Ronin app layout | 
+[2474, 277, 2490, 347] TextView | › | 
+[40, 380, 2520, 481] TextView | SIDE SHORTCUTS | 
+[40, 481, 2520, 616] LinearLayout tap |  | Left tray. Choose up to four apps
+[74, 505, 2474, 548] TextView | Left tray | 
+[74, 548, 2474, 592] TextView | Choose up to four apps | 
+[2474, 513, 2490, 583] TextView | › | 
+[40, 618, 2520, 753] LinearLayout tap |  | Right tray. Choose up to four apps
+[74, 642, 2474, 685] TextView | Right tray | 
+[74, 685, 2474, 729] TextView | Choose up to four apps | 
+[2474, 650, 2490, 720] TextView | › | 
+[40, 755, 2520, 890] LinearLayout tap |  | Hide pinned icons. Pinned apps also shown on Home
+[74, 779, 2474, 822] TextView | Hide pinned icons | 
+[74, 822, 2474, 866] TextView | Pinned apps also shown on Home | 
+[2474, 787, 2490, 857] TextView | › | 
+[40, 890, 2520, 991] TextView | TOUCH & HAPTICS | 
+[40, 991, 2520, 1126] LinearLayout tap |  | Motion effects. On · responsive glass and transitions
+[74, 1015, 2474, 1058] TextView | Motion effects | 
+[74, 1058, 2474, 1102] TextView | On · responsive glass and transitions | 
+[2474, 1023, 2490, 1093] TextView | › | 
+[40, 1128, 2520, 1263] LinearLayout tap |  | Touch feedback. On · short vibration
+[74, 1152, 2474, 1195] TextView | Touch feedback | 
+[74, 1195, 2474, 1239] TextView | On · short vibration | 
+[2474, 1160, 2490, 1230] TextView | › | 
+[40, 1265, 2520, 1400] LinearLayout tap |  | Test vibration. Feel a short touch pulse
+[74, 1289, 2474, 1332] TextView | Test vibration | 
+[74, 1332, 2474, 1376] TextView | Feel a short touch pulse | 
+[2474, 1297, 2490, 1367] TextView | › | 
+[40, 1402, 2520, 1512] LinearLayout tap |  | System vibration settings. Adjust Android touch vibration intensity
+[74, 1426, 2474, 1469] TextView | System vibration settings | 
+[74, 1469, 2474, 1512] TextView | Adjust Android touch vibration intensity | 
+[2474, 1434, 2490, 1504] TextView | › | 

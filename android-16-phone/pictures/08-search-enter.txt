@@ -1,0 +1,30 @@
+[42, 157, 1038, 346] LinearLayout tap |  | 
+[189, 216, 578, 287] TextView | Search Settings | 
+[0, 388, 1080, 636] LinearLayout tap |  | 
+[210, 430, 377, 501] TextView | Google | 
+[210, 501, 589, 552] TextView | Services & preferences | 
+[0, 636, 1080, 842] LinearLayout tap |  | 
+[210, 678, 646, 749] TextView | Network & internet | 
+[210, 749, 561, 800] TextView | Mobile, Wi‑Fi, hotspot | 
+[0, 842, 1080, 1090] LinearLayout tap |  | 
+[210, 884, 657, 955] TextView | Connected devices | 
+[210, 955, 497, 1006] TextView | Bluetooth, pairing | 
+[0, 1090, 1080, 1296] LinearLayout tap |  | 
+[210, 1132, 332, 1203] TextView | Apps | 
+[210, 1203, 795, 1254] TextView | Assistant, recent apps, default apps | 
+[0, 1296, 1080, 1502] LinearLayout tap |  | 
+[210, 1338, 510, 1409] TextView | Notifications | 
+[210, 1409, 766, 1460] TextView | Notification history, conversations | 
+[0, 1502, 1080, 1708] LinearLayout tap |  | 
+[210, 1544, 622, 1615] TextView | Sound & vibration | 
+[210, 1615, 535, 1666] TextView | Volume and haptics | 
+[0, 1708, 1080, 1914] LinearLayout tap |  | 
+[210, 1750, 371, 1821] TextView | Modes | 
+[210, 1821, 603, 1872] TextView | Do Not Disturb, Bedtime | 
+[0, 1914, 1080, 2120] LinearLayout tap |  | 
+[210, 1956, 574, 2027] TextView | Display & touch | 
+[210, 2027, 664, 2078] TextView | Dark theme, font size, touch | 
+[0, 2120, 1080, 2337] LinearLayout tap |  | 
+[210, 2162, 616, 2233] TextView | Wallpaper & style | 
+[210, 2233, 706, 2284] TextView | Colors, themed icons, app grid | 
+[0, 2368, 1080, 2337] LinearLayout tap |  | 
