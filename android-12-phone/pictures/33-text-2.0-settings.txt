@@ -1,0 +1,24 @@
+[53, 95, 1027, 265] TextView tap | ‹  Home | 
+[53, 265, 1027, 357] TextView | R O N I N | 
+[53, 357, 1027, 623] TextView | Settings | 
+[53, 623, 1027, 797] TextView | HOME & APPEARANCE | 
+[53, 797, 1027, 1156] LinearLayout tap |  | Favorites home. Choose up to six large tiles, or use most launched
+[98, 829, 947, 941] TextView | Favorites home | 
+[98, 941, 947, 1124] TextView | Choose up to six large tiles, or use most launched | 
+[947, 885, 988, 1067] TextView | › | 
+[53, 1159, 1027, 1438] LinearLayout tap |  | App grid. 4 columns
+[98, 1191, 947, 1303] TextView | App grid | 
+[98, 1303, 947, 1406] TextView | 4 columns | 
+[947, 1207, 988, 1389] TextView | › | 
+[53, 1441, 1027, 1720] LinearLayout tap |  | Icon size. 56 dp
+[98, 1473, 947, 1585] TextView | Icon size | 
+[98, 1585, 947, 1688] TextView | 56 dp | 
+[947, 1489, 988, 1671] TextView | › | 
+[53, 1723, 1027, 2002] LinearLayout tap |  | App labels. Visible
+[98, 1755, 947, 1867] TextView | App labels | 
+[98, 1867, 947, 1970] TextView | Visible | 
+[947, 1771, 988, 1953] TextView | › | 
+[53, 2005, 1027, 2242] LinearLayout tap |  | Turn sideways. On · Home turns with the phone
+[98, 2037, 947, 2149] TextView | Turn sideways | 
+[98, 2149, 947, 2242] TextView | On · Home turns with the phone | 
+[947, 2093, 988, 2242] TextView | › | 

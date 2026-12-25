@@ -1,0 +1,5 @@
+[42, 84, 1038, 1512] SearchPlate tap |  | 
+[398, 358, 682, 642] View tap |  | Tap to finish
+[84, 658, 996, 736] TextView | Listening… | 
+[105, 839, 975, 1343] ImageView |  | Speak into the phone to ask me something.
+[358, 1323, 722, 1449] Button tap | Search a song | Listen for music

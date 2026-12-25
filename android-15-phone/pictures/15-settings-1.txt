@@ -1,0 +1,43 @@
+[53, 168, 1027, 283] TextView tap | ‹  Home | 
+[53, 283, 1027, 330] TextView | R O N I N | 
+[53, 330, 1027, 464] TextView | Settings | 
+[53, 464, 1027, 596] TextView | HOME & APPEARANCE | 
+[53, 596, 1027, 775] LinearLayout tap |  | Favorites home. Choose up to six large tiles, or use most launched
+[98, 628, 968, 685] TextView | Favorites home | 
+[98, 685, 968, 743] TextView | Choose up to six large tiles, or use most launched | 
+[968, 639, 988, 731] TextView | › | 
+[53, 778, 1027, 957] LinearLayout tap |  | App grid. 4 columns
+[98, 810, 968, 867] TextView | App grid | 
+[98, 867, 968, 925] TextView | 4 columns | 
+[968, 821, 988, 913] TextView | › | 
+[53, 960, 1027, 1139] LinearLayout tap |  | Icon size. 56 dp
+[98, 992, 968, 1049] TextView | Icon size | 
+[98, 1049, 968, 1107] TextView | 56 dp | 
+[968, 1003, 988, 1095] TextView | › | 
+[53, 1142, 1027, 1321] LinearLayout tap |  | App labels. Visible
+[98, 1174, 968, 1231] TextView | App labels | 
+[98, 1231, 968, 1289] TextView | Visible | 
+[968, 1185, 988, 1277] TextView | › | 
+[53, 1324, 1027, 1503] LinearLayout tap |  | Turn sideways. Off · Home stays upright
+[98, 1356, 968, 1413] TextView | Turn sideways | 
+[98, 1413, 968, 1471] TextView | Off · Home stays upright | 
+[968, 1367, 988, 1459] TextView | › | 
+[53, 1506, 1027, 1685] LinearLayout tap |  | Keyboard colors. Obsidian keys · silver text
+[98, 1538, 968, 1595] TextView | Keyboard colors | 
+[98, 1595, 968, 1653] TextView | Obsidian keys · silver text | 
+[968, 1549, 988, 1641] TextView | › | 
+[53, 1688, 1027, 1867] LinearLayout tap |  | Default Home. Ronin Home is active
+[98, 1720, 968, 1777] TextView | Default Home | 
+[98, 1777, 968, 1835] TextView | Ronin Home is active | 
+[968, 1731, 988, 1823] TextView | › | 
+[53, 1870, 1027, 2049] LinearLayout tap |  | Home background. Choose a photo from your phone
+[98, 1902, 968, 1959] TextView | Home background | 
+[98, 1959, 968, 2017] TextView | Choose a photo from your phone | 
+[968, 1913, 988, 2005] TextView | › | 
+[53, 2052, 1027, 2231] LinearLayout tap |  | Android wallpaper. Use Android’s system wallpaper picker
+[98, 2084, 968, 2141] TextView | Android wallpaper | 
+[98, 2141, 968, 2199] TextView | Use Android’s system wallpaper picker | 
+[968, 2095, 988, 2187] TextView | › | 
+[53, 2234, 1027, 2305] LinearLayout tap |  | App arrangement. Reset only the Ronin app layout
+[98, 2266, 968, 2305] TextView | App arrangement | 
+[968, 2277, 988, 2305] TextView | › | 

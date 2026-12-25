@@ -1,0 +1,38 @@
+[189, 148, 518, 516] LinearLayout tap hold |  | Ronin Settings (test)
+[197, 366, 510, 445] TextView | Ronin Settings (test) | 
+[518, 148, 848, 516] LinearLayout tap hold |  | Calendar
+[526, 366, 840, 445] TextView | Calendar | 
+[848, 148, 1178, 516] LinearLayout tap hold |  | Camera
+[856, 366, 1170, 445] TextView | Camera | 
+[1178, 148, 1508, 516] LinearLayout tap hold |  | Chrome
+[1186, 366, 1500, 445] TextView | Chrome | 
+[1508, 148, 1838, 516] LinearLayout tap hold |  | Clock
+[1516, 366, 1830, 445] TextView | Clock | 
+[1838, 148, 2168, 516] LinearLayout tap hold |  | Contacts
+[1846, 366, 2160, 445] TextView | Contacts | 
+[189, 516, 518, 885] LinearLayout tap hold |  | Drive
+[197, 734, 510, 813] TextView | Drive | 
+[518, 516, 848, 885] LinearLayout tap hold |  | Files
+[526, 734, 840, 813] TextView | Files | 
+[848, 516, 1178, 885] LinearLayout tap hold |  | Gmail
+[856, 734, 1170, 813] TextView | Gmail | 
+[1178, 516, 1508, 885] LinearLayout tap hold |  | Google
+[1186, 734, 1500, 813] TextView | Google | 
+[1508, 516, 1838, 885] LinearLayout tap hold |  | Maps
+[1516, 734, 1830, 813] TextView | Maps | 
+[1838, 516, 2168, 885] LinearLayout tap hold |  | Messages
+[1846, 734, 2160, 813] TextView | Messages | 
+[1052, 901, 1115, 985] FrameLayout tap |  | Favorites home page
+[1115, 901, 1178, 985] FrameLayout tap |  | App page 1
+[1178, 901, 1241, 985] FrameLayout tap |  | App page 2
+[1241, 901, 1304, 985] FrameLayout tap |  | Customize page
+[2189, 127, 2342, 324] LinearLayout tap |  | Open Phone
+[2189, 241, 2342, 277] TextView | Phone | 
+[2189, 340, 2342, 537] LinearLayout tap |  | Open Messages
+[2189, 454, 2342, 490] TextView | Messages | 
+[2189, 553, 2342, 750] LinearLayout tap |  | Open Browser
+[2189, 667, 2342, 703] TextView | Browser | 
+[2189, 766, 2342, 964] LinearLayout tap |  | Open Camera
+[2189, 881, 2342, 917] TextView | Camera | 
+[144, 428, 218, 651] TextView tap | › | Unfold left app shortcuts
+[2095, 428, 2169, 651] TextView tap | ‹ | Unfold right app shortcuts

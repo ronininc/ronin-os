@@ -1,0 +1,37 @@
+[40, 72, 2520, 159] TextView tap | ‹  Home | 
+[40, 159, 2520, 195] TextView | R O N I N | 
+[40, 195, 2520, 297] TextView | Settings | 
+[40, 297, 2520, 398] TextView | HOME & APPEARANCE | 
+[40, 398, 2520, 533] LinearLayout tap |  | Favorites home. Choose up to six large tiles, or use most launched
+[74, 422, 2474, 465] TextView | Favorites home | 
+[74, 465, 2474, 509] TextView | Choose up to six large tiles, or use most launched | 
+[2474, 430, 2490, 500] TextView | › | 
+[40, 535, 2520, 670] LinearLayout tap |  | App grid. 4 columns
+[74, 559, 2474, 602] TextView | App grid | 
+[74, 602, 2474, 646] TextView | 4 columns | 
+[2474, 567, 2490, 637] TextView | › | 
+[40, 672, 2520, 807] LinearLayout tap |  | Icon size. 56 dp
+[74, 696, 2474, 739] TextView | Icon size | 
+[74, 739, 2474, 783] TextView | 56 dp | 
+[2474, 704, 2490, 774] TextView | › | 
+[40, 809, 2520, 944] LinearLayout tap |  | App labels. Visible
+[74, 833, 2474, 876] TextView | App labels | 
+[74, 876, 2474, 920] TextView | Visible | 
+[2474, 841, 2490, 911] TextView | › | 
+[40, 946, 2520, 1081] LinearLayout tap |  | Keyboard colors. Obsidian keys · silver text
+[74, 970, 2474, 1013] TextView | Keyboard colors | 
+[74, 1013, 2474, 1057] TextView | Obsidian keys · silver text | 
+[2474, 978, 2490, 1048] TextView | › | 
+[40, 1083, 2520, 1218] LinearLayout tap |  | Default Home. Ronin Home is active
+[74, 1107, 2474, 1150] TextView | Default Home | 
+[74, 1150, 2474, 1194] TextView | Ronin Home is active | 
+[2474, 1115, 2490, 1185] TextView | › | 
+[40, 1220, 2520, 1355] LinearLayout tap |  | Home background. Choose a photo from your phone
+[74, 1244, 2474, 1287] TextView | Home background | 
+[74, 1287, 2474, 1331] TextView | Choose a photo from your phone | 
+[2474, 1252, 2490, 1322] TextView | › | 
+[40, 1357, 2520, 1492] LinearLayout tap |  | Android wallpaper. Use Android’s system wallpaper picker
+[74, 1381, 2474, 1424] TextView | Android wallpaper | 
+[74, 1424, 2474, 1468] TextView | Use Android’s system wallpaper picker | 
+[2474, 1389, 2490, 1459] TextView | › | 
+[40, 1494, 2520, 1512] LinearLayout tap |  | App arrangement. Reset only the Ronin app layout

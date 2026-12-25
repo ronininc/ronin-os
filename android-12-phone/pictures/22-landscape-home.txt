@@ -1,0 +1,31 @@
+[71, 127, 1830, 253] TextView | Mission Command | 
+[1830, 132, 2024, 248] TextView tap | Edit | Edit favorites
+[121, 300, 638, 384] TextView | HOME NODE | 
+[638, 290, 817, 395] TextView tap | + Add widget | Choose a home-node widget provider
+[352, 584, 817, 637] TextView | No node widget selected | 
+[352, 637, 817, 717] TextView | Choose an installed provider for your home node | 
+[880, 269, 1239, 582] LinearLayout tap hold |  | Favorite: Voice Search
+[912, 490, 1207, 561] TextView | Voice Search | 
+[1265, 269, 1625, 582] LinearLayout tap hold |  | Favorite: Phone
+[1297, 490, 1593, 561] TextView | Phone | 
+[1651, 269, 2011, 582] LinearLayout tap hold |  | Favorite: Messages
+[1683, 490, 1979, 561] TextView | Messages | 
+[880, 614, 1239, 927] LinearLayout tap hold |  | Favorite: Chrome
+[912, 835, 1207, 906] TextView | Chrome | 
+[1265, 614, 1625, 927] LinearLayout tap hold |  | Favorite: Photos
+[1297, 835, 1593, 906] TextView | Photos | 
+[1651, 614, 2011, 927] LinearLayout tap hold |  | Favorite: Ronin Settings (test)
+[1683, 835, 1979, 906] TextView | Ronin Settings (test) | 
+[953, 964, 1016, 1048] FrameLayout tap |  | Favorites home page
+[1016, 964, 1079, 1048] FrameLayout tap |  | App page 1
+[1079, 964, 1142, 1048] FrameLayout tap |  | Customize page
+[2063, 116, 2216, 331] LinearLayout tap |  | Open Phone
+[2063, 239, 2216, 275] TextView | Phone | 
+[2063, 347, 2216, 563] LinearLayout tap |  | Open Messages
+[2063, 471, 2216, 507] TextView | Messages | 
+[2063, 579, 2216, 795] LinearLayout tap |  | Open Browser
+[2063, 703, 2216, 739] TextView | Browser | 
+[2063, 811, 2216, 1027] LinearLayout tap |  | Open Camera
+[2063, 935, 2216, 971] TextView | Camera | 
+[8, 428, 82, 651] TextView tap | › | Unfold left app shortcuts
+[1969, 428, 2043, 651] TextView tap | ‹ | Unfold right app shortcuts

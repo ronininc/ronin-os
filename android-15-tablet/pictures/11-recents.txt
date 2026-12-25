@@ -1,0 +1,7 @@
+[0, 664, 367, 1208] FrameLayout tap |  | Messages
+[0, 664, 82, 760] View tap hold |  | 
+[0, 48, 367, 592] FrameLayout tap |  | Camera
+[0, 48, 82, 144] View tap hold |  | 
+[907, 1255, 1151, 1351] Button tap | Screenshot | 
+[1223, 1255, 1405, 1351] Button tap | Select | 
+[1477, 1255, 1653, 1351] Button tap | Split | 

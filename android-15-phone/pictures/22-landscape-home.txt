@@ -1,0 +1,32 @@
+[207, 138, 1956, 264] TextView | Mission Command | 
+[1956, 143, 2150, 259] TextView tap | Edit | Edit favorites
+[257, 311, 770, 395] TextView | HOME NODE | 
+[770, 301, 949, 406] TextView tap | + Add widget | Choose a home-node widget provider
+[488, 558, 949, 611] TextView | No node widget selected | 
+[488, 611, 949, 691] TextView | Choose an installed provider for your home node | 
+[1012, 280, 1369, 556] LinearLayout tap hold |  | Favorite: Voice Search
+[1044, 464, 1337, 535] TextView | Voice Search | 
+[1395, 280, 1753, 556] LinearLayout tap hold |  | Favorite: Phone
+[1427, 464, 1721, 535] TextView | Phone | 
+[1779, 280, 2137, 556] LinearLayout tap hold |  | Favorite: Messages
+[1811, 464, 2105, 535] TextView | Messages | 
+[1012, 588, 1369, 864] LinearLayout tap hold |  | Favorite: Camera
+[1044, 772, 1337, 843] TextView | Camera | 
+[1395, 588, 1753, 864] LinearLayout tap hold |  | Favorite: Chrome
+[1427, 772, 1721, 843] TextView | Chrome | 
+[1779, 588, 2137, 864] LinearLayout tap hold |  | Favorite: Photos
+[1811, 772, 2105, 843] TextView | Photos | 
+[1052, 901, 1115, 985] FrameLayout tap |  | Favorites home page
+[1115, 901, 1178, 985] FrameLayout tap |  | App page 1
+[1178, 901, 1241, 985] FrameLayout tap |  | App page 2
+[1241, 901, 1304, 985] FrameLayout tap |  | Customize page
+[2189, 127, 2342, 324] LinearLayout tap |  | Open Phone
+[2189, 241, 2342, 277] TextView | Phone | 
+[2189, 340, 2342, 537] LinearLayout tap |  | Open Messages
+[2189, 454, 2342, 490] TextView | Messages | 
+[2189, 553, 2342, 750] LinearLayout tap |  | Open Browser
+[2189, 667, 2342, 703] TextView | Browser | 
+[2189, 766, 2342, 964] LinearLayout tap |  | Open Camera
+[2189, 881, 2342, 917] TextView | Camera | 
+[144, 428, 218, 651] TextView tap | › | Unfold left app shortcuts
+[2095, 428, 2169, 651] TextView tap | ‹ | Unfold right app shortcuts

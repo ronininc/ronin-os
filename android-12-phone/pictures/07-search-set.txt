@@ -1,0 +1,5 @@
+[21, 84, 1059, 210] SearchPlate tap |  | 
+[21, 84, 147, 210] FrameLayout tap |  | Go to Discover
+[189, 84, 901, 210] EditText tap hold focus | Search… | 
+[922, 84, 1048, 210] LinearLayout tap |  | 
+[922, 84, 1048, 210] ImageView tap |  | Voice Search

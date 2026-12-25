@@ -1,0 +1,233 @@
+[
+ {
+  "step": "make it the Home app and go home",
+  "found": [
+   "Success",
+   true
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 12.7,
+  "crashed": false
+ },
+ {
+  "step": "how fast it opens",
+  "found": [
+   [
+    "TotalTime",
+    "0"
+   ],
+   [
+    "WaitTime",
+    "57"
+   ]
+  ],
+  "ok": true,
+  "front": "?",
+  "seconds": 0.4,
+  "crashed": false
+ },
+ {
+  "step": "first app page",
+  "found": [
+   "Favorite: Phone",
+   "Favorite: Messages",
+   "Favorite: Camera",
+   "Favorite: Chrome",
+   "Favorite: Photos",
+   "Favorite: Ronin Settings (test)",
+   "App page 1"
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 7.8,
+  "crashed": false
+ },
+ {
+  "step": "second app page",
+  "found": true,
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 6.2,
+  "crashed": false
+ },
+ {
+  "step": "turn the phone on an app page",
+  "found": "mCurrentRotation=ROTATION_0",
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 11.8,
+  "crashed": false
+ },
+ {
+  "step": "search",
+  "found": true,
+  "ok": true,
+  "front": "com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.VoiceSearchActivity",
+  "seconds": 27.7,
+  "crashed": false
+ },
+ {
+  "step": "open the first result",
+  "found": "com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.VoiceSearchActivity",
+  "ok": true,
+  "front": "com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.VoiceSearchActivity",
+  "seconds": 9.6,
+  "crashed": false
+ },
+ {
+  "step": "back home, trays",
+  "found": [
+   [
+    "left",
+    true
+   ],
+   [
+    "right",
+    true
+   ]
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 16.6,
+  "crashed": false
+ },
+ {
+  "step": "dock: every button opens its app",
+  "found": [
+   [
+    "Open Phone",
+    "com.google.android.dialer/com.android.dialer.main.impl.MainActivity"
+   ],
+   [
+    "Open Messages",
+    "com.google.android.apps.messaging/com.google.android.apps.messaging.gaia.expresssignin.BugleExpressSignInActivity"
+   ],
+   [
+    "Open Browser",
+    "com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity"
+   ],
+   [
+    "Open Camera",
+    "org.ronininc.home.test/org.ronininc.home.MainActivity"
+   ]
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 35.8,
+  "crashed": true
+ },
+ {
+  "step": "recent apps",
+  "found": true,
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 6.9,
+  "crashed": true
+ },
+ {
+  "step": "hold an app",
+  "found": "Ronin Settings (test)",
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 15.5,
+  "crashed": true
+ },
+ {
+  "step": "last page: customize",
+  "found": true,
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 51.2,
+  "crashed": true
+ },
+ {
+  "step": "settings, top to bottom",
+  "found": [
+   70,
+   75,
+   70,
+   72,
+   70
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.SettingsActivity",
+  "seconds": 27.2,
+  "crashed": true
+ },
+ {
+  "step": "turning switched on",
+  "found": true,
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 31.9,
+  "crashed": true
+ },
+ {
+  "step": "Ronin keyboard",
+  "found": [
+   "Input method org.ronininc.home.test/org.ronininc.input.RoninInputMethodService: now enabled for user #0",
+   "Input method org.ronininc.home.test/org.ronininc.input.RoninInputMethodService selected for user #0",
+   []
+  ],
+  "ok": true,
+  "front": "com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.VoiceSearchActivity",
+  "seconds": 16.2,
+  "crashed": true
+ },
+ {
+  "step": "keyboard types",
+  "found": "touchable region=SkRegion((289,2274,791,2400)",
+  "ok": true,
+  "front": "com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.VoiceSearchActivity",
+  "seconds": 4.4,
+  "crashed": true
+ },
+ {
+  "step": "bigger text",
+  "found": [
+   "1.3",
+   "2.0"
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.SettingsActivity",
+  "seconds": 33.6,
+  "crashed": true
+ },
+ {
+  "step": "light and dark",
+  "found": true,
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 8.7,
+  "crashed": true
+ },
+ {
+  "step": "Android throws it out of memory and it comes back",
+  "found": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 12.9,
+  "crashed": true
+ },
+ {
+  "step": "smoothness and memory",
+  "found": [
+   [
+    "Total frames rendered: 73",
+    "Janky frames: 71 (97.26%)",
+    "50th percentile: 89ms",
+    "90th percentile: 150ms",
+    "95th percentile: 150ms",
+    "99th percentile: 200ms"
+   ],
+   [
+    "TOTAL PSS:   137038"
+   ]
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 13.9,
+  "crashed": true
+ }
+]

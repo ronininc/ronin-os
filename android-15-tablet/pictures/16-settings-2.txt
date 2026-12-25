@@ -1,0 +1,39 @@
+[40, 72, 2520, 92] LinearLayout tap |  | App labels. Visible
+[40, 94, 2520, 229] LinearLayout tap |  | Keyboard colors. Obsidian keys · silver text
+[74, 118, 2474, 161] TextView | Keyboard colors | 
+[74, 161, 2474, 205] TextView | Obsidian keys · silver text | 
+[2474, 126, 2490, 196] TextView | › | 
+[40, 231, 2520, 366] LinearLayout tap |  | Default Home. Ronin Home is active
+[74, 255, 2474, 298] TextView | Default Home | 
+[74, 298, 2474, 342] TextView | Ronin Home is active | 
+[2474, 263, 2490, 333] TextView | › | 
+[40, 368, 2520, 503] LinearLayout tap |  | Home background. Choose a photo from your phone
+[74, 392, 2474, 435] TextView | Home background | 
+[74, 435, 2474, 479] TextView | Choose a photo from your phone | 
+[2474, 400, 2490, 470] TextView | › | 
+[40, 505, 2520, 640] LinearLayout tap |  | Android wallpaper. Use Android’s system wallpaper picker
+[74, 529, 2474, 572] TextView | Android wallpaper | 
+[74, 572, 2474, 616] TextView | Use Android’s system wallpaper picker | 
+[2474, 537, 2490, 607] TextView | › | 
+[40, 642, 2520, 777] LinearLayout tap |  | App arrangement. Reset only the Ronin app layout
+[74, 666, 2474, 709] TextView | App arrangement | 
+[74, 709, 2474, 753] TextView | Reset only the Ronin app layout | 
+[2474, 674, 2490, 744] TextView | › | 
+[40, 777, 2520, 878] TextView | SIDE SHORTCUTS | 
+[40, 878, 2520, 1013] LinearLayout tap |  | Left tray. Choose up to four apps
+[74, 902, 2474, 945] TextView | Left tray | 
+[74, 945, 2474, 989] TextView | Choose up to four apps | 
+[2474, 910, 2490, 980] TextView | › | 
+[40, 1015, 2520, 1150] LinearLayout tap |  | Right tray. Choose up to four apps
+[74, 1039, 2474, 1082] TextView | Right tray | 
+[74, 1082, 2474, 1126] TextView | Choose up to four apps | 
+[2474, 1047, 2490, 1117] TextView | › | 
+[40, 1152, 2520, 1287] LinearLayout tap |  | Hide pinned icons. Pinned apps also shown on Home
+[74, 1176, 2474, 1219] TextView | Hide pinned icons | 
+[74, 1219, 2474, 1263] TextView | Pinned apps also shown on Home | 
+[2474, 1184, 2490, 1254] TextView | › | 
+[40, 1287, 2520, 1388] TextView | TOUCH & HAPTICS | 
+[40, 1388, 2520, 1512] LinearLayout tap |  | Motion effects. On · responsive glass and transitions
+[74, 1412, 2474, 1455] TextView | Motion effects | 
+[74, 1455, 2474, 1499] TextView | On · responsive glass and transitions | 
+[2474, 1420, 2490, 1490] TextView | › | 

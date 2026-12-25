@@ -1,10 +1,8 @@
-crw-rw-rw- 1 root kvm 10, 232 Dec 25 13:27 /dev/kvm
+crw-rw-rw- 1 root kvm 10, 232 Dec 25 13:36 /dev/kvm
 yes: standard output: Broken pipe
 image system-images;android-37.2;google_apis;x86_64
 yes: standard output: Broken pipe
 no device pixel_9, taking pixel_7
-sed: can't read /home/runner/.android/avd/t.avd/config.ini: No such file or directory
-.lab/phone.sh: line 10: /home/runner/.android/avd/t.avd/config.ini: No such file or directory
   6/6 app delete checks passed
   9/9 favorite policy checks passed
   24/24 viewport fit checks passed
@@ -17,10 +15,36 @@ sed: can't read /home/runner/.android/avd/t.avd/config.ini: No such file or dire
   10/10 wallpaper bounds checks passed
   6/6 search cursor and Unicode deletion checks passed
 All 165 checks passed.
-build/Ronin-Home-1.15-local-test-copy.apk  20e420c4fcbd7944c6b40099642a80b3fe90601d01bb2804078817c54b585134
-adb: no devices/emulators found
-adb: no devices/emulators found
-adb: no devices/emulators found
-adb: no devices/emulators found
-started after 361 s: Android , , , 
-adb: no devices/emulators found
+build/Ronin-Home-1.15-local-test-copy.apk  63fa253bbbec5eea83b925b33a06c98dfa22debca828ad38253d05991b7ea836
+started after 80 s: Android 17, sdk_gphone64_x86_64, cmd: Failure calling service window: Broken pipe (32), cmd: Failure calling service window: Broken pipe (32)
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Failure [INSTALL_FAILED_INSUFFICIENT_STORAGE: Failed to override installation location]
+Performing Streamed Install
+adb: failed to install review/ronin-home-local/build/Ronin-Home-1.15-local-test-copy.apk: 
+Exception occurred while executing 'install':
+android.os.ParcelableException: java.io.IOException: Requested internal only, but not enough space
+	at android.util.ExceptionUtils.wrap(ExceptionUtils.java:35)
+	at com.android.server.pm.PackageInstallerService.createSession(PackageInstallerService.java:799)
+	at com.android.server.pm.PackageManagerShellCommand.doCreateSession(PackageManagerShellCommand.java:4207)
+	at com.android.server.pm.PackageManagerShellCommand.doRunInstall(PackageManagerShellCommand.java:1726)
+	at com.android.server.pm.PackageManagerShellCommand.runInstall(PackageManagerShellCommand.java:1662)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:251)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:40)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(PackageManagerService.java:7439)
+	at android.os.Binder.shellCommand(Binder.java:1061)
+	at android.os.Binder.onTransact(Binder.java:921)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4767)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:7423)
+	at android.os.Binder.execTransactInternal(Binder.java:1347)
+	at android.os.Binder.execTransact(Binder.java:1301)
+Caused by: java.io.IOException: Requested internal only, but not enough space
+	at com.android.internal.content.InstallLocationUtils.resolveInstallVolume(InstallLocationUtils.java:256)
+	at com.android.internal.content.InstallLocationUtils.resolveInstallVolume(InstallLocationUtils.java:158)
+	at com.android.internal.content.InstallLocationUtils.resolveInstallVolume(InstallLocationUtils.java:173)
+	at com.android.server.pm.PackageInstallerService.createSessionInternal(PackageInstallerService.java:1124)
+	at com.android.server.pm.PackageInstallerService.createSession(PackageInstallerService.java:796)
+	... 13 more
+

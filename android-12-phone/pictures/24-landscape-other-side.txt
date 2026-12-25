@@ -1,0 +1,49 @@
+[179, 137, 510, 407] LinearLayout tap hold |  | Ronin Settings (test)
+[187, 306, 502, 385] TextView | Ronin Settings (test) | 
+[510, 137, 841, 407] LinearLayout tap hold |  | Calendar
+[518, 306, 833, 385] TextView | Calendar | 
+[841, 137, 1172, 407] LinearLayout tap hold |  | Chrome
+[849, 306, 1164, 385] TextView | Chrome | 
+[1172, 137, 1504, 407] LinearLayout tap hold |  | Clock
+[1180, 306, 1496, 385] TextView | Clock | 
+[1504, 137, 1836, 407] LinearLayout tap hold |  | Contacts
+[1512, 306, 1828, 385] TextView | Contacts | 
+[1836, 137, 2168, 407] LinearLayout tap hold |  | Drive
+[1844, 306, 2160, 385] TextView | Drive | 
+[179, 407, 510, 677] LinearLayout tap hold |  | Files
+[187, 576, 502, 655] TextView | Files | 
+[510, 407, 841, 677] LinearLayout tap hold |  | Gmail
+[518, 576, 833, 655] TextView | Gmail | 
+[841, 407, 1172, 677] LinearLayout tap hold |  | Google
+[849, 576, 1164, 655] TextView | Google | 
+[1172, 407, 1504, 677] LinearLayout tap hold |  | Maps
+[1180, 576, 1496, 655] TextView | Maps | 
+[1504, 407, 1836, 677] LinearLayout tap hold |  | Messages
+[1512, 576, 1828, 655] TextView | Messages | 
+[1836, 407, 2168, 677] LinearLayout tap hold |  | Phone
+[1844, 576, 2160, 655] TextView | Phone | 
+[179, 677, 510, 948] LinearLayout tap hold |  | Photos
+[187, 846, 502, 925] TextView | Photos | 
+[510, 677, 841, 948] LinearLayout tap hold |  | Settings
+[518, 846, 833, 925] TextView | Settings | 
+[841, 677, 1172, 948] LinearLayout tap hold |  | TMoble
+[849, 846, 1164, 925] TextView | TMoble | 
+[1172, 677, 1504, 948] LinearLayout tap hold |  | Voice Search
+[1180, 846, 1496, 925] TextView | Voice Search | 
+[1504, 677, 1836, 948] LinearLayout tap hold |  | YouTube
+[1512, 846, 1828, 925] TextView | YouTube | 
+[1836, 677, 2168, 948] LinearLayout tap hold |  | YT Music
+[1844, 846, 2160, 925] TextView | YT Music | 
+[1079, 964, 1142, 1048] FrameLayout tap |  | Favorites home page
+[1142, 964, 1205, 1048] FrameLayout tap |  | App page 1
+[1205, 964, 1268, 1048] FrameLayout tap |  | Customize page
+[2189, 116, 2274, 331] LinearLayout tap |  | Open Phone
+[2189, 239, 2274, 275] TextView | Phone | 
+[2189, 347, 2274, 563] LinearLayout tap |  | Open Messages
+[2189, 471, 2274, 507] TextView | Messages | 
+[2189, 579, 2274, 795] LinearLayout tap |  | Open Browser
+[2189, 703, 2274, 739] TextView | Browser | 
+[2189, 811, 2274, 1027] LinearLayout tap |  | Open Camera
+[2189, 935, 2274, 971] TextView | Camera | 
+[8, 428, 82, 651] TextView tap | › | Unfold left app shortcuts
+[1969, 428, 2043, 651] TextView tap | ‹ | Unfold right app shortcuts

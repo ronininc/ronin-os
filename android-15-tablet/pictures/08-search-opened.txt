@@ -1,0 +1,4 @@
+[0, 0, 2560, 1600] ViewGroup tap |  | 
+[1172, 136, 1388, 352] View tap |  | 
+[0, 352, 2560, 422] TextView | Tap the mic, then speak into your device for quick answers | 
+[1145, 1420, 1416, 1516] Button tap | Search a song | 
