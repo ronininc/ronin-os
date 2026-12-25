@@ -1,0 +1,4 @@
+[191, 1006, 888, 1077] TextView | Example app | 
+[128, 1098, 951, 1224] TextView | Delete app | 
+[128, 1224, 951, 1350] TextView | App info | 
+[718, 1361, 919, 1503] Button tap | CANCEL | 

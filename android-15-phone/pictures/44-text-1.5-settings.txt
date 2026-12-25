@@ -1,0 +1,32 @@
+[53, 168, 1027, 307] TextView tap | ‹  Home | 
+[53, 307, 1027, 378] TextView | R O N I N | 
+[53, 378, 1027, 512] TextView | Settings | 
+[53, 512, 1027, 664] TextView | HOME & APPEARANCE | 
+[53, 664, 1027, 953] LinearLayout tap |  | Favorites home. Choose up to six large tiles, or use most launched
+[98, 696, 965, 777] TextView | Favorites home | 
+[98, 777, 965, 921] TextView | Choose up to six large tiles, or use most launched | 
+[965, 758, 988, 859] TextView | › | 
+[53, 956, 1027, 1183] LinearLayout tap |  | App grid. 4 columns
+[98, 988, 965, 1069] TextView | App grid | 
+[98, 1069, 965, 1151] TextView | 4 columns | 
+[965, 1019, 988, 1120] TextView | › | 
+[53, 1186, 1027, 1413] LinearLayout tap |  | Icon size. 56 dp
+[98, 1218, 965, 1299] TextView | Icon size | 
+[98, 1299, 965, 1381] TextView | 56 dp | 
+[965, 1249, 988, 1350] TextView | › | 
+[53, 1416, 1027, 1643] LinearLayout tap |  | App labels. Visible
+[98, 1448, 965, 1529] TextView | App labels | 
+[98, 1529, 965, 1611] TextView | Visible | 
+[965, 1479, 988, 1580] TextView | › | 
+[53, 1646, 1027, 1873] LinearLayout tap |  | Turn sideways. On · Home turns with the phone
+[98, 1678, 965, 1759] TextView | Turn sideways | 
+[98, 1759, 965, 1841] TextView | On · Home turns with the phone | 
+[965, 1709, 988, 1810] TextView | › | 
+[53, 1876, 1027, 2103] LinearLayout tap |  | Keyboard colors. Obsidian keys · silver text
+[98, 1908, 965, 1989] TextView | Keyboard colors | 
+[98, 1989, 965, 2071] TextView | Obsidian keys · silver text | 
+[965, 1939, 988, 2040] TextView | › | 
+[53, 2106, 1027, 2305] LinearLayout tap |  | Default Home. Ronin Home is active
+[98, 2138, 965, 2219] TextView | Default Home | 
+[98, 2219, 965, 2301] TextView | Ronin Home is active | 
+[965, 2169, 988, 2270] TextView | › | 

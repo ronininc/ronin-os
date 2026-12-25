@@ -1,0 +1,6 @@
+[45, 168, 161, 299] TextView tap | ‹ | Back to Home
+[161, 168, 1035, 299] TextView | Search | 
+[45, 299, 1035, 438] EditText tap hold focus | cal | Search installed apps
+[45, 438, 292, 727] LinearLayout tap hold |  | Calendar
+[53, 616, 284, 695] TextView | Calendar | 
+[53, 1540, 1027, 1656] TextView tap | Calendar | 

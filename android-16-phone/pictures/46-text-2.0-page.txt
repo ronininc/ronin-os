@@ -1,0 +1,54 @@
+[74, 210, 307, 573] LinearLayout tap hold |  | Ronin Settings (test)
+[82, 389, 299, 540] TextView | Ronin Settings (test) | 
+[307, 210, 540, 573] LinearLayout tap hold |  | Calendar
+[315, 389, 532, 540] TextView | Calendar | 
+[540, 210, 773, 573] LinearLayout tap hold |  | Camera
+[548, 389, 765, 540] TextView | Camera | 
+[773, 210, 1006, 573] LinearLayout tap hold |  | Chrome
+[781, 389, 998, 540] TextView | Chrome | 
+[74, 573, 307, 936] LinearLayout tap hold |  | Clock
+[82, 752, 299, 903] TextView | Clock | 
+[307, 573, 540, 936] LinearLayout tap hold |  | Contacts
+[315, 752, 532, 903] TextView | Contacts | 
+[540, 573, 773, 936] LinearLayout tap hold |  | Drive
+[548, 752, 765, 903] TextView | Drive | 
+[773, 573, 1006, 936] LinearLayout tap hold |  | Files
+[781, 752, 998, 903] TextView | Files | 
+[74, 936, 307, 1299] LinearLayout tap hold |  | Gmail
+[82, 1115, 299, 1266] TextView | Gmail | 
+[307, 936, 540, 1299] LinearLayout tap hold |  | Google
+[315, 1115, 532, 1266] TextView | Google | 
+[540, 936, 773, 1299] LinearLayout tap hold |  | Maps
+[548, 1115, 765, 1266] TextView | Maps | 
+[773, 936, 1006, 1299] LinearLayout tap hold |  | Messages
+[781, 1115, 998, 1266] TextView | Messages | 
+[74, 1299, 307, 1662] LinearLayout tap hold |  | Phone
+[82, 1478, 299, 1629] TextView | Phone | 
+[307, 1299, 540, 1662] LinearLayout tap hold |  | Photos
+[315, 1478, 532, 1629] TextView | Photos | 
+[540, 1299, 773, 1662] LinearLayout tap hold |  | Safety
+[548, 1478, 765, 1629] TextView | Safety | 
+[773, 1299, 1006, 1662] LinearLayout tap hold |  | Settings
+[781, 1478, 998, 1629] TextView | Settings | 
+[74, 1662, 307, 2026] LinearLayout tap hold |  | TMoble
+[82, 1842, 299, 1993] TextView | TMoble | 
+[307, 1662, 540, 2026] LinearLayout tap hold |  | Voice Search
+[315, 1842, 532, 1993] TextView | Voice Search | 
+[540, 1662, 773, 2026] LinearLayout tap hold |  | YouTube
+[548, 1842, 765, 1993] TextView | YouTube | 
+[773, 1662, 1006, 2026] LinearLayout tap hold |  | YT Music
+[781, 1842, 998, 1993] TextView | YT Music | 
+[387, 2042, 503, 2126] ImageView tap |  | Search apps
+[503, 2042, 566, 2126] FrameLayout tap |  | Favorites home page
+[566, 2042, 629, 2126] FrameLayout tap |  | App page 1
+[629, 2042, 692, 2126] FrameLayout tap |  | Customize page
+[66, 2139, 291, 2292] LinearLayout tap |  | Open Phone
+[66, 2214, 291, 2285] TextView | Phone | 
+[307, 2139, 532, 2292] LinearLayout tap |  | Open Messages
+[307, 2218, 532, 2280] TextView | Messages | 
+[548, 2139, 773, 2292] LinearLayout tap |  | Open Browser
+[548, 2214, 773, 2285] TextView | Browser | 
+[789, 2139, 1014, 2292] LinearLayout tap |  | Open Camera
+[789, 2214, 1014, 2285] TextView | Camera | 
+[8, 1088, 82, 1311] TextView tap | › | Unfold left app shortcuts
+[998, 1088, 1072, 1311] TextView tap | ‹ | Unfold right app shortcuts

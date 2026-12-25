@@ -1,0 +1,71 @@
+[
+ {
+  "step": "its own name, the Home app, a calm status bar",
+  "found": "Success",
+  "ok": true,
+  "front": "org.ronininc.home/org.ronininc.home.MainActivity",
+  "seconds": 24.7,
+  "crashed": false
+ },
+ {
+  "step": "first page and an app page",
+  "found": true,
+  "ok": true,
+  "front": "org.ronininc.home/org.ronininc.home.MainActivity",
+  "seconds": 13.7,
+  "crashed": false
+ },
+ {
+  "step": "left tray with four apps",
+  "found": true,
+  "ok": true,
+  "front": "org.ronininc.home/org.ronininc.home.MainActivity",
+  "seconds": 44.1,
+  "crashed": false
+ },
+ {
+  "step": "hold an app: the menu, and the two places to drop it",
+  "found": true,
+  "ok": true,
+  "front": "org.ronininc.home/org.ronininc.home.MainActivity",
+  "seconds": 34.2,
+  "crashed": false
+ },
+ {
+  "step": "search with the Ronin keyboard",
+  "found": [
+   "a screen keyboard beside one with keys was 0",
+   "utMethodService: now enabled for user #0",
+   "nInputMethodService selected for user #0",
+   "keys seen: qwertyuiopasdfghjklzxcvbnm"
+  ],
+  "ok": true,
+  "front": "org.ronininc.home/org.ronininc.home.MainActivity",
+  "seconds": 21.3,
+  "crashed": false
+ },
+ {
+  "step": "settings",
+  "found": true,
+  "ok": true,
+  "front": "org.ronininc.home/org.ronininc.home.SettingsActivity",
+  "seconds": 10.7,
+  "crashed": false
+ },
+ {
+  "step": "the list of widgets, and one on the first page",
+  "found": true,
+  "ok": true,
+  "front": "org.ronininc.home/org.ronininc.home.MainActivity",
+  "seconds": 35.7,
+  "crashed": false
+ },
+ {
+  "step": "on its side",
+  "found": true,
+  "ok": true,
+  "front": "org.ronininc.home/org.ronininc.home.MainActivity",
+  "seconds": 17.7,
+  "crashed": false
+ }
+]

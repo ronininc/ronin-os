@@ -1,0 +1,4 @@
+[191, 938, 888, 1009] TextView | Home node widget | 
+[128, 1030, 951, 1156] TextView | Replace widget | 
+[128, 1156, 951, 1282] TextView | Remove widget | 
+[718, 1293, 919, 1435] Button tap | CANCEL | 

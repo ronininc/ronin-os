@@ -1,0 +1,3 @@
+[45, 95, 161, 226] TextView tap | ‹ | Back to Home
+[161, 95, 1035, 226] TextView | Search | 
+[45, 226, 1035, 365] EditText tap hold focus | Search apps | Search installed apps

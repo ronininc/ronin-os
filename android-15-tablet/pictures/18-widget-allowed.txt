@@ -1,0 +1,14 @@
+[1072, 72, 1488, 137] TextView | Select a Clock Face | 
+[96, 201, 904, 1496] LinearLayout tap |  | Clock face with the day of the week and month
+[160, 209, 840, 1258] View |  | 15:33
+[160, 209, 840, 1258] View |  | 15:33
+[160, 209, 450, 247] TextView | Friday, Dec 25, 3:33 PM | Friday, Dec 25, 3:33 PM
+[453, 1354, 546, 1392] TextView | Scallop | 
+[904, 201, 1712, 1496] LinearLayout tap |  | Clock face with large numbers
+[968, 209, 1648, 1258] View |  | 15:33
+[1255, 1354, 1361, 1392] TextView | Numeral | 
+[1712, 201, 2520, 1496] LinearLayout tap |  | Clock face with the day of the month
+[1776, 209, 2456, 1258] View |  | 15:33
+[2276, 682, 2426, 784] TextView | 25 | 25
+[2093, 1354, 2139, 1392] TextView | Day | 
+[2520, 201, 2528, 1496] LinearLayout tap |  | Clock face shaped like a clover
