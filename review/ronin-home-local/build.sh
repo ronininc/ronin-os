@@ -2,6 +2,7 @@
 # Ronin Home: tests, build, test copy and release, on a Mac or on Linux.
 #   ./build.sh           all tests, then build/Ronin-Home-<version>-unsigned.apk
 #   ./build.sh test      only the tests
+#   ./build.sh screens   the screens on a pretend phone (more in screens/run.sh)
 #   ./build.sh try       a test copy under its own name; it installs next to the real app
 #   ./build.sh release   tests, build, owner's signature, then downloads/, checksum, receipt and the public pages
 #   ./build.sh rehearse  the whole release in a copy with a key made for the moment: proves that the real one will work
@@ -10,7 +11,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS || true
-MODE=${1:-build}; case "$MODE" in build|test|try|release|rehearse|fits) ;; *) sed -n '2,9p' "$0"; exit 2;; esac
+MODE=${1:-build}; case "$MODE" in build|test|screens|try|release|rehearse|fits) ;; *) sed -n '2,10p' "$0"; exit 2;; esac
 stop() { echo "$*" >&2; exit 1; }
 
 SDK=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}; for d in "$HOME/Library/Android/sdk" /opt/homebrew/share/android-commandlinetools /usr/local/share/android-commandlinetools "$HOME/Android/Sdk"; do [ -n "$SDK" ] || [ ! -d "$d/platforms/android-35" ] || SDK=$d; done
@@ -85,7 +86,9 @@ tests() {
   CHECKS=$total; echo "All $total checks passed."
 }
 
-compile AndroidManifest.xml "$OUT/work/app"; tests "$OUT/work/app/classes"
+compile AndroidManifest.xml "$OUT/work/app"
+[ "$MODE" != screens ] || { shift; exec screens/run.sh "$OUT/work/app" "$JAR" "$@"; }
+tests "$OUT/work/app/classes"
 [ "$MODE" = test ] && exit 0
 if [ "$MODE" = build ]; then
   cp "$OUT/work/app/aligned.apk" "$OUT/$NAME-unsigned.apk"; echo "build/$NAME-unsigned.apk  $(sha "$OUT/$NAME-unsigned.apk")"; exit 0
