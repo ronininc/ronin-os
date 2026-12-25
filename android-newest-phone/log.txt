@@ -1,0 +1,66 @@
+crw-rw-rw- 1 root kvm 10, 232 Dec 25 13:45 /dev/kvm
+yes: standard output: Broken pipe
+image system-images;android-37.2;google_apis;x86_64
+yes: standard output: Broken pipe
+no device pixel_9, taking pixel_7
+  6/6 app delete checks passed
+  9/9 favorite policy checks passed
+  24/24 viewport fit checks passed
+  18/18 bounded motion and transition checks passed
+  62/62 package promises checked
+  10/10 page snap checks passed
+  7/7 protection provider and truthful transport checks passed
+  5/5 shortcut slot allowlist/order/limit checks passed
+  8/8 modal tray selection checks passed
+  10/10 wallpaper bounds checks passed
+  6/6 search cursor and Unicode deletion checks passed
+All 165 checks passed.
+build/Ronin-Home-1.15-local-test-copy.apk  dc66aa95d42abe195e79f6859a2e3c5b050a7fb446400ef027f545a54b14169d
+started after 43 s: Android 17, sdk_gphone64_x86_64, Physical size: 1080x2400, Physical density: 420
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 251 ms
+{"step": "make it the Home app and go home", "found": false, "ok": false, "front": "?", "seconds": 8.9, "crashed": true}
+{"step": "how fast it opens", "found": [], "ok": true, "front": "?", "seconds": 0.2, "crashed": true}
+{"step": "first app page", "found": [], "ok": true, "front": "com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity", "seconds": 14.8, "crashed": true}
+{"step": "second app page", "found": true, "ok": true, "front": "com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity", "seconds": 24.7, "crashed": true}
+{"step": "turn the phone on an app page", "found": "mCurrentRotation=ROTATION_0", "ok": true, "front": "?", "seconds": 36.8, "crashed": true}
+{"step": "search", "found": false, "ok": false, "front": "com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity", "seconds": 46.3, "crashed": true}
+{"step": "open the first result", "found": "?", "ok": true, "front": "?", "seconds": 19.6, "crashed": true}
+{"step": "back home, trays", "found": [["left", false], ["right", false]], "ok": true, "front": "com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity", "seconds": 10.1, "crashed": true}
+{"step": "dock: every button opens its app", "found": [], "ok": true, "front": "com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity", "seconds": 11.7, "crashed": true}
+{"step": "recent apps", "found": true, "ok": true, "front": "?", "seconds": 27.4, "crashed": true}
+{"step": "hold an app", "found": null, "ok": true, "front": "com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity", "seconds": 46.5, "crashed": true}
+{"step": "last page: customize", "found": true, "ok": true, "front": "?", "seconds": 306.9, "crashed": true}
+{"step": "settings, top to bottom", "found": [0], "ok": true, "front": "com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity", "seconds": 48.1, "crashed": true}
+{"step": "turning switched on", "found": false, "ok": false, "front": "com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity", "seconds": 182.8, "crashed": true}
+{"step": "Ronin keyboard", "found": ["Input method org.ronininc.home.test/org.ronininc.input.RoninInputMethodService: now enabled for user #0", "Input method org.ronininc.home.test/org.ronininc.input.RoninInputMethodService selected for user #0", []], "ok": true, "front": "com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity", "seconds": 49.8, "crashed": true}
+{"step": "keyboard types", "found": null, "ok": true, "front": "?", "seconds": 5.9, "crashed": true}
+{"step": "bigger text", "found": ["1.3", "2.0"], "ok": true, "front": "?", "seconds": 115.4, "crashed": true}
+{"step": "light and dark", "found": true, "ok": true, "front": "com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity", "seconds": 56.4, "crashed": true}
+{"step": "Android throws it out of memory and it comes back", "found": "?", "ok": true, "front": "?", "seconds": 29.3, "crashed": true}
+{"step": "smoothness and memory", "found": [[], []], "ok": true, "front": "?", "seconds": 14.4, "crashed": true}
+not as it should be: ['make it the Home app and go home', 'how fast it opens', 'first app page', 'second app page', 'turn the phone on an app page', 'search', 'open the first result', 'back home, trays', 'dock: every button opens its app', 'recent apps', 'hold an app', 'last page: customize', 'settings, top to bottom', 'turning switched on', 'Ronin keyboard', 'keyboard types', 'bigger text', 'light and dark', 'Android throws it out of memory and it comes back', 'smoothness and memory']
+82:12-25 13:48:11.234  3764  3816 E AndroidRuntime: FATAL EXCEPTION: BG Thread #3
+171:12-25 13:48:17.917  3342  3401 E AndroidRuntime: FATAL EXCEPTION: UiThreadHelper
+183:12-25 13:48:24.854  5124  5144 E AndroidRuntime: FATAL EXCEPTION: BG Thread #2
+195:12-25 13:48:25.389  5158  5178 E AndroidRuntime: FATAL EXCEPTION: BG Thread #3
+207:12-25 13:48:26.173  5208  5227 E AndroidRuntime: FATAL EXCEPTION: BG Thread #0
+373:12-25 13:48:47.877  6740  6740 E AndroidRuntime: FATAL EXCEPTION: main
+426:12-25 13:48:49.083  7142  7142 E AndroidRuntime: FATAL EXCEPTION: main
+607:12-25 13:49:03.586  8247  8247 E AndroidRuntime: FATAL EXCEPTION: main
+651:12-25 13:49:03.645  7346  7346 E AndroidRuntime: FATAL EXCEPTION: main
+654:12-25 13:49:03.653  8128  8128 E AndroidRuntime: FATAL EXCEPTION: main
+657:12-25 13:49:04.696  8333  8333 E AndroidRuntime: FATAL EXCEPTION: main
+815:12-25 13:49:29.184 10180 10180 E AndroidRuntime: FATAL EXCEPTION: main
+948:12-25 13:49:48.063 12614 12614 E AndroidRuntime: FATAL EXCEPTION: main
+1001:12-25 13:49:49.196 12883 12883 E AndroidRuntime: FATAL EXCEPTION: main
+1196:12-25 13:50:12.092 14737 14737 E AndroidRuntime: FATAL EXCEPTION: main
+1249:12-25 13:50:13.308 15147 15147 E AndroidRuntime: FATAL EXCEPTION: main
+1407:12-25 13:50:45.942 18348 18348 E AndroidRuntime: FATAL EXCEPTION: main
+1488:12-25 13:50:57.184 19470 19470 E AndroidRuntime: FATAL EXCEPTION: main
+1646:12-25 13:51:22.760 21704 21704 E AndroidRuntime: FATAL EXCEPTION: main
+1699:12-25 13:51:24.005 22006 22006 E AndroidRuntime: FATAL EXCEPTION: main
+grep: write error: Broken pipe

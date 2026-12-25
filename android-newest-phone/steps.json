@@ -1,0 +1,183 @@
+[
+ {
+  "step": "make it the Home app and go home",
+  "found": false,
+  "ok": false,
+  "front": "?",
+  "seconds": 8.9,
+  "crashed": true
+ },
+ {
+  "step": "how fast it opens",
+  "found": [],
+  "ok": true,
+  "front": "?",
+  "seconds": 0.2,
+  "crashed": true
+ },
+ {
+  "step": "first app page",
+  "found": [],
+  "ok": true,
+  "front": "com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity",
+  "seconds": 14.8,
+  "crashed": true
+ },
+ {
+  "step": "second app page",
+  "found": true,
+  "ok": true,
+  "front": "com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity",
+  "seconds": 24.7,
+  "crashed": true
+ },
+ {
+  "step": "turn the phone on an app page",
+  "found": "mCurrentRotation=ROTATION_0",
+  "ok": true,
+  "front": "?",
+  "seconds": 36.8,
+  "crashed": true
+ },
+ {
+  "step": "search",
+  "found": false,
+  "ok": false,
+  "front": "com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity",
+  "seconds": 46.3,
+  "crashed": true
+ },
+ {
+  "step": "open the first result",
+  "found": "?",
+  "ok": true,
+  "front": "?",
+  "seconds": 19.6,
+  "crashed": true
+ },
+ {
+  "step": "back home, trays",
+  "found": [
+   [
+    "left",
+    false
+   ],
+   [
+    "right",
+    false
+   ]
+  ],
+  "ok": true,
+  "front": "com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity",
+  "seconds": 10.1,
+  "crashed": true
+ },
+ {
+  "step": "dock: every button opens its app",
+  "found": [],
+  "ok": true,
+  "front": "com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity",
+  "seconds": 11.7,
+  "crashed": true
+ },
+ {
+  "step": "recent apps",
+  "found": true,
+  "ok": true,
+  "front": "?",
+  "seconds": 27.4,
+  "crashed": true
+ },
+ {
+  "step": "hold an app",
+  "found": null,
+  "ok": true,
+  "front": "com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity",
+  "seconds": 46.5,
+  "crashed": true
+ },
+ {
+  "step": "last page: customize",
+  "found": true,
+  "ok": true,
+  "front": "?",
+  "seconds": 306.9,
+  "crashed": true
+ },
+ {
+  "step": "settings, top to bottom",
+  "found": [
+   0
+  ],
+  "ok": true,
+  "front": "com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity",
+  "seconds": 48.1,
+  "crashed": true
+ },
+ {
+  "step": "turning switched on",
+  "found": false,
+  "ok": false,
+  "front": "com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity",
+  "seconds": 182.8,
+  "crashed": true
+ },
+ {
+  "step": "Ronin keyboard",
+  "found": [
+   "Input method org.ronininc.home.test/org.ronininc.input.RoninInputMethodService: now enabled for user #0",
+   "Input method org.ronininc.home.test/org.ronininc.input.RoninInputMethodService selected for user #0",
+   []
+  ],
+  "ok": true,
+  "front": "com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity",
+  "seconds": 49.8,
+  "crashed": true
+ },
+ {
+  "step": "keyboard types",
+  "found": null,
+  "ok": true,
+  "front": "?",
+  "seconds": 5.9,
+  "crashed": true
+ },
+ {
+  "step": "bigger text",
+  "found": [
+   "1.3",
+   "2.0"
+  ],
+  "ok": true,
+  "front": "?",
+  "seconds": 115.4,
+  "crashed": true
+ },
+ {
+  "step": "light and dark",
+  "found": true,
+  "ok": true,
+  "front": "com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity",
+  "seconds": 56.4,
+  "crashed": true
+ },
+ {
+  "step": "Android throws it out of memory and it comes back",
+  "found": "?",
+  "ok": true,
+  "front": "?",
+  "seconds": 29.3,
+  "crashed": true
+ },
+ {
+  "step": "smoothness and memory",
+  "found": [
+   [],
+   []
+  ],
+  "ok": true,
+  "front": "?",
+  "seconds": 14.4,
+  "crashed": true
+ }
+]
