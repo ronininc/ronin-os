@@ -1,0 +1,282 @@
+[
+ {
+  "step": "make it the Home app and go home",
+  "found": [
+   "Success",
+   true
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 9.7,
+  "crashed": false
+ },
+ {
+  "step": "how fast it opens",
+  "found": [
+   [
+    "Ronin",
+    [
+     0,
+     2418,
+     2936
+    ]
+   ],
+   [
+    "the phone's own",
+    [
+     4113,
+     4417,
+     5381
+    ]
+   ]
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 39.0,
+  "crashed": false
+ },
+ {
+  "step": "first app page",
+  "found": [
+   "Ronin Settings (test)",
+   "Calendar",
+   "Camera",
+   "Chrome",
+   "Clock",
+   "Contacts",
+   "Drive",
+   "Files",
+   "Gmail",
+   "Google",
+   "Maps",
+   "Messages",
+   "Phone",
+   "Photos",
+   "Safety",
+   "Settings",
+   "TMoble",
+   "Voice Search",
+   "YouTube",
+   "YT Music",
+   "App page 1"
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 10.1,
+  "crashed": false
+ },
+ {
+  "step": "second app page",
+  "found": true,
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 5.8,
+  "crashed": false
+ },
+ {
+  "step": "turn the phone on an app page",
+  "found": "mCurrentRotation=ROTATION_90",
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 12.6,
+  "crashed": false
+ },
+ {
+  "step": "search: swipe up, type, Enter opens the first result",
+  "found": [
+   "Search apps",
+   "sett",
+   "com.android.settings/com.android.settings.Settings"
+  ],
+  "ok": true,
+  "front": "com.android.settings/com.android.settings.Settings",
+  "seconds": 24.7,
+  "crashed": false
+ },
+ {
+  "step": "back home, trays",
+  "found": [
+   [
+    "left",
+    true
+   ],
+   [
+    "right",
+    true
+   ]
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 14.1,
+  "crashed": false
+ },
+ {
+  "step": "dock: every button opens its app",
+  "found": [
+   [
+    "Open Phone",
+    "com.google.android.dialer/com.android.dialer.main.impl.MainActivity"
+   ],
+   [
+    "Open Messages",
+    "com.google.android.apps.messaging/com.google.android.apps.messaging.gaia.expresssignin.BugleExpressSignInActivity"
+   ],
+   [
+    "Open Browser",
+    "com.android.chrome/org.chromium.chrome.browser.firstrun.TabbedModeFirstRunActivity"
+   ],
+   [
+    "Open Camera",
+    "com.android.camera2/com.android.camera.CameraActivity"
+   ]
+  ],
+  "ok": true,
+  "front": "com.android.camera2/com.android.camera.CameraActivity",
+  "seconds": 35.9,
+  "crashed": false
+ },
+ {
+  "step": "recent apps",
+  "found": true,
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 6.7,
+  "crashed": false
+ },
+ {
+  "step": "hold an app",
+  "found": "Ronin Settings (test)",
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 16.0,
+  "crashed": false
+ },
+ {
+  "step": "hold an app and drop it where the dock was",
+  "found": [
+   "Calendar",
+   "com.android.settings/com.android.settings.spa.SpaActivity"
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 17.4,
+  "crashed": false
+ },
+ {
+  "step": "a widget for the home computer card",
+  "found": false,
+  "ok": false,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 23.9,
+  "crashed": false
+ },
+ {
+  "step": "last page: customize",
+  "found": true,
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 51.1,
+  "crashed": false
+ },
+ {
+  "step": "settings, top to bottom",
+  "found": [
+   61,
+   70,
+   65,
+   68,
+   68,
+   65
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.SettingsActivity",
+  "seconds": 31.4,
+  "crashed": false
+ },
+ {
+  "step": "turning switched on",
+  "found": "a tablet always turns, no switch",
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.SettingsActivity",
+  "seconds": 5.0,
+  "crashed": false
+ },
+ {
+  "step": "the Ronin keyboard types into Ronin's own search",
+  "found": [
+   "utMethodService: now enabled for user #0",
+   "nInputMethodService selected for user #0",
+   "keys seen: qwertyuiopasdfghjklzxcvbnm",
+   "set"
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 20.1,
+  "crashed": false
+ },
+ {
+  "step": "bigger text",
+  "found": [
+   "1.3",
+   "1.5",
+   "2.0"
+  ],
+  "ok": true,
+  "front": "?",
+  "seconds": 52.1,
+  "crashed": false
+ },
+ {
+  "step": "light and dark",
+  "found": true,
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 9.0,
+  "crashed": false
+ },
+ {
+  "step": "Android throws it out of memory and it comes back",
+  "found": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 13.2,
+  "crashed": false
+ },
+ {
+  "step": "smoothness and memory",
+  "found": [
+   [
+    "Ronin",
+    [
+     "Total frames rendered: 65",
+     "Janky frames: 65 (100.00%)",
+     "50th percentile: 101ms",
+     "90th percentile: 150ms",
+     "95th percentile: 150ms",
+     "99th percentile: 150ms"
+    ],
+    [
+     "TOTAL PSS:   119689"
+    ]
+   ],
+   [
+    "the phone's own",
+    [
+     "Total frames rendered: 76",
+     "Janky frames: 72 (94.74%)",
+     "50th percentile: 150ms",
+     "90th percentile: 200ms",
+     "95th percentile: 250ms",
+     "99th percentile: 350ms"
+    ],
+    [
+     "TOTAL PSS:    74421"
+    ]
+   ]
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 29.8,
+  "crashed": false
+ }
+]

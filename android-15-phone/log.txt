@@ -1,0 +1,67 @@
+crw-rw-rw- 1 root kvm 10, 232 Dec 25 14:20 /dev/kvm
+yes: standard output: Broken pipe
+image system-images;android-35;google_apis;x86_64
+yes: standard output: Broken pipe
+no device pixel_8, taking pixel_7
+  6/6 app delete checks passed
+  7/7 search name checks passed
+  9/9 favorite policy checks passed
+  35/35 viewport fit checks passed
+  18/18 bounded motion and transition checks passed
+  65/65 package promises checked
+  10/10 page snap checks passed
+  7/7 protection provider and truthful transport checks passed
+  5/5 shortcut slot allowlist/order/limit checks passed
+  8/8 modal tray selection checks passed
+  22/22 wallpaper checks passed
+  6/6 search cursor and Unicode deletion checks passed
+All 198 checks passed.
+build/Ronin-Home-1.15-local-test-copy.apk  58aaa439d2da5f36fa828178b2f2e8ddc578fc28717917fb4f77c92bf45cd9d7
+started after 43 s: Android 15, sdk_gphone64_x86_64, Physical size: 1080x2400, Physical density: 420
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 4234 ms
+{"step": "make it the Home app and go home", "found": ["Success", true], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 10.7, "crashed": false}
+{"step": "how fast it opens", "found": [["Ronin", [0, 0, 0]], ["the phone's own", [5479, 5942, 4777]]], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 37.5, "crashed": false}
+{"step": "first app page", "found": ["Ronin Settings (test)", "Calendar", "Camera", "Chrome", "Clock", "Contacts", "Drive", "Files", "Gmail", "Google", "Maps", "Messages", "Phone", "Photos", "Safety", "Settings", "TMoble", "Voice Search", "YouTube", "YT Music", "App page 1"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 7.9, "crashed": false}
+{"step": "second app page", "found": true, "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 5.6, "crashed": false}
+{"step": "turn the phone on an app page", "found": "mCurrentRotation=ROTATION_0", "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 13.5, "crashed": false}
+{"step": "search: swipe up, type, Enter opens the first result", "found": ["Search apps", "sett", "com.android.settings/com.android.settings.Settings"], "ok": true, "front": "com.android.settings/com.android.settings.Settings", "seconds": 32.4, "crashed": false}
+{"step": "back home, trays", "found": [["left", true], ["right", true]], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 14.4, "crashed": false}
+{"step": "dock: every button opens its app", "found": [["Open Phone", "com.google.android.dialer/com.android.dialer.main.impl.MainActivity"], ["Open Messages", "com.google.android.apps.messaging/com.google.android.apps.messaging.gaia.expresssignin.BugleExpressSignInActivity"], ["Open Browser", "com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity"], ["Open Camera", "com.android.camera2/com.android.camera.CameraActivity"]], "ok": true, "front": "com.android.camera2/com.android.camera.CameraActivity", "seconds": 38.2, "crashed": false}
+{"step": "recent apps", "found": true, "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 7.4, "crashed": false}
+{"step": "hold an app", "found": "Ronin Settings (test)", "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 15.6, "crashed": false}
+{"step": "hold an app and drop it where the dock was", "found": ["Calendar", "com.android.settings/com.android.settings.spa.SpaActivity"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 18.4, "crashed": false}
+{"step": "a widget for the home computer card", "found": false, "ok": false, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 23.5, "crashed": false}
+{"step": "last page: customize", "found": true, "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 52.1, "crashed": false}
+{"step": "settings, top to bottom", "found": [70, 75, 70, 70, 70], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.SettingsActivity", "seconds": 28.1, "crashed": false}
+{"step": "turning switched on", "found": true, "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 32.8, "crashed": false}
+{"step": "the Ronin keyboard types into Ronin's own search", "found": ["utMethodService: now enabled for user #0", "nInputMethodService selected for user #0", "keys seen: qwertyuiopasdfghjklzxcvbnm", "set"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 20.5, "crashed": false}
+{"step": "bigger text", "found": ["1.3", "1.5", "2.0"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.SettingsActivity", "seconds": 50.6, "crashed": false}
+{"step": "light and dark", "found": true, "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 9.1, "crashed": false}
+{"step": "Android throws it out of memory and it comes back", "found": "org.ronininc.home.test/org.ronininc.home.MainActivity", "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 13.0, "crashed": false}
+{"step": "smoothness and memory", "found": [["Ronin", ["Total frames rendered: 62", "Janky frames: 62 (100.00%)", "50th percentile: 121ms", "90th percentile: 150ms", "95th percentile: 150ms", "99th percentile: 200ms"], ["TOTAL PSS:    98814"]], ["the phone's own", ["Total frames rendered: 61", "Janky frames: 58 (95.08%)", "50th percentile: 150ms", "90th percentile: 250ms", "95th percentile: 350ms", "99th percentile: 400ms"], ["TOTAL PSS:    75256"]]], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 30.9, "crashed": false}
+not as it should be: ['a widget for the home computer card']
+3001:12-25 14:21:18.941   563   586 W StrictMode: No activity manager; failed to Dropbox violation.
+3002:12-25 14:21:18.941   563   586 W StrictMode: No activity manager; failed to Dropbox violation.
+3003:12-25 14:21:18.941   563   586 W StrictMode: No activity manager; failed to Dropbox violation.
+3004:12-25 14:21:18.941   563   586 W StrictMode: No activity manager; failed to Dropbox violation.
+3005:12-25 14:21:18.942   563   586 W StrictMode: No activity manager; failed to Dropbox violation.
+3006:12-25 14:21:18.942   563   586 W StrictMode: No activity manager; failed to Dropbox violation.
+3007:12-25 14:21:18.942   563   586 W StrictMode: No activity manager; failed to Dropbox violation.
+20108:12-25 14:21:44.755  1451  1765 D StrictMode: StrictMode policy violation: android.os.strictmode.DiskReadViolation
+20109:12-25 14:21:44.755  1451  1765 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1683)
+20110:12-25 14:21:44.755  1451  1765 D StrictMode: 	at android.app.SharedPreferencesImpl.awaitLoadedLocked(SharedPreferencesImpl.java:283)
+20111:12-25 14:21:44.755  1451  1765 D StrictMode: 	at android.app.SharedPreferencesImpl.getBoolean(SharedPreferencesImpl.java:352)
+20112:12-25 14:21:44.755  1451  1765 D StrictMode: 	at com.google.android.apps.gsa.shared.util.q.a.j(PG:7)
+20113:12-25 14:21:44.755  1451  1765 D StrictMode: 	at com.google.android.apps.gsa.shared.util.q.a.i(PG:19)
+20114:12-25 14:21:44.755  1451  1765 D StrictMode: 	at com.google.android.apps.gsa.staticplugins.opa.ambient.i.f.a.b(PG:3)
+20115:12-25 14:21:44.755  1451  1765 D StrictMode: 	at com.google.android.apps.gsa.staticplugins.opa.j.a.t.a(PG:47)
+20116:12-25 14:21:44.755  1451  1765 D StrictMode: 	at com.google.apps.tiktok.tracing.fe.a(PG:13)
+20117:12-25 14:21:44.755  1451  1765 D StrictMode: 	at com.google.common.util.concurrent.ds.a(PG:3)
+20118:12-25 14:21:44.755  1451  1765 D StrictMode: 	at com.google.common.util.concurrent.cu.run(PG:21)
+20119:12-25 14:21:44.755  1451  1765 D StrictMode: 	at com.google.common.util.concurrent.du.run(PG:5)
+20120:12-25 14:21:44.755  1451  1765 D StrictMode: 	at com.google.common.util.concurrent.dl.run(PG:76)
+grep: write error: Broken pipe

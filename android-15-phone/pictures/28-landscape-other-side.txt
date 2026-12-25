@@ -1,0 +1,34 @@
+[53, 148, 439, 516] LinearLayout tap hold |  | Ronin Settings (test)
+[61, 366, 431, 445] TextView | Ronin Settings (test) | 
+[439, 148, 826, 516] LinearLayout tap hold |  | Calendar
+[447, 366, 818, 445] TextView | Calendar | 
+[826, 148, 1213, 516] LinearLayout tap hold |  | Camera
+[834, 366, 1205, 445] TextView | Camera | 
+[1213, 148, 1600, 516] LinearLayout tap hold |  | Chrome
+[1221, 366, 1592, 445] TextView | Chrome | 
+[1600, 148, 1987, 516] LinearLayout tap hold |  | Clock
+[1608, 366, 1979, 445] TextView | Clock | 
+[53, 516, 439, 885] LinearLayout tap hold |  | Contacts
+[61, 734, 431, 813] TextView | Contacts | 
+[439, 516, 826, 885] LinearLayout tap hold |  | Drive
+[447, 734, 818, 813] TextView | Drive | 
+[826, 516, 1213, 885] LinearLayout tap hold |  | Files
+[834, 734, 1205, 813] TextView | Files | 
+[1213, 516, 1600, 885] LinearLayout tap hold |  | Gmail
+[1221, 734, 1592, 813] TextView | Gmail | 
+[1600, 516, 1987, 885] LinearLayout tap hold |  | Google
+[1608, 734, 1979, 813] TextView | Google | 
+[894, 901, 957, 985] FrameLayout tap |  | Favorites home page
+[957, 901, 1020, 985] FrameLayout tap |  | App page 1
+[1020, 901, 1083, 985] FrameLayout tap |  | App page 2
+[1083, 901, 1146, 985] FrameLayout tap |  | Customize page
+[2053, 127, 2206, 324] LinearLayout tap |  | Open Phone
+[2053, 241, 2206, 277] TextView | Phone | 
+[2053, 340, 2206, 537] LinearLayout tap |  | Open Messages
+[2053, 454, 2206, 490] TextView | Messages | 
+[2053, 553, 2206, 750] LinearLayout tap |  | Open Browser
+[2053, 667, 2206, 703] TextView | Browser | 
+[2053, 766, 2206, 964] LinearLayout tap |  | Open Camera
+[2053, 881, 2206, 917] TextView | Camera | 
+[8, 428, 82, 651] TextView tap | › | Unfold left app shortcuts
+[1959, 428, 2033, 651] TextView tap | ‹ | Unfold right app shortcuts

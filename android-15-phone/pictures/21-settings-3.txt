@@ -1,0 +1,43 @@
+[53, 168, 1027, 279] TextView | SIDE SHORTCUTS | 
+[53, 279, 1027, 458] LinearLayout tap |  | Left tray. Choose up to four apps
+[98, 311, 968, 368] TextView | Left tray | 
+[98, 368, 968, 426] TextView | Choose up to four apps | 
+[968, 322, 988, 414] TextView | › | 
+[53, 461, 1027, 640] LinearLayout tap |  | Right tray. Choose up to four apps
+[98, 493, 968, 550] TextView | Right tray | 
+[98, 550, 968, 608] TextView | Choose up to four apps | 
+[968, 504, 988, 596] TextView | › | 
+[53, 643, 1027, 822] LinearLayout tap |  | Hide pinned icons. Pinned apps also shown on Home
+[98, 675, 968, 732] TextView | Hide pinned icons | 
+[98, 732, 968, 790] TextView | Pinned apps also shown on Home | 
+[968, 686, 988, 778] TextView | › | 
+[53, 822, 1027, 954] TextView | TOUCH & HAPTICS | 
+[53, 954, 1027, 1133] LinearLayout tap |  | Motion effects. On · responsive glass and transitions
+[98, 986, 968, 1043] TextView | Motion effects | 
+[98, 1043, 968, 1101] TextView | On · responsive glass and transitions | 
+[968, 997, 988, 1089] TextView | › | 
+[53, 1136, 1027, 1315] LinearLayout tap |  | Touch feedback. On · short vibration
+[98, 1168, 968, 1225] TextView | Touch feedback | 
+[98, 1225, 968, 1283] TextView | On · short vibration | 
+[968, 1179, 988, 1271] TextView | › | 
+[53, 1318, 1027, 1497] LinearLayout tap |  | Test vibration. Feel a short touch pulse
+[98, 1350, 968, 1407] TextView | Test vibration | 
+[98, 1407, 968, 1465] TextView | Feel a short touch pulse | 
+[968, 1361, 988, 1453] TextView | › | 
+[53, 1500, 1027, 1679] LinearLayout tap |  | System vibration settings. Adjust Android touch vibration intensity
+[98, 1532, 968, 1589] TextView | System vibration settings | 
+[98, 1589, 968, 1647] TextView | Adjust Android touch vibration intensity | 
+[968, 1543, 988, 1635] TextView | › | 
+[53, 1679, 1027, 1811] TextView | KEYBOARD | 
+[53, 1811, 1027, 1990] LinearLayout tap |  | Enable Ronin Keyboard. Open Android’s keyboard settings
+[98, 1843, 968, 1900] TextView | Enable Ronin Keyboard | 
+[98, 1900, 968, 1958] TextView | Open Android’s keyboard settings | 
+[968, 1854, 988, 1946] TextView | › | 
+[53, 1993, 1027, 2172] LinearLayout tap |  | Choose keyboard. Select Ronin Keyboard as your system input method
+[98, 2025, 968, 2082] TextView | Choose keyboard | 
+[98, 2082, 968, 2140] TextView | Select Ronin Keyboard as your system input method | 
+[968, 2036, 988, 2128] TextView | › | 
+[53, 2175, 1027, 2305] LinearLayout tap |  | Choose a GIF. Select an image from Android’s file picker
+[98, 2207, 968, 2264] TextView | Choose a GIF | 
+[98, 2264, 968, 2305] TextView | Select an image from Android’s file picker | 
+[968, 2218, 988, 2305] TextView | › | 

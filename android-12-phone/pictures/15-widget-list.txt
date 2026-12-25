@@ -1,0 +1,13 @@
+[133, 379, 947, 450] TextView | Choose widget | 
+[70, 471, 1010, 597] TextView | Analog clock | 
+[70, 597, 1010, 723] TextView | At a Glance | 
+[70, 723, 1010, 849] TextView | Calendar month view | 
+[70, 849, 1010, 975] TextView | Calendar schedule | 
+[70, 975, 1010, 1101] TextView | Chrome bookmarks | 
+[70, 1101, 1010, 1227] TextView | Chrome search | 
+[70, 1227, 1010, 1353] TextView | Conversation | 
+[70, 1353, 1010, 1479] TextView | Digital clock | 
+[70, 1479, 1010, 1605] TextView | Drive | 
+[70, 1605, 1010, 1731] TextView | Gmail | 
+[70, 1731, 1010, 1857] TextView | Search | 
+[70, 1857, 1010, 1983] TextView | YouTube Music | 

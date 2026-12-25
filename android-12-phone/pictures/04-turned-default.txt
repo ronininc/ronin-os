@@ -1,0 +1,15 @@
+[53, 137, 1027, 1963] FrameLayout tap hold |  | 
+[400, 987, 679, 1113] TextView tap hold | Tap to customize | 
+[445, 1979, 508, 2063] FrameLayout tap |  | Favorites home page
+[508, 1979, 571, 2063] FrameLayout tap |  | App page 1
+[571, 1979, 634, 2063] FrameLayout tap |  | Customize page
+[66, 2076, 291, 2229] LinearLayout tap |  | Open Phone
+[66, 2168, 291, 2204] TextView | Phone | 
+[307, 2076, 532, 2229] LinearLayout tap |  | Open Messages
+[307, 2168, 532, 2204] TextView | Messages | 
+[548, 2076, 773, 2229] LinearLayout tap |  | Open Browser
+[548, 2168, 773, 2204] TextView | Browser | 
+[789, 2076, 1014, 2229] LinearLayout tap |  | Open Camera
+[789, 2168, 1014, 2204] TextView | Camera | 
+[8, 1088, 82, 1311] TextView tap | › | Unfold left app shortcuts
+[998, 1088, 1072, 1311] TextView tap | ‹ | Unfold right app shortcuts

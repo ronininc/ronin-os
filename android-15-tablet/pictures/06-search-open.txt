@@ -1,0 +1,3 @@
+[34, 72, 122, 172] TextView tap | ‹ | Back to Home
+[122, 72, 2526, 172] TextView | Search | 
+[34, 172, 2526, 278] EditText tap hold focus | Search apps | Search installed apps

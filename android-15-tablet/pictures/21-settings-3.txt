@@ -1,0 +1,39 @@
+[40, 72, 2520, 79] LinearLayout tap |  | Android wallpaper. Use Android’s system wallpaper picker
+[40, 81, 2520, 216] LinearLayout tap |  | App arrangement. Reset only the Ronin app layout
+[74, 105, 2474, 148] TextView | App arrangement | 
+[74, 148, 2474, 192] TextView | Reset only the Ronin app layout | 
+[2474, 113, 2490, 183] TextView | › | 
+[40, 216, 2520, 317] TextView | SIDE SHORTCUTS | 
+[40, 317, 2520, 452] LinearLayout tap |  | Left tray. Choose up to four apps
+[74, 341, 2474, 384] TextView | Left tray | 
+[74, 384, 2474, 428] TextView | Choose up to four apps | 
+[2474, 349, 2490, 419] TextView | › | 
+[40, 454, 2520, 589] LinearLayout tap |  | Right tray. Choose up to four apps
+[74, 478, 2474, 521] TextView | Right tray | 
+[74, 521, 2474, 565] TextView | Choose up to four apps | 
+[2474, 486, 2490, 556] TextView | › | 
+[40, 591, 2520, 726] LinearLayout tap |  | Hide pinned icons. Pinned apps also shown on Home
+[74, 615, 2474, 658] TextView | Hide pinned icons | 
+[74, 658, 2474, 702] TextView | Pinned apps also shown on Home | 
+[2474, 623, 2490, 693] TextView | › | 
+[40, 726, 2520, 827] TextView | TOUCH & HAPTICS | 
+[40, 827, 2520, 962] LinearLayout tap |  | Motion effects. On · responsive glass and transitions
+[74, 851, 2474, 894] TextView | Motion effects | 
+[74, 894, 2474, 938] TextView | On · responsive glass and transitions | 
+[2474, 859, 2490, 929] TextView | › | 
+[40, 964, 2520, 1099] LinearLayout tap |  | Touch feedback. On · short vibration
+[74, 988, 2474, 1031] TextView | Touch feedback | 
+[74, 1031, 2474, 1075] TextView | On · short vibration | 
+[2474, 996, 2490, 1066] TextView | › | 
+[40, 1101, 2520, 1236] LinearLayout tap |  | Test vibration. Feel a short touch pulse
+[74, 1125, 2474, 1168] TextView | Test vibration | 
+[74, 1168, 2474, 1212] TextView | Feel a short touch pulse | 
+[2474, 1133, 2490, 1203] TextView | › | 
+[40, 1238, 2520, 1373] LinearLayout tap |  | System vibration settings. Adjust Android touch vibration intensity
+[74, 1262, 2474, 1305] TextView | System vibration settings | 
+[74, 1305, 2474, 1349] TextView | Adjust Android touch vibration intensity | 
+[2474, 1270, 2490, 1340] TextView | › | 
+[40, 1373, 2520, 1474] TextView | KEYBOARD | 
+[40, 1474, 2520, 1512] LinearLayout tap |  | Enable Ronin Keyboard. Open Android’s keyboard settings
+[74, 1498, 2474, 1512] TextView | Enable Ronin Keyboard | 
+[2474, 1506, 2490, 1512] TextView | › | 

@@ -1,0 +1,39 @@
+[40, 72, 2520, 81] LinearLayout tap |  | All Android settings. Open the real device settings
+[40, 83, 2520, 218] LinearLayout tap |  | Device security. Android lock screen and device protection
+[74, 107, 2474, 150] TextView | Device security | 
+[74, 150, 2474, 194] TextView | Android lock screen and device protection | 
+[2474, 115, 2490, 185] TextView | › | 
+[40, 220, 2520, 355] LinearLayout tap |  | Network & VPN. Android VPN and always-on options
+[74, 244, 2474, 287] TextView | Network & VPN | 
+[74, 287, 2474, 331] TextView | Android VPN and always-on options | 
+[2474, 252, 2490, 322] TextView | › | 
+[40, 357, 2520, 492] LinearLayout tap |  | Private DNS. Open Android network settings
+[74, 381, 2474, 424] TextView | Private DNS | 
+[74, 424, 2474, 468] TextView | Open Android network settings | 
+[2474, 389, 2490, 459] TextView | › | 
+[40, 494, 2520, 629] LinearLayout tap |  | System updates. Android security and platform updates
+[74, 518, 2474, 561] TextView | System updates | 
+[74, 561, 2474, 605] TextView | Android security and platform updates | 
+[2474, 526, 2490, 596] TextView | › | 
+[40, 629, 2520, 730] TextView | PROTECTION PROVIDER | 
+[40, 730, 2520, 865] LinearLayout tap |  | Protection app. Choose your installed protection app
+[74, 754, 2474, 797] TextView | Protection app | 
+[74, 797, 2474, 841] TextView | Choose your installed protection app | 
+[2474, 762, 2490, 832] TextView | › | 
+[40, 867, 2520, 1002] LinearLayout tap |  | Open protection app. Open your selected installed app
+[74, 891, 2474, 934] TextView | Open protection app | 
+[74, 934, 2474, 978] TextView | Open your selected installed app | 
+[2474, 899, 2490, 969] TextView | › | 
+[40, 1004, 2520, 1139] LinearLayout tap |  | Android VPN status. No VPN reported on active network
+[74, 1028, 2474, 1071] TextView | Android VPN status | 
+[74, 1071, 2474, 1115] TextView | No VPN reported on active network | 
+[2474, 1036, 2490, 1106] TextView | › | 
+[40, 1141, 2520, 1276] LinearLayout tap |  | Protection evidence. PQC and firewall coverage not independently verified
+[74, 1165, 2474, 1208] TextView | Protection evidence | 
+[74, 1208, 2474, 1252] TextView | PQC and firewall coverage not independently verified | 
+[2474, 1173, 2490, 1243] TextView | › | 
+[40, 1276, 2520, 1377] TextView | ABOUT | 
+[40, 1377, 2520, 1512] LinearLayout tap |  | Ronin Home. 1.15 · native Android launcher
+[74, 1401, 2474, 1444] TextView | Ronin Home | 
+[74, 1444, 2474, 1488] TextView | 1.15 · native Android launcher | 
+[2474, 1409, 2490, 1479] TextView | › | 
