@@ -15,17 +15,17 @@ final class WallpaperPolicy {
    double sum=0;for(int i=0;i<3;i++){double c=(color>>(16-8*i)&255)/255.0;sum+=new double[]{.2126,.7152,.0722}[i]*(c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4));}
    return (float)sum;
  }
- /** A picture is as pale as its brightest fifth: names also stand in front of a light sky over dark mountains. */
+ /** A picture is as pale as its brightest tenth: the first names also stand in front of a strip of light sky over dark mountains. */
  static float brightness(int[] picture){
    if(picture.length==0)return 0;float[] all=new float[picture.length];for(int i=0;i<all.length;i++)all[i]=brightness(picture[i]);
-   java.util.Arrays.sort(all);return all[Math.min(all.length-1,all.length*4/5)];
+   java.util.Arrays.sort(all);return all[Math.min(all.length-1,all.length*9/10)];
  }
  /** The same for a list of colors and how much of the picture each one covers. */
  static float brightness(int[] colors,int[] shares){
    long all=0;for(int share:shares)all+=share;if(all<=0)return 0;
    Integer[] order=new Integer[colors.length];for(int i=0;i<order.length;i++)order[i]=i;
    java.util.Arrays.sort(order,(a,b)->Float.compare(brightness(colors[b]),brightness(colors[a])));
-   long seen=0;for(int i:order)if((seen+=shares[i])*5>=all)return brightness(colors[i]);
+   long seen=0;for(int i:order)if((seen+=shares[i])*10>=all)return brightness(colors[i]);
    return 0;
  }
  /** The black between a pale wallpaper and the white names on it. None on a dark one, never more than half. */
