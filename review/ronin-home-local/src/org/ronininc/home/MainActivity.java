@@ -104,9 +104,10 @@ public final class MainActivity extends Activity {
  private TextView button(String s,Runnable r){TextView t=text(s,15,SILVER);t.setTypeface(Typeface.create("sans-serif-medium",0));t.setPadding(dp(14),0,dp(14),0);t.setMinHeight(dp(48));t.setBackground(satin());t.setElevation(dp(2));MotionFX.press(t,false);t.setOnClickListener(v->{Haptics.tap(v,false);r.run();});return t;}
  private LinearLayout vertical(){LinearLayout l=new LinearLayout(this);l.setOrientation(1);return l;}
  private LinearLayout horizontal(){LinearLayout l=new LinearLayout(this);l.setGravity(Gravity.CENTER_VERTICAL);return l;}
+ private View shade;
  private void base(boolean dark){
    root=vertical();root.setPadding(dp(17),dp(20),dp(17),dp(14));root.setBackgroundColor(dark?0xff080808:0x00000000);
-   root.setOnApplyWindowInsetsListener((v,in)->{android.graphics.Insets i=in.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout()|(searching?WindowInsets.Type.ime():0));v.setPadding(dp(17)+i.left,dp(12)+i.top,dp(17)+i.right,dp(12)+i.bottom);atEdges(edges(in));return in;});
+   root.setOnApplyWindowInsetsListener((v,in)->{android.graphics.Insets i=in.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout()|(searching?WindowInsets.Type.ime():0));v.setPadding(dp(17)+i.left,dp(12)+i.top,dp(17)+i.right,dp(12)+i.bottom);atEdges(edges(in));if(shade!=null)shade.setLayoutParams(new FrameLayout.LayoutParams(-1,2*in.getInsetsIgnoringVisibility(WindowInsets.Type.statusBars()).top+dp(40),Gravity.TOP));return in;});
    long photoStamp=WallpaperStore.stamp(this);if(photoStamp!=wallpaperStamp){wallpaperStamp=photoStamp;homeWallpaper=WallpaperStore.read(this);}
    dragging=false;dragUi.clear();ui.removeCallbacks(flip);
    outer=new FrameLayout(this);
@@ -114,6 +115,8 @@ public final class MainActivity extends Activity {
      ImageView photo=new ImageView(this);photo.setImageBitmap(homeWallpaper);photo.setScaleType(ImageView.ScaleType.CENTER_CROP);
      photo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);outer.addView(photo,new FrameLayout.LayoutParams(-1,-1));
    }
+   // Android's clock is white here. On a pale wallpaper it needs a darker ground than the names do.
+   shade=null;if(!dark){shade=new View(this);shade.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,new int[]{0x99000000,0x66000000,0x00000000}));shade.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);outer.addView(shade,new FrameLayout.LayoutParams(-1,dp(88),Gravity.TOP));}
    outer.addView(root,new FrameLayout.LayoutParams(-1,-1));tray=null;leftHandle=null;rightHandle=null;previousFocus=null;trayControls.clear();setContentView(outer);root.requestApplyInsets();
  }
  private void home(boolean move,int direction){
@@ -140,7 +143,8 @@ public final class MainActivity extends Activity {
    ArrayList<View> deck=new ArrayList<>();ArrayList<Runnable> later=new ArrayList<>();
    deck.add(favoritesPage());
    for(int pg=0;pg<=pages;pg++){
-     LinearLayout screen=vertical();screen.setPadding(dp(3),dp(16),dp(3),dp(6));
+     // As far in as the side handles reach, so no name ends under one.
+     LinearLayout screen=vertical();screen.setPadding(dp(11),dp(16),dp(11),dp(6));
      if(pg==pages){
        FrameLayout blank=new FrameLayout(this);TextView hint=text("Tap to customize",14,SILVER);hint.setShadowLayer(dp(4),0,1,Color.BLACK);
        FrameLayout.LayoutParams hp=new FrameLayout.LayoutParams(-2,dp(48),Gravity.CENTER);blank.addView(hint,hp);
@@ -251,7 +255,7 @@ public final class MainActivity extends Activity {
    return screen;
  }
  private View favoriteTile(ResolveInfo a){
-   LinearLayout card=vertical();card.setGravity(Gravity.CENTER);card.setPadding(dp(12),dp(10),dp(12),dp(8));
+   LinearLayout card=new FavoriteCard(this);
    card.setBackground(favoriteSurface(false));card.setElevation(dp(3));card.setFocusable(true);card.setClickable(true);MotionFX.press(card,false);
    card.setOnFocusChangeListener((v,f)->v.setBackground(favoriteSurface(f)));
    FrameLayout iconFrame=new FrameLayout(this);

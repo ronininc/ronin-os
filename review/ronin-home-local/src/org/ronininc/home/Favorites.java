@@ -1,6 +1,7 @@
 package org.ronininc.home;
 import android.app.*;
 import android.content.*;
+import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.widget.Toast;
 import java.util.*;
@@ -14,13 +15,32 @@ final class Favorites {
   if(custom!=null)return FavoritePolicy.selected(Arrays.asList(custom.split("\n")),installed);
   // Stable starter order, followed by launch counts recorded only inside Ronin.
   ArrayList<String> preferred=new ArrayList<>();
-  for(String name:List.of("Phone","Messages","Camera","Chrome","Photos","Ronin Settings"))
-   for(ResolveInfo a:all)if(AppLooks.label(c,a).equalsIgnoreCase(name)){preferred.add(ShortcutSlots.id(a));break;}
+  preferred.addAll(starters(c,all));
   preferred.addAll(installed);
   HashMap<String,Integer> counts=new HashMap<>();
   for(String id:installed)counts.put(id,p.getInt("count:"+id,0));
   return FavoritePolicy.ranked(preferred,counts);
  }
+ /** What this phone calls, writes, takes pictures, browses and keeps photos with, whatever those apps are called in its language. */
+ private static List<String> starters(Context c,List<ResolveInfo> all){
+  String[] names={"Phone","Messages","Camera","Chrome","Photos"};ArrayList<String> found=new ArrayList<>();
+  for(int i=0;i<names.length;i++){String id=null;try{id=of(starter(c,i),all);}catch(RuntimeException unknown){/* the name decides */}
+   if(id==null)for(ResolveInfo a:all)if(AppLooks.label(c,a).equalsIgnoreCase(names[i])){id=ShortcutSlots.id(a);break;}
+   if(id!=null)found.add(id);}
+  for(ResolveInfo a:all)if(a.activityInfo.packageName.equals(c.getPackageName())&&a.activityInfo.name.equals(SettingsActivity.class.getName()))found.add(ShortcutSlots.id(a));
+  return found;
+ }
+ /** The packages for one job, the owner's own choice first. */
+ private static List<String> starter(Context c,int job){
+  ArrayList<String> packages=new ArrayList<>();PackageManager pm=c.getPackageManager();
+  if(job==0){android.telecom.TelecomManager t=c.getSystemService(android.telecom.TelecomManager.class);if(t!=null)packages.add(t.getDefaultDialerPackage());}
+  if(job==1)packages.add(android.provider.Telephony.Sms.getDefaultSmsPackage(c));
+  Intent i=job==0?new Intent(Intent.ACTION_DIAL):job==2?new Intent(android.provider.MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA):new Intent(Intent.ACTION_MAIN).addCategory(job==1?Intent.CATEGORY_APP_MESSAGING:job==3?Intent.CATEGORY_APP_BROWSER:Intent.CATEGORY_APP_GALLERY);
+  ResolveInfo chosen=pm.resolveActivity(i,0);if(chosen!=null)packages.add(chosen.activityInfo.packageName);
+  for(ResolveInfo r:pm.queryIntentActivities(i,0))if((r.activityInfo.applicationInfo.flags&android.content.pm.ApplicationInfo.FLAG_SYSTEM)!=0)packages.add(r.activityInfo.packageName);
+  return packages;
+ }
+ private static String of(List<String> packages,List<ResolveInfo> all){for(String p:packages)for(ResolveInfo a:all)if(a.activityInfo.packageName.equals(p))return ShortcutSlots.id(a);return null;}
  static void record(Context c,String id){
   android.content.SharedPreferences p=c.getSharedPreferences(PREF,0);
   // Manual mode does not collect launch counts. No Android usage access or network.

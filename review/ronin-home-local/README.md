@@ -61,6 +61,7 @@ Introduces shared native glass-style presentation and press/release depth for ap
 - **Pale wallpapers.** White names were hard to read over a bright sky. Ronin now darkens a pale wallpaper a little, and leaves a dark one alone. Settings has a switch for it.
 - Search finds names with accents when you type without them. A list inside a widget scrolls instead of opening search. The side handles move along when the phone is turned over, away from the camera and Android's buttons.
 - A keyboard or game controller brings its page along, a page never stops halfway, and the pale box around lists is gone.
+- The first favorites are the apps this phone really calls, writes, takes pictures and browses with, in any language. On a low screen a favorite shows its icon beside the name, so it stays large. The clock keeps a dark ground on a pale wallpaper. No name ends under a side handle any more, at any text size.
 - When Android has been told no twice, it stops asking who the Home app is. Ronin then opens Android's own list of Home apps instead of doing nothing.
 - Faster with many apps: names and icons are read once and again only after an app was updated, icons load beside the screen instead of before it, and an update in the background no longer redraws Home when nothing you see has changed.
 - Large text in Android's settings no longer cuts off app names.
