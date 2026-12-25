@@ -22,7 +22,9 @@ import android.widget.TextView;
 public final class RoninInputMethodService extends InputMethodService {
  private LinearLayout pad;
  private boolean caps,capsLock,more;private long shiftAt;
- private boolean digits,silver,numberField,phoneField,emoji,mediaAllowed;
+ private boolean digits,silver,numberField,phoneField,emoji,mediaAllowed;private int field=-1;
+ /** A phone on its side is low: smaller keys there, so the text being written stays in view. */
+ private boolean low(){return getResources().getConfiguration().screenHeightDp<480;}
  private int dp(float n){return Math.round(n*getResources().getDisplayMetrics().density);}
  @Override public View onCreateInputView(){
    pad=new LinearLayout(this);pad.setOrientation(LinearLayout.VERTICAL);pad.setPadding(dp(4),dp(6),dp(4),dp(7));
@@ -35,7 +37,9 @@ public final class RoninInputMethodService extends InputMethodService {
    super.onStartInputView(editor,restarting);
    int type=editor==null?0:editor.inputType&InputType.TYPE_MASK_CLASS;
    numberField=type==InputType.TYPE_CLASS_NUMBER;phoneField=type==InputType.TYPE_CLASS_PHONE;
-   digits=numberField||phoneField||type==InputType.TYPE_CLASS_DATETIME;caps=false;capsLock=false;more=false;emoji=false;
+   // Some apps start the same field again after every letter. The owner's symbols, capitals and emoji stay up then.
+   int now=editor==null?0:editor.inputType;if(!restarting||now!=field){digits=numberField||phoneField||type==InputType.TYPE_CLASS_DATETIME;caps=false;capsLock=false;more=false;emoji=false;}
+   field=now;
    int variation=editor==null?0:editor.inputType&InputType.TYPE_MASK_VARIATION;
    mediaAllowed=type==InputType.TYPE_CLASS_TEXT&&variation!=InputType.TYPE_TEXT_VARIATION_PASSWORD&&variation!=InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD&&variation!=InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD;
    render();
@@ -72,7 +76,7 @@ public final class RoninInputMethodService extends InputMethodService {
  private void renderEmoji(){
    LinearLayout bar=row();key(bar,"ABC","Letters",1,()->{emoji=false;render();},false);key(bar,"Pick GIF","Choose GIF file",1.5f,()->{android.content.Intent i=new android.content.Intent(this,GifPickerActivity.class);i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);try{startActivity(i);}catch(android.content.ActivityNotFoundException e){notice("File picker unavailable");}},false);key(bar,"Insert GIF","Insert selected GIF",1.5f,this::insertGif,false);
    String[] symbols={"😀","😁","😂","🤣","😍","🥰","😉","😎","🤔","🙄","😭","😮","😱","😴","❤️","🔥","💯","✨","🎉","🚀","💀","👀","🐶","🐱","👍","👏","🙏","💪","🤝","👋","✅","⭐","💎","🎂","🍕","☕","🍔","🥑","⚽","🏆","🚗","🌎","🌙","☀️","🌈","🌊","🎵","📷","💻","📱","🕶️","💡","🗝️","🔒","🛡️","🇺🇸","🇨🇴","🇲🇽"};
-   android.widget.ScrollView list=new android.widget.ScrollView(this);LinearLayout grid=new LinearLayout(this);grid.setOrientation(LinearLayout.VERTICAL);list.addView(grid);pad.addView(list,new LinearLayout.LayoutParams(-1,dp(192)));
+   android.widget.ScrollView list=new android.widget.ScrollView(this);LinearLayout grid=new LinearLayout(this);grid.setOrientation(LinearLayout.VERTICAL);list.addView(grid);pad.addView(list,new LinearLayout.LayoutParams(-1,dp(low()?94:192)));
    for(int n=0;n<symbols.length;n+=7){LinearLayout r=new LinearLayout(this);grid.addView(r,new LinearLayout.LayoutParams(-1,dp(47)));for(int j=n;j<Math.min(n+7,symbols.length);j++){String symbol=symbols[j];android.widget.FrameLayout tile=new android.widget.FrameLayout(this);r.addView(tile,new LinearLayout.LayoutParams(0,-1,1));
        String code=Integer.toHexString(symbol.codePointAt(0));
        android.widget.ImageView image=new android.widget.ImageView(this);boolean loaded=false;
@@ -91,7 +95,7 @@ public final class RoninInputMethodService extends InputMethodService {
    boolean supported=false;if(editor!=null&&editor.contentMimeTypes!=null)for(String type:editor.contentMimeTypes)if(android.content.ClipDescription.compareMimeTypes("image/gif",type)){supported=true;break;}
    if(!supported){notice("This app does not accept GIF insertion");return;}
    InputConnection c=getCurrentInputConnection();if(c==null){notice("No active editor");return;}
-   android.net.Uri uri=android.net.Uri.parse("content://org.ronininc.home.gif/"+token);
+   android.net.Uri uri=GifProvider.uri(this,token);
    if(!"image/gif".equals(getContentResolver().getType(uri))){notice("Choose a GIF again");return;}
    android.view.inputmethod.InputContentInfo info=new android.view.inputmethod.InputContentInfo(uri,new android.content.ClipDescription("Ronin GIF",new String[]{"image/gif"}),null);
    try{if(!c.commitContent(info,InputConnection.INPUT_CONTENT_GRANT_READ_URI_PERMISSION,null))notice("This editor rejected the GIF");}catch(SecurityException e){notice("Android refused the GIF grant");}
@@ -111,7 +115,7 @@ public final class RoninInputMethodService extends InputMethodService {
    GradientDrawable dark=org.ronininc.home.MotionFX.glass(this,9,false),light=org.ronininc.home.MotionFX.glass(this,9,true);
    d.addState(states[0],silver?dark:light);d.addState(states[1],silver?dark:light);d.addState(states[2],surface(silver?0xfff1f1f1:0xff303030,silver?0xffbfbfbf:0xff111111,0xff969696,8));d.addState(states[3],silver?light:dark);
    key.setBackground(d);int fg=silver?0xff080808:0xffe7e7e7,inv=silver?0xffe7e7e7:0xff080808;key.setTextColor(new ColorStateList(states,new int[]{inv,inv,fg,fg}));
-   LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,dp(52),weight);p.setMargins(dp(2),dp(3),dp(2),dp(3));row.addView(key,p);
+   LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,dp(low()?37:52),weight);p.setMargins(dp(2),dp(low()?2:3),dp(2),dp(low()?2:3));row.addView(key,p);
    key.setElevation(dp(2));org.ronininc.home.MotionFX.press(key,true);key.setOnClickListener(v->{org.ronininc.home.Haptics.tap(v,true);action.run();});
    if(description.equals("Backspace"))key.setOnLongClickListener(v->{ // held: keep deleting until let go
      Runnable again=new Runnable(){public void run(){if(!key.isPressed()||!key.isAttachedToWindow())return;action.run();key.postDelayed(this,50);}};again.run();return true;});

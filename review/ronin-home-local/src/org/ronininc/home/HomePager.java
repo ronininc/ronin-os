@@ -38,6 +38,10 @@ final class HomePager extends ViewGroup {
    if(changed&&!dragging)scrollTo(selected*w,0);updatePresentation();
  }
  int currentPage(){return selected;}
+ /** A keyboard or controller that moves on to an app on another page brings that page along. */
+ @Override public void requestChildFocus(View child,View focused){
+   super.requestChildFocus(child,focused);int i=indexOfChild(child);if(i>=0&&i!=selected&&getWidth()>0&&!isInTouchMode())page(i,true);
+ }
  void page(int next,boolean animate){
    selected=clamp(next);listener.accept(selected);int target=selected*getWidth();
    if(animation!=null)animation.cancel();
@@ -60,7 +64,7 @@ final class HomePager extends ViewGroup {
    if(velocity!=null)velocity.addMovement(e);
    boolean handled=super.dispatchTouchEvent(e);
    if(a==MotionEvent.ACTION_UP||a==MotionEvent.ACTION_CANCEL){
-     if(!dragging&&startScroll!=selected*getWidth()&&!vertical)page(selected,true);
+     if(!dragging&&startScroll!=selected*getWidth())page(selected,true);
      if(velocity!=null){velocity.recycle();velocity=null;}
    }
    return handled;

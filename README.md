@@ -4,11 +4,13 @@
 
 Ronin Home is an open-source native Android launcher and keyboard that puts the apps and information you choose at the center of your phone. Its silver-and-black glass-inspired interface combines horizontal app pages, a fixed quick-access dock, customizable shortcuts and a first-page Mission Command dashboard. The launcher operates locally, without requiring an AI account or cloud connection.
 
+<!-- on offer -->
 ## Download Ronin Home 1.14
 
 [**↓ Download the signed Android APK**](https://github.com/ronininc/ronin-os/raw/refs/heads/main/downloads/Ronin-Home.apk)
 
 Android 12 or newer (API 31+) · Package `org.ronininc.home` · Version code 15 · [SHA-256 checksum](downloads/Ronin-Home.apk.sha256) · [Download details](downloads/README.md) · [Apache License 2.0](LICENSE)
+<!-- end -->
 
 ## In action
 
@@ -33,7 +35,7 @@ Third-party app icons in screenshots are supplied by installed Android apps, not
 
 ### Navigation and quick access
 - Horizontally swipeable app pages that track finger movement and settle using distance-based transitions. The pill indicator tracks the selected page.
-- Long-press and drag app icons to reorder them; a final customization page provides access to settings.
+- Long-press and drag app icons to reorder them; a final customization page provides access to settings. From 1.15, holding an app also offers Delete app and App info, and Home follows a tablet, or a phone if you want it to, when it is turned.
 - Persistent glass dock for the native Phone, Messages, Browser and Camera apps. Tapping opens the corresponding app; Ronin does not automatically call, send messages, capture photos or navigate to a website.
 - Swipe up for local app search and swipe down or use Back to return home. Search initially shows no results until a name is typed.
 - Two unfolding edge shortcut trays, up to four installed apps on each side. Optionally hide pinned apps from the regular app grid.
@@ -55,7 +57,7 @@ Third-party app icons in screenshots are supplied by installed Android apps, not
 ### Protection and device settings
 - Opens real Android default Home, keyboard, security, network/VPN, wallpaper, system update and vibration settings.
 - Choose an already installed protection provider and open its own interface. Displays a read-only view of Android's active network VPN transport.
-- **This APK is a launcher, not a replacement for Android firmware or its security model.** It requests only `VIBRATE` and `ACCESS_NETWORK_STATE`, has no `INTERNET` permission, and does not activate a device-wide firewall, PQC encryption or private remote network.
+- **This APK is a launcher, not a replacement for Android firmware or its security model.** It requests only `VIBRATE`, `ACCESS_NETWORK_STATE` and, from 1.15, `REQUEST_DELETE_PACKAGES` (so that holding an app can offer Android's own uninstall question). It has no `INTERNET` permission, and does not activate a device-wide firewall, PQC encryption or private remote network.
 
 ## Get started
 
@@ -79,7 +81,7 @@ Not everything is proven on a physical phone. The emulator Battery widget report
 
 - [Ronin Home 1.14 source and revision notes](review/ronin-home-local/README.md)
 - [Android launcher implementation](review/ronin-home-local/src)
-- [Local regression tests](review/ronin-home-local/tests)
+- [Local regression tests](review/ronin-home-local/tests), run on every change together with a build: `review/ronin-home-local/build.sh`
 - [Download details and checksum](downloads/README.md)
 
 The repository separately retains Android assistant and native transport source and design references. Those components are not bundled in this Ronin Home APK; see [native source instructions](native/README.md). No Kingmaker or Solomon compute runtime, model weights, private deployment settings, live enrollment or release signing credentials are distributed in the launcher.
