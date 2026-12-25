@@ -1,0 +1,22 @@
+[344, 120, 2215, 174] TextView | Choose a widget | 
+[296, 190, 2263, 254] TextView | No home node widget is installed yet. Any other widget fits here too. | 
+[456, 274, 2215, 317] TextView | Calendar month view | 
+[456, 317, 2215, 353] TextView | Calendar | 
+[456, 394, 2215, 437] TextView | Calendar schedule | 
+[456, 437, 2215, 473] TextView | Calendar | 
+[456, 514, 2215, 557] TextView | Chrome bookmarks | 
+[456, 557, 2215, 593] TextView | Chrome | 
+[456, 634, 2215, 677] TextView | Chrome Dino | 
+[456, 677, 2215, 713] TextView | Chrome | 
+[456, 754, 2215, 797] TextView | Chrome search | 
+[456, 797, 2215, 833] TextView | Chrome | 
+[456, 874, 2215, 917] TextView | Chrome Shortcuts | 
+[456, 917, 2215, 953] TextView | Chrome | 
+[456, 994, 2215, 1037] TextView | Analog | 
+[456, 1037, 2215, 1073] TextView | Clock | 
+[456, 1114, 2215, 1157] TextView | Digital | 
+[456, 1157, 2215, 1193] TextView | Clock | 
+[456, 1234, 2215, 1277] TextView | Stacked | 
+[456, 1277, 2215, 1313] TextView | Clock | 
+[456, 1354, 2215, 1376] TextView | Stopwatch | 
+[2086, 1384, 2239, 1492] Button tap | CANCEL | 

@@ -1,0 +1,33 @@
+[71, 127, 1785, 253] TextView | Mission Command | 
+[1785, 132, 1979, 248] TextView tap | Edit | Edit favorites
+[121, 300, 647, 384] TextView | HOME NODE | 
+[647, 290, 799, 395] TextView tap | Edit widget | Choose a widget for your home node
+[121, 395, 799, 906] AppWidgetHostView |  | Analog clock
+[142, 416, 778, 885] View tap |  | 16:16
+[862, 269, 1212, 582] LinearLayout tap hold |  | Favorite: Settings
+[894, 490, 1180, 561] TextView | Settings | 
+[1238, 269, 1589, 582] LinearLayout tap hold |  | Favorite: Phone
+[1270, 490, 1557, 561] TextView | Phone | 
+[1615, 269, 1966, 582] LinearLayout tap hold |  | Favorite: Messages
+[1647, 490, 1934, 561] TextView | Messages | 
+[862, 614, 1212, 927] LinearLayout tap hold |  | Favorite: Camera
+[894, 835, 1180, 906] TextView | Camera | 
+[1238, 614, 1589, 927] LinearLayout tap hold |  | Favorite: Chrome
+[1270, 835, 1557, 906] TextView | Chrome | 
+[1615, 614, 1966, 927] LinearLayout tap hold |  | Favorite: Photos
+[1647, 835, 1934, 906] TextView | Photos | 
+[841, 964, 957, 1048] ImageView tap |  | Search apps
+[957, 964, 1020, 1048] FrameLayout tap |  | Favorites home page
+[1020, 964, 1083, 1048] FrameLayout tap |  | App page 1
+[1083, 964, 1146, 1048] FrameLayout tap |  | App page 2
+[1146, 964, 1209, 1048] FrameLayout tap |  | Customize page
+[2063, 116, 2216, 331] LinearLayout tap |  | Open Phone
+[2063, 239, 2216, 275] TextView | Phone | 
+[2063, 347, 2216, 563] LinearLayout tap |  | Open Messages
+[2063, 471, 2216, 507] TextView | Messages | 
+[2063, 579, 2216, 795] LinearLayout tap |  | Open Browser
+[2063, 703, 2216, 739] TextView | Browser | 
+[2063, 811, 2216, 1027] LinearLayout tap |  | Open Camera
+[2063, 935, 2216, 971] TextView | Camera | 
+[8, 428, 82, 651] TextView tap | › | Unfold left app shortcuts
+[1969, 428, 2043, 651] TextView tap | ‹ | Unfold right app shortcuts

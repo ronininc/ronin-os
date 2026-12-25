@@ -1,0 +1,15 @@
+[67, 231, 1013, 504] ViewPager hold |  | At a glance
+[67, 231, 1013, 504] ViewGroup tap |  | 
+[83, 337, 330, 399] TextView tap | Fri, Dec 25 | Fri, Dec 25
+[314, 1491, 519, 1764] TextView tap hold | Gmail | Gmail
+[561, 1491, 766, 1764] TextView tap hold | Photos | Photos
+[808, 1491, 1013, 1764] TextView tap hold | YouTube | YouTube
+[0, 136, 1080, 2337] View |  | Home
+[83, 1873, 256, 2068] TextView tap hold | Phone | Phone
+[330, 1873, 503, 2068] TextView tap hold | Messages | Messages
+[577, 1873, 750, 2068] TextView tap hold | Chrome | Chrome
+[824, 1873, 997, 2068] TextView tap hold | Gmail | Gmail
+[90, 2125, 990, 2290] FrameLayout tap hold |  | Google search
+[101, 2144, 227, 2270] ImageView tap |  | Google app
+[727, 2125, 853, 2290] ImageView tap |  | Voice search
+[853, 2125, 979, 2290] ImageButton tap |  | Google Lens

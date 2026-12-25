@@ -1,0 +1,27 @@
+[1198, 564, 1362, 611] TextView | Calendar | 
+[32, 671, 862, 840] View tap |  | 
+[398, 767, 497, 800] TextView | Archive | 
+[864, 671, 1695, 840] View tap |  | 
+[1232, 767, 1327, 800] TextView | Disable | 
+[1697, 671, 2528, 840] View tap |  | 
+[2045, 767, 2181, 800] TextView | Force stop | 
+[0, 864, 2560, 1016] View tap |  | 
+[48, 900, 287, 947] TextView | Notifications | 
+[48, 951, 434, 984] TextView | About 0 notifications per week | 
+[0, 1016, 2560, 1168] View tap |  | 
+[48, 1052, 280, 1099] TextView | Permissions | 
+[48, 1103, 517, 1136] TextView | Calendar, Contacts, and Notifications | 
+[0, 1168, 2560, 1320] View tap |  | 
+[48, 1204, 351, 1251] TextView | Storage & cache | 
+[48, 1255, 456, 1288] TextView | 2.06 MB used in internal storage | 
+[0, 1320, 2560, 1472] View tap |  | 
+[48, 1356, 391, 1403] TextView | Mobile data usage | 
+[48, 1407, 218, 1440] TextView | No data used | 
+[0, 1472, 2560, 1600] View tap |  | 
+[48, 1508, 269, 1555] TextView | Screen time | 
+[48, 1559, 252, 1592] TextView | 0 minutes today | 
+[8, 56, 104, 152] View tap |  | 
+[32, 80, 80, 128] View |  | Navigate up
+[2456, 56, 2552, 152] View tap |  | 
+[2480, 80, 2528, 128] View |  | Open
+[48, 276, 317, 364] TextView | App info | 

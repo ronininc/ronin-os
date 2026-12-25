@@ -1,0 +1,46 @@
+[53, 168, 1027, 273] LinearLayout tap |  | Default Home. Ronin Home is active
+[98, 168, 968, 183] TextView | Default Home | 
+[98, 183, 968, 241] TextView | Ronin Home is active | 
+[968, 168, 988, 229] TextView | › | 
+[53, 276, 1027, 455] LinearLayout tap |  | Home background. Choose a photo from your phone
+[98, 308, 968, 365] TextView | Home background | 
+[98, 365, 968, 423] TextView | Choose a photo from your phone | 
+[968, 319, 988, 411] TextView | › | 
+[53, 458, 1027, 637] LinearLayout tap |  | Pale wallpaper. Darkened a little so white names stay readable
+[98, 490, 968, 547] TextView | Pale wallpaper | 
+[98, 547, 968, 605] TextView | Darkened a little so white names stay readable | 
+[968, 501, 988, 593] TextView | › | 
+[53, 640, 1027, 819] LinearLayout tap |  | Android wallpaper. Use Android’s system wallpaper picker
+[98, 672, 968, 729] TextView | Android wallpaper | 
+[98, 729, 968, 787] TextView | Use Android’s system wallpaper picker | 
+[968, 683, 988, 775] TextView | › | 
+[53, 822, 1027, 1001] LinearLayout tap |  | App arrangement. Reset only the Ronin app layout
+[98, 854, 968, 911] TextView | App arrangement | 
+[98, 911, 968, 969] TextView | Reset only the Ronin app layout | 
+[968, 865, 988, 957] TextView | › | 
+[53, 1001, 1027, 1133] TextView | SIDE SHORTCUTS | 
+[53, 1133, 1027, 1312] LinearLayout tap |  | Left tray. Choose up to four apps
+[98, 1165, 968, 1222] TextView | Left tray | 
+[98, 1222, 968, 1280] TextView | Choose up to four apps | 
+[968, 1176, 988, 1268] TextView | › | 
+[53, 1315, 1027, 1494] LinearLayout tap |  | Right tray. Choose up to four apps
+[98, 1347, 968, 1404] TextView | Right tray | 
+[98, 1404, 968, 1462] TextView | Choose up to four apps | 
+[968, 1358, 988, 1450] TextView | › | 
+[53, 1497, 1027, 1676] LinearLayout tap |  | Hide pinned icons. Pinned apps also shown on Home
+[98, 1529, 968, 1586] TextView | Hide pinned icons | 
+[98, 1586, 968, 1644] TextView | Pinned apps also shown on Home | 
+[968, 1540, 988, 1632] TextView | › | 
+[53, 1676, 1027, 1808] TextView | TOUCH & HAPTICS | 
+[53, 1808, 1027, 1987] LinearLayout tap |  | Motion effects. On · responsive glass and transitions
+[98, 1840, 968, 1897] TextView | Motion effects | 
+[98, 1897, 968, 1955] TextView | On · responsive glass and transitions | 
+[968, 1851, 988, 1943] TextView | › | 
+[53, 1990, 1027, 2169] LinearLayout tap |  | Touch feedback. On · short vibration
+[98, 2022, 968, 2079] TextView | Touch feedback | 
+[98, 2079, 968, 2137] TextView | On · short vibration | 
+[968, 2033, 988, 2125] TextView | › | 
+[53, 2172, 1027, 2305] LinearLayout tap |  | Test vibration. Feel a short touch pulse
+[98, 2204, 968, 2261] TextView | Test vibration | 
+[98, 2261, 968, 2305] TextView | Feel a short touch pulse | 
+[968, 2215, 988, 2305] TextView | › | 

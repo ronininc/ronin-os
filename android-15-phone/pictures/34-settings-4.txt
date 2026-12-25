@@ -1,0 +1,46 @@
+[53, 168, 1027, 282] LinearLayout tap |  | Enable Ronin Keyboard. Open Android’s keyboard settings
+[98, 168, 968, 192] TextView | Enable Ronin Keyboard | 
+[98, 192, 968, 250] TextView | Open Android’s keyboard settings | 
+[968, 168, 988, 238] TextView | › | 
+[53, 285, 1027, 464] LinearLayout tap |  | Choose keyboard. Select Ronin Keyboard as your system input method
+[98, 317, 968, 374] TextView | Choose keyboard | 
+[98, 374, 968, 432] TextView | Select Ronin Keyboard as your system input method | 
+[968, 328, 988, 420] TextView | › | 
+[53, 467, 1027, 646] LinearLayout tap |  | Choose a GIF. Select an image from Android’s file picker
+[98, 499, 968, 556] TextView | Choose a GIF | 
+[98, 556, 968, 614] TextView | Select an image from Android’s file picker | 
+[968, 510, 988, 602] TextView | › | 
+[53, 646, 1027, 778] TextView | ANDROID DEVICE SETTINGS | 
+[53, 778, 1027, 957] LinearLayout tap |  | All Android settings. Open the real device settings
+[98, 810, 968, 867] TextView | All Android settings | 
+[98, 867, 968, 925] TextView | Open the real device settings | 
+[968, 821, 988, 913] TextView | › | 
+[53, 960, 1027, 1139] LinearLayout tap |  | Device security. Android lock screen and device protection
+[98, 992, 968, 1049] TextView | Device security | 
+[98, 1049, 968, 1107] TextView | Android lock screen and device protection | 
+[968, 1003, 988, 1095] TextView | › | 
+[53, 1142, 1027, 1321] LinearLayout tap |  | Network & VPN. Android VPN and always-on options
+[98, 1174, 968, 1231] TextView | Network & VPN | 
+[98, 1231, 968, 1289] TextView | Android VPN and always-on options | 
+[968, 1185, 988, 1277] TextView | › | 
+[53, 1324, 1027, 1503] LinearLayout tap |  | Private DNS. Open Android network settings
+[98, 1356, 968, 1413] TextView | Private DNS | 
+[98, 1413, 968, 1471] TextView | Open Android network settings | 
+[968, 1367, 988, 1459] TextView | › | 
+[53, 1506, 1027, 1685] LinearLayout tap |  | System updates. Android security and platform updates
+[98, 1538, 968, 1595] TextView | System updates | 
+[98, 1595, 968, 1653] TextView | Android security and platform updates | 
+[968, 1549, 988, 1641] TextView | › | 
+[53, 1685, 1027, 1817] TextView | PROTECTION PROVIDER | 
+[53, 1817, 1027, 1996] LinearLayout tap |  | Protection app. Choose your installed protection app
+[98, 1849, 968, 1906] TextView | Protection app | 
+[98, 1906, 968, 1964] TextView | Choose your installed protection app | 
+[968, 1860, 988, 1952] TextView | › | 
+[53, 1999, 1027, 2178] LinearLayout tap |  | Open protection app. Open your selected installed app
+[98, 2031, 968, 2088] TextView | Open protection app | 
+[98, 2088, 968, 2146] TextView | Open your selected installed app | 
+[968, 2042, 988, 2134] TextView | › | 
+[53, 2181, 1027, 2305] LinearLayout tap |  | Android VPN status. No VPN reported on active network
+[98, 2213, 968, 2270] TextView | Android VPN status | 
+[98, 2270, 968, 2305] TextView | No VPN reported on active network | 
+[968, 2224, 988, 2305] TextView | › | 

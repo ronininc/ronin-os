@@ -1,0 +1,40 @@
+[0, 1173, 1080, 2274] LinearLayout tap |  | 
+[152, 1173, 933, 1331] EditText tap hold focus |  | 
+[933, 1173, 1080, 1331] ImageButton tap hold |  | backspace
+[22, 1371, 367, 1539] FrameLayout tap hold |  | 1,
+[182, 1392, 207, 1460] TextView | 1 | 
+[367, 1371, 712, 1539] FrameLayout tap |  | 2,ABC
+[517, 1392, 562, 1461] TextView | 2 | 
+[509, 1481, 570, 1506] TextView | ABC | 
+[712, 1371, 1057, 1539] FrameLayout tap |  | 3,DEF
+[862, 1392, 905, 1462] TextView | 3 | 
+[857, 1482, 911, 1505] TextView | DEF | 
+[22, 1539, 367, 1707] FrameLayout tap |  | 4,GHI
+[170, 1560, 218, 1628] TextView | 4 | 
+[169, 1648, 219, 1673] TextView | GHI | 
+[367, 1539, 712, 1707] FrameLayout tap |  | 5,JKL
+[518, 1560, 560, 1629] TextView | 5 | 
+[512, 1649, 567, 1673] TextView | JKL | 
+[712, 1539, 1057, 1707] FrameLayout tap |  | 6,MNO
+[863, 1560, 905, 1630] TextView | 6 | 
+[849, 1649, 919, 1674] TextView | MNO | 
+[22, 1707, 367, 1875] FrameLayout tap |  | 7,PQRS
+[171, 1728, 216, 1796] TextView | 7 | 
+[155, 1815, 233, 1843] TextView | PQRS | 
+[367, 1707, 712, 1875] FrameLayout tap |  | 8,TUV
+[517, 1728, 561, 1798] TextView | 8 | 
+[509, 1818, 569, 1842] TextView | TUV | 
+[712, 1707, 1057, 1875] FrameLayout tap |  | 9,WXYZ
+[863, 1728, 906, 1798] TextView | 9 | 
+[842, 1818, 927, 1841] TextView | WXYZ | 
+[22, 1875, 367, 2043] FrameLayout tap |  | *
+[175, 1922, 214, 1961] TextView | * | 
+[367, 1875, 712, 2043] FrameLayout tap hold |  | 0
+[518, 1896, 561, 1966] TextView | 0 | 
+[531, 1989, 547, 2006] TextView | + | 
+[712, 1875, 1057, 2043] FrameLayout tap |  | #
+[867, 1920, 901, 1963] TextView | # | 
+[466, 2085, 613, 2232] ImageButton tap |  | dial
+[0, 794, 1080, 1375] LinearLayout tap |  | 
+[0, 1078, 1080, 1177] TextView | No one is on your speed dial yet | 
+[336, 1177, 744, 1270] TextView tap | ADD A FAVORITE | 

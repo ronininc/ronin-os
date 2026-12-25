@@ -1,0 +1,39 @@
+[40, 72, 2520, 196] LinearLayout tap |  | Choose keyboard. Select Ronin Keyboard as your system input method
+[74, 85, 2474, 128] TextView | Choose keyboard | 
+[74, 128, 2474, 172] TextView | Select Ronin Keyboard as your system input method | 
+[2474, 93, 2490, 163] TextView | › | 
+[40, 198, 2520, 333] LinearLayout tap |  | Choose a GIF. Select an image from Android’s file picker
+[74, 222, 2474, 265] TextView | Choose a GIF | 
+[74, 265, 2474, 309] TextView | Select an image from Android’s file picker | 
+[2474, 230, 2490, 300] TextView | › | 
+[40, 333, 2520, 434] TextView | ANDROID DEVICE SETTINGS | 
+[40, 434, 2520, 569] LinearLayout tap |  | All Android settings. Open the real device settings
+[74, 458, 2474, 501] TextView | All Android settings | 
+[74, 501, 2474, 545] TextView | Open the real device settings | 
+[2474, 466, 2490, 536] TextView | › | 
+[40, 571, 2520, 706] LinearLayout tap |  | Device security. Android lock screen and device protection
+[74, 595, 2474, 638] TextView | Device security | 
+[74, 638, 2474, 682] TextView | Android lock screen and device protection | 
+[2474, 603, 2490, 673] TextView | › | 
+[40, 708, 2520, 843] LinearLayout tap |  | Network & VPN. Android VPN and always-on options
+[74, 732, 2474, 775] TextView | Network & VPN | 
+[74, 775, 2474, 819] TextView | Android VPN and always-on options | 
+[2474, 740, 2490, 810] TextView | › | 
+[40, 845, 2520, 980] LinearLayout tap |  | Private DNS. Open Android network settings
+[74, 869, 2474, 912] TextView | Private DNS | 
+[74, 912, 2474, 956] TextView | Open Android network settings | 
+[2474, 877, 2490, 947] TextView | › | 
+[40, 982, 2520, 1117] LinearLayout tap |  | System updates. Android security and platform updates
+[74, 1006, 2474, 1049] TextView | System updates | 
+[74, 1049, 2474, 1093] TextView | Android security and platform updates | 
+[2474, 1014, 2490, 1084] TextView | › | 
+[40, 1117, 2520, 1218] TextView | PROTECTION PROVIDER | 
+[40, 1218, 2520, 1353] LinearLayout tap |  | Protection app. Choose your installed protection app
+[74, 1242, 2474, 1285] TextView | Protection app | 
+[74, 1285, 2474, 1329] TextView | Choose your installed protection app | 
+[2474, 1250, 2490, 1320] TextView | › | 
+[40, 1355, 2520, 1490] LinearLayout tap |  | Open protection app. Open your selected installed app
+[74, 1379, 2474, 1422] TextView | Open protection app | 
+[74, 1422, 2474, 1466] TextView | Open your selected installed app | 
+[2474, 1387, 2490, 1457] TextView | › | 
+[40, 1492, 2520, 1512] LinearLayout tap |  | Android VPN status. No VPN reported on active network

@@ -1,0 +1,71 @@
+crw-rw-rw- 1 root kvm 10, 232 Dec 25 16:08 /dev/kvm
+yes: standard output: Broken pipe
+image system-images;android-36;google_apis;x86_64
+yes: standard output: Broken pipe
+no device pixel_9, taking pixel_7
+  6/6 app delete checks passed
+  7/7 search name checks passed
+  9/9 favorite policy checks passed
+  39/39 viewport fit checks passed
+  18/18 bounded motion and transition checks passed
+  68/68 package promises checked
+  10/10 page snap checks passed
+  7/7 protection provider and truthful transport checks passed
+  5/5 shortcut slot allowlist/order/limit checks passed
+  8/8 modal tray selection checks passed
+  31/31 wallpaper checks passed
+  10/10 widget list checks passed
+  6/6 search cursor and Unicode deletion checks passed
+All 224 checks passed.
+build/Ronin-Home-1.15-local-test-copy.apk  30485fb8ae2cf2704132e15a3d05d0d590fae8df226c6e5253fb4fe3b75e3202
+started after 40 s: Android 16, sdk_gphone64_x86_64, Physical size: 1080x2400, Physical density: 420
+ready after 1 look(s)
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 6060 ms
+{"step": "make it the Home app and go home", "found": ["Success", true], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 14.7, "crashed": false}
+{"step": "how fast it opens", "found": [["Ronin", [3273, 3490, 2371]], ["the phone's own", [2575, 1911, 1903]]], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 39.4, "crashed": false}
+{"step": "the wallpaper: with and without Ronin's own darkening", "found": ["isColorExtracted=false", "isColorExtracted=false"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 13.3, "crashed": false}
+{"step": "first app page", "found": ["Ronin Settings (test)", "Calendar", "Camera", "Chrome", "Clock", "Contacts", "Drive", "Files", "Gmail", "Google", "Maps", "Messages", "Phone", "Photos", "Safety", "Settings", "TMoble", "Voice Search", "YouTube", "YT Music"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 7.1, "crashed": false}
+{"step": "second app page", "found": "only one page of apps, then Customize", "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 7.4, "crashed": false}
+{"step": "turn the phone on an app page", "found": "ROTATION_0", "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 10.1, "crashed": false}
+{"step": "search: swipe up, type, Enter opens the first result", "found": ["Search apps", "sett", "com.android.settings/.Settings"], "ok": true, "front": "com.android.settings/com.android.settings.Settings", "seconds": 22.7, "crashed": false}
+{"step": "back home, trays", "found": [["left", "opened", "closed by Back"], ["right", "opened", "closed by Back"]], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 20.4, "crashed": false}
+{"step": "dock: every button opens its app", "found": [["Phone", "com.google.android.dialer/com.android.dialer.main.impl.MainActivity"], ["Messages", "com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity"], ["Browser", "com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity"], ["Camera", "com.android.camera2/com.android.camera.CameraActivity"]], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 39.9, "crashed": false}
+{"step": "recent apps", "found": "com.google.android.apps.nexuslauncher/com.android.quickstep.RecentsActivity", "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 6.9, "crashed": false}
+{"step": "hold an app", "found": "Ronin Settings (test)", "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 14.3, "crashed": false}
+{"step": "hold an app and drop it where the dock was", "found": ["Calendar", "com.android.settings/com.android.settings.spa.SpaActivity"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 17.1, "crashed": false}
+{"step": "hold an app and move it to another place", "found": ["Calendar", "from", 1, "to", 4], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 18.2, "crashed": false}
+{"step": "a widget for the home computer card", "found": ["list: Choose a widget, No home node widget is installed yet. Any other widget fits here too., Calendar month view, Calendar, Calendar schedule, Calendar, Chrome bookmarks, Chrome, Chrome Dino, Chrome, Chrome search, Chrome, Chrome Shortcuts, Chrome, Analog, Clock, Digital, Clock, Stacked, Clock, Stopwatch", "Analog", "com.android.settings/com.android.settings.AllowBindAppWidgetActivity", "chose on its own page", "placed", "taken away again", "second time: asked again"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 76.8, "crashed": false}
+{"step": "last page: customize", "found": true, "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 12.3, "crashed": false}
+{"step": "settings, top to bottom", "found": [70, 73, 72, 75, 70], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.SettingsActivity", "seconds": 26.6, "crashed": false}
+{"step": "turning switched on", "found": ["ROTATION_90", "ROTATION_270", "ROTATION_0"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 30.6, "crashed": false}
+{"step": "the Ronin keyboard types into Ronin's own search", "found": ["a screen keyboard beside one with keys was 0", "utMethodService: now enabled for user #0", "nInputMethodService selected for user #0", "keys seen: qwertyuiopasdfghjklzxcvbnm", "set"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 21.6, "crashed": false}
+{"step": "bigger text", "found": [["1.3", 20, "apps on the first page"], ["1.5", 20, "apps on the first page"], ["2.0", 20, "apps on the first page"]], "ok": true, "front": "?", "seconds": 47.7, "crashed": false}
+{"step": "light and dark", "found": true, "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 10.4, "crashed": false}
+{"step": "Android throws it out of memory and it comes back", "found": [false, "7706", "7706", "7706", [], "org.ronininc.home.test/org.ronininc.home.MainActivity"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 14.5, "crashed": false}
+{"step": "smoothness and memory", "found": [["Ronin", ["Total frames rendered: 76", "Janky frames: 70 (92.11%)", "50th percentile: 93ms", "90th percentile: 150ms", "95th percentile: 200ms", "99th percentile: 350ms"], ["TOTAL PSS:    83422"]], ["the phone's own", ["Total frames rendered: 94", "Janky frames: 87 (92.55%)", "50th percentile: 109ms", "90th percentile: 150ms", "95th percentile: 200ms", "99th percentile: 250ms"], ["TOTAL PSS:    60704"]]], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 30.6, "crashed": false}
+not as it should be: ['Android throws it out of memory and it comes back']
+37968:12-25 16:11:32.642  1628  2117 D StrictMode: StrictMode policy violation: android.os.strictmode.DiskReadViolation
+37969:12-25 16:11:32.642  1628  2117 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1728)
+37970:12-25 16:11:32.642  1628  2117 D StrictMode: 	at android.app.SharedPreferencesImpl.awaitLoadedLocked(SharedPreferencesImpl.java:283)
+37971:12-25 16:11:32.642  1628  2117 D StrictMode: 	at android.app.SharedPreferencesImpl.getBoolean(SharedPreferencesImpl.java:352)
+37972:12-25 16:11:32.642  1628  2117 D StrictMode: 	at agme.j(PG:7)
+37973:12-25 16:11:32.642  1628  2117 D StrictMode: 	at agme.i(PG:19)
+37974:12-25 16:11:32.642  1628  2117 D StrictMode: 	at rrv.xt(PG:35)
+37975:12-25 16:11:32.642  1628  2117 D StrictMode: 	at rrv.pk(PG:3)
+37976:12-25 16:11:32.642  1628  2117 D StrictMode: 	at rru.f(PG:43)
+37977:12-25 16:11:32.642  1628  2117 D StrictMode: 	at rru.a(PG:100)
+37978:12-25 16:11:32.642  1628  2117 D StrictMode: 	at fzds.d(PG:10)
+37979:12-25 16:11:32.642  1628  2117 D StrictMode: 	at fzds.a(PG:7)
+37980:12-25 16:11:32.642  1628  2117 D StrictMode: 	at rru.F(PG:2774)
+37981:12-25 16:11:32.642  1628  2117 D StrictMode: 	at rru.a(PG:120)
+37982:12-25 16:11:32.642  1628  2117 D StrictMode: 	at fzds.d(PG:10)
+37983:12-25 16:11:32.642  1628  2117 D StrictMode: 	at fzds.a(PG:7)
+37984:12-25 16:11:32.642  1628  2117 D StrictMode: 	at tkr.f(PG:22)
+37985:12-25 16:11:32.642  1628  2117 D StrictMode: 	at tkn.run(PG:77)
+37986:12-25 16:11:32.642  1628  2117 D StrictMode: 	at dnqr.run(PG:9)
+37987:12-25 16:11:32.642  1628  2117 D StrictMode: 	at agie.b(PG:3)
+grep: write error: Broken pipe

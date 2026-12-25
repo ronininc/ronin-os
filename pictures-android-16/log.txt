@@ -1,0 +1,77 @@
+crw-rw-rw- 1 root kvm 10, 232 Dec 25 16:08 /dev/kvm
+yes: standard output: Broken pipe
+image system-images;android-36;google_apis;x86_64
+yes: standard output: Broken pipe
+no device pixel_9, taking pixel_7
+  6/6 app delete checks passed
+  7/7 search name checks passed
+  9/9 favorite policy checks passed
+  39/39 viewport fit checks passed
+  18/18 bounded motion and transition checks passed
+  68/68 package promises checked
+  10/10 page snap checks passed
+  7/7 protection provider and truthful transport checks passed
+  5/5 shortcut slot allowlist/order/limit checks passed
+  8/8 modal tray selection checks passed
+  31/31 wallpaper checks passed
+  10/10 widget list checks passed
+  6/6 search cursor and Unicode deletion checks passed
+All 224 checks passed.
+build/Ronin-Home-1.15-local-test-copy.apk  9bacff8e2816c9303f33714e709cf4bbd42fe7b6ecaadb3562a1aa4f0a95bfad
+  6/6 app delete checks passed
+  7/7 search name checks passed
+  9/9 favorite policy checks passed
+  39/39 viewport fit checks passed
+  18/18 bounded motion and transition checks passed
+  68/68 package promises checked
+  10/10 page snap checks passed
+  7/7 protection provider and truthful transport checks passed
+  5/5 shortcut slot allowlist/order/limit checks passed
+  8/8 modal tray selection checks passed
+  31/31 wallpaper checks passed
+  10/10 widget list checks passed
+  6/6 search cursor and Unicode deletion checks passed
+All 224 checks passed.
+build/Ronin-Home-1.15-local-unsigned.apk  f724fbd32e1f480fcc3b2de890d134d3da699c4b050495de501c9d658d0a6c8e
+started after 40 s: Android 16, sdk_gphone64_x86_64, Physical size: 1080x2400, Physical density: 420
+ready after 1 look(s)
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 4127 ms
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 6111 ms
+{"step": "its own name, the Home app, a calm status bar", "found": ["Success", "Fri Dec 25 09:41:04 UTC 2026"], "ok": true, "front": "org.ronininc.home/org.ronininc.home.MainActivity", "seconds": 22.2, "crashed": false}
+{"step": "first page and an app page", "found": true, "ok": true, "front": "org.ronininc.home/org.ronininc.home.MainActivity", "seconds": 11.6, "crashed": false}
+{"step": "left tray with four apps", "found": true, "ok": true, "front": "org.ronininc.home/org.ronininc.home.MainActivity", "seconds": 43.7, "crashed": false}
+{"step": "hold an app: the menu, and the two places to drop it", "found": true, "ok": true, "front": "org.ronininc.home/org.ronininc.home.MainActivity", "seconds": 32.8, "crashed": false}
+{"step": "search with the Ronin keyboard", "found": ["a screen keyboard beside one with keys was 0", "utMethodService: now enabled for user #0", "nInputMethodService selected for user #0", "keys seen: qwertyuiopasdfghjklzxcvbnm"], "ok": true, "front": "org.ronininc.home/org.ronininc.home.MainActivity", "seconds": 20.6, "crashed": false}
+{"step": "settings", "found": true, "ok": true, "front": "org.ronininc.home/org.ronininc.home.SettingsActivity", "seconds": 10.5, "crashed": false}
+{"step": "the list of widgets, and one on the first page", "found": true, "ok": true, "front": "org.ronininc.home/org.ronininc.home.MainActivity", "seconds": 35.2, "crashed": false}
+{"step": "on its side", "found": true, "ok": true, "front": "org.ronininc.home/org.ronininc.home.MainActivity", "seconds": 17.0, "crashed": false}
+not as it should be: nothing
+25208:12-25 16:10:49.275   595  2338 E ActivityManager: ANR in com.google.android.gms
+30020:12-25 09:41:05.247  1672  1672 D StrictMode: StrictMode policy violation; ~duration=71 ms: android.os.strictmode.DiskReadViolation
+30021:12-25 09:41:05.247  1672  1672 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1728)
+30022:12-25 09:41:05.247  1672  1672 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+30023:12-25 09:41:05.247  1672  1672 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+30024:12-25 09:41:05.247  1672  1672 D StrictMode: 	at android.app.ActivityThread$AndroidOs.access(ActivityThread.java:8944)
+30025:12-25 09:41:05.247  1672  1672 D StrictMode: 	at java.io.UnixFileSystem.checkAccess(UnixFileSystem.java:332)
+30026:12-25 09:41:05.247  1672  1672 D StrictMode: 	at java.io.File.exists(File.java:829)
+30027:12-25 09:41:05.247  1672  1672 D StrictMode: 	at android.app.ContextImpl.ensurePrivateDirExists(ContextImpl.java:818)
+30028:12-25 09:41:05.247  1672  1672 D StrictMode: 	at android.app.ContextImpl.ensurePrivateDirExists(ContextImpl.java:809)
+30029:12-25 09:41:05.247  1672  1672 D StrictMode: 	at android.app.ContextImpl.getPreferencesDir(ContextImpl.java:765)
+30030:12-25 09:41:05.247  1672  1672 D StrictMode: 	at android.app.ContextImpl.getSharedPreferencesPath(ContextImpl.java:990)
+30031:12-25 09:41:05.247  1672  1672 D StrictMode: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:605)
+30032:12-25 09:41:05.247  1672  1672 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+30033:12-25 09:41:05.247  1672  1672 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+30034:12-25 09:41:05.247  1672  1672 D StrictMode: 	at com.android.providers.contacts.ContactsUpgradeReceiver.onReceive(ContactsUpgradeReceiver.java:55)
+30035:12-25 09:41:05.247  1672  1672 D StrictMode: 	at android.app.ActivityThread.handleReceiver(ActivityThread.java:5029)
+30036:12-25 09:41:05.247  1672  1672 D StrictMode: 	at android.app.ActivityThread.-$$Nest$mhandleReceiver(Unknown Source:0)
+30037:12-25 09:41:05.247  1672  1672 D StrictMode: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2577)
+30038:12-25 09:41:05.247  1672  1672 D StrictMode: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+grep: write error: Broken pipe

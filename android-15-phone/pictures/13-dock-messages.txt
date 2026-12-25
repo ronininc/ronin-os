@@ -1,0 +1,8 @@
+[330, 2085, 750, 2211] Button tap | Sign In | 
+[42, 2211, 1038, 2337] Button tap | Use Messages without an account | 
+[75, 147, 1004, 1076] ImageView |  | Illustration of the media sharing feature
+[0, 1117, 1080, 1275] TextView | Share videos as they're
+meant to be seen | 
+[79, 1296, 1001, 1399] TextView | Preserve sharp video clarity when you
+sign in and send Google Photos links. | 
+[0, 1399, 1080, 1525] TextView tap | How it works | 
