@@ -1,0 +1,26 @@
+crw-rw-rw- 1 root kvm 10, 232 Dec 25 13:27 /dev/kvm
+yes: standard output: Broken pipe
+image system-images;android-37.2;google_apis;x86_64
+yes: standard output: Broken pipe
+no device pixel_9, taking pixel_7
+sed: can't read /home/runner/.android/avd/t.avd/config.ini: No such file or directory
+.lab/phone.sh: line 10: /home/runner/.android/avd/t.avd/config.ini: No such file or directory
+  6/6 app delete checks passed
+  9/9 favorite policy checks passed
+  24/24 viewport fit checks passed
+  18/18 bounded motion and transition checks passed
+  62/62 package promises checked
+  10/10 page snap checks passed
+  7/7 protection provider and truthful transport checks passed
+  5/5 shortcut slot allowlist/order/limit checks passed
+  8/8 modal tray selection checks passed
+  10/10 wallpaper bounds checks passed
+  6/6 search cursor and Unicode deletion checks passed
+All 165 checks passed.
+build/Ronin-Home-1.15-local-test-copy.apk  20e420c4fcbd7944c6b40099642a80b3fe90601d01bb2804078817c54b585134
+adb: no devices/emulators found
+adb: no devices/emulators found
+adb: no devices/emulators found
+adb: no devices/emulators found
+started after 361 s: Android , , , 
+adb: no devices/emulators found
