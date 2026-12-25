@@ -1,0 +1,59 @@
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+GNU bash, version 3.2.57(1)-release (arm64-apple-darwin24)
+/Users/runner/Library/Android/sdk/build-tools: 35.0.0 35.0.1 36.0.0 36.1.0 37.0.0  /Users/runner/Library/Android/sdk/platforms: android-34 android-34-ext10 android-34-ext11 android-34-ext12 android-34-ext8 android-35 android-35-ext14 android-35-ext15 android-36 android-36-ext18 android-36-ext19 android-36.1 android-37.0 android-37.1 android-37.2 android-37.2-beta1 android-37.2-beta2 android-37.2-beta3 android-37.2-ext25 android-38.0-beta1 
+Everything is there: two presses, and it is on GitHub
+Once more: the first branch stays as it is
+Not now, both times
+The password is nowhere: pick the key, mistype once
+Only a different key is there
+No key at all: the file window opens
+This Mac may not upload
+What cannot go on says why
+21/21 release checks passed.
+== as a Mac without JAVA_HOME finds its own Java
+All 224 checks passed.
+== the Mac's own windows
+Everything is there: two presses, and it is on GitHub
+too long: taking a picture and ending the windows
+    WRONG: the branch is there
+fatal: ambiguous argument 'release/ronin-home-1.15': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+    WRONG: only the release's files are in it
+fatal: invalid object name 'release/ronin-home-1.15'.
+fatal: invalid object name 'release/ronin-home-1.15'.
+    WRONG: the checksum is the file's
+fatal: invalid object name 'release/ronin-home-1.15'.
+    WRONG: both pages name it
+fatal: ambiguous argument 'release/ronin-home-1.15': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+    WRONG: nobody's name or address is in it
+    WRONG: the page with the last press opens
+    WRONG: the signed file lies beside the double-click file
+2/9 with real windows
+Taking the newest source from GitHub, then checking and building it. A window opens when that is done.
+/private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/ronin-home-release-test.bWjAzi/folder/Release Ronin Home.command: line 7:  3876 Terminated: 15          /usr/bin/osascript - "$@"  <<'S'
+on run argv
+  set what to item 1 of argv
+  tell current application to activate
+  if what is "say" then
+    display dialog (item 2 of argv) with title "Ronin Home" buttons {"OK"} default button "OK"
+  else if what is "ask" then
+    display dialog (item 2 of argv) with title "Ronin Home" buttons {"Not now", (item 3 of argv)} default button (item 3 of argv) cancel button "Not now"
+  else if what is "file" then
+    return POSIX path of (choose file with prompt (item 2 of argv))
+  else if what is "list" then
+    set picked to choose from list (items 3 thru -1 of argv) with title "Ronin Home" with prompt (item 2 of argv) OK button name "Use it" cancel button name "Not now"
+    if picked is false then error number -128
+    return item 1 of picked
+  else if what is "secret" then
+    return text returned of (display dialog (item 2 of argv) with title "Ronin Home" default answer "" with hidden answer buttons {"Not now", "Go on"} default button "Go on" cancel button "Not now")
+  end if
+end run
+S
+
+cat: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/ronin-home-release-test.bWjAzi/said: No such file or directory
+.lab/mac.sh: line 52:  3663 Terminated: 15          osascript /tmp/press.applescript "Sign it" "Put it online" "OK" > "$OUT/presser.txt" 2>&1
