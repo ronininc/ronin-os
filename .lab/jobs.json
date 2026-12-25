@@ -1,0 +1,4 @@
+[
+ {"name":"screens-android-12","os":"ubuntu-24.04","minutes":25,"script":"screens.sh","what":"31"},
+ {"name":"screens-android-15","os":"ubuntu-24.04","minutes":25,"script":"screens.sh","what":"35"}
+]
