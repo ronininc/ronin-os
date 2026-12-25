@@ -8,6 +8,8 @@ import android.provider.OpenableColumns;
 import java.io.*;
 /** Read-only content URI for the single explicitly selected cached image. */
 public final class GifProvider extends ContentProvider {
+ /** Named after the package it is installed as, so a test copy can sit next to the real app. */
+ static Uri uri(Context c,String token){return Uri.parse("content://"+c.getPackageName()+".gif/"+token);}
  @Override public boolean onCreate(){return true;}
  private File file(Uri uri)throws FileNotFoundException{
   String token=getContext().getSharedPreferences("gif_selection",0).getString("token","");

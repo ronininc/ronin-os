@@ -15,7 +15,7 @@ final class Favorites {
   // Stable starter order, followed by launch counts recorded only inside Ronin.
   ArrayList<String> preferred=new ArrayList<>();
   for(String name:List.of("Phone","Messages","Camera","Chrome","Photos","Ronin Settings"))
-   for(ResolveInfo a:all)if(a.loadLabel(c.getPackageManager()).toString().equalsIgnoreCase(name)){preferred.add(ShortcutSlots.id(a));break;}
+   for(ResolveInfo a:all)if(AppLooks.label(c,a).equalsIgnoreCase(name)){preferred.add(ShortcutSlots.id(a));break;}
   preferred.addAll(installed);
   HashMap<String,Integer> counts=new HashMap<>();
   for(String id:installed)counts.put(id,p.getInt("count:"+id,0));
@@ -31,7 +31,7 @@ final class Favorites {
   android.content.SharedPreferences p=a.getSharedPreferences(PREF,0);
   List<String> current=get(a,all);List<String> installed=ids(all);
   String[] names=new String[all.size()];boolean[] checked=new boolean[all.size()];
-  for(int i=0;i<all.size();i++){names[i]=all.get(i).loadLabel(a.getPackageManager()).toString();checked[i]=current.contains(installed.get(i));}
+  for(int i=0;i<all.size();i++){names[i]=AppLooks.label(a,all.get(i));checked[i]=current.contains(installed.get(i));}
   new AlertDialog.Builder(a).setTitle("Choose favorite apps")
    .setMultiChoiceItems(names,checked,(d,i,on)->{
     checked[i]=on;int count=0;for(boolean b:checked)if(b)count++;

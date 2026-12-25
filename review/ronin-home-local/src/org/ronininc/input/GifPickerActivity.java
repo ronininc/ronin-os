@@ -21,7 +21,7 @@ public final class GifPickerActivity extends Activity {
       out.write(header);byte[] buf=new byte[16384];long total=6;int n;while((n=in.read(buf))!=-1){total+=n;if(total>MAX)throw new IOException("Too large");out.write(buf,0,n);}
       String old=getSharedPreferences("gif_selection",0).getString("token","");
       getSharedPreferences("gif_selection",0).edit().putString("token",token).apply();
-      if(old.matches("[a-f0-9-]{36}")){Uri previous=Uri.parse("content://org.ronininc.home.gif/"+old);revokeUriPermission(previous,Intent.FLAG_GRANT_READ_URI_PERMISSION);new File(dir,old+".gif").delete();}
+      if(old.matches("[a-f0-9-]{36}")){Uri previous=GifProvider.uri(this,old);revokeUriPermission(previous,Intent.FLAG_GRANT_READ_URI_PERMISSION);new File(dir,old+".gif").delete();}
       Toast.makeText(this,"GIF selected. Return to your chat and tap Insert GIF.",Toast.LENGTH_LONG).show();
     }catch(Exception e){f.delete();Toast.makeText(this,"Choose a valid GIF under 10 MB",Toast.LENGTH_LONG).show();}
   }
