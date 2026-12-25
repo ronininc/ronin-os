@@ -218,7 +218,7 @@ public final class MainActivity extends Activity {
  }
  private View missionStatus(){
    LinearLayout panel=vertical();panel.setPadding(dp(14),dp(8),dp(14),dp(8));panel.setBackground(favoriteSurface(false));
-   LinearLayout top=horizontal();TextView title=fit("HOME NODE",11,9,MUTED);title.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);title.setLetterSpacing(.12f);top.addView(title,new LinearLayout.LayoutParams(0,dp(32),1));
+   LinearLayout top=horizontal();TextView title=fit("HOME NODE",11,9,MUTED);title.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);title.setLetterSpacing(.12f);title.setPadding(0,0,dp(8),0);top.addView(title,new LinearLayout.LayoutParams(0,dp(32),1));
    TextView edit=text(activeWidget()<0||widgetManager.getAppWidgetInfo(activeWidget())==null?"+ Add widget":"Edit widget",12,SILVER);edit.setMinimumHeight(dp(40));edit.setMaxLines(1);edit.setContentDescription("Choose a widget for your home node");edit.setOnClickListener(v->{Haptics.tap(v,false);widgetOptions();});top.addView(edit,new LinearLayout.LayoutParams(-2,dp(40)));panel.addView(top);
    int id=activeWidget();AppWidgetProviderInfo info=id>=0?widgetManager.getAppWidgetInfo(id):null;
    if(info!=null&&widgetHost!=null){
