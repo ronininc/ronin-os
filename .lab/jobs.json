@@ -1,0 +1,3 @@
+[
+ {"name":"android-newest-phone","os":"ubuntu-24.04","minutes":40,"script":"phone.sh","what":"newest google_apis pixel_9"}
+]
