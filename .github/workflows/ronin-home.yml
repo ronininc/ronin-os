@@ -3,10 +3,10 @@
 name: Ronin Home
 on:
   pull_request:
-    paths: ['review/ronin-home-local/**', 'README.md', '.github/workflows/ronin-home.yml']
+    paths: ['review/ronin-home-local/**', 'README.md', 'downloads/**', 'docs/screenshots/**', '.github/workflows/ronin-home.yml']
   push:
     branches: [main]
-    paths: ['review/ronin-home-local/**', 'README.md', '.github/workflows/ronin-home.yml']
+    paths: ['review/ronin-home-local/**', 'README.md', 'downloads/**', 'docs/screenshots/**', '.github/workflows/ronin-home.yml']
 permissions:
   contents: read
 jobs:
@@ -25,6 +25,8 @@ jobs:
         run: review/ronin-home-local/build.sh
       - name: Test copy
         run: review/ronin-home-local/build.sh try
+      - name: The owner's release would work, and every button of it
+        run: review/ronin-home-local/build.sh rehearse && review/ronin-home-local/tests/release/try.sh
       - uses: actions/upload-artifact@v4
         with:
           name: Ronin-Home-test-copy

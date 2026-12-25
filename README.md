@@ -14,6 +14,7 @@ Android 12 or newer (API 31+) · Package `org.ronininc.home` · Version code 15 
 
 ## In action
 
+<!-- page in-action -->
 Actual screenshots of the exact public 1.14 APK running in a dedicated Android API 37 emulator. These are not design mockups or screenshots of a connected Studio.
 
 | Mission Command and quick dock | Horizontal app pages |
@@ -23,6 +24,7 @@ Actual screenshots of the exact public 1.14 APK running in a dedicated Android A
 | <img src="docs/screenshots/ronin-home-1.14/03-search-keyboard.png" width="280" alt="Search for Camera using the native Ronin keyboard"> | <img src="docs/screenshots/ronin-home-1.14/04-settings.png" width="280" alt="Favorites, grid, icon size, wallpaper and keyboard settings"> |
 | **Unfolding shortcut tray** | **Motion, haptic and keyboard controls** |
 | <img src="docs/screenshots/ronin-home-1.14/06-side-tray.png" width="280" alt="Left shortcut tray containing four selected apps"> | <img src="docs/screenshots/ronin-home-1.14/05-settings-more.png" width="280" alt="Side shortcuts, reduced motion and touch feedback settings"> |
+<!-- end -->
 
 Third-party app icons in screenshots are supplied by installed Android apps, not distributed as Ronin icon assets.
 
@@ -69,6 +71,7 @@ Third-party app icons in screenshots are supplied by installed Android apps, not
 
 ## Verification and known limits
 
+<!-- page checked -->
 The exact published APK is signed and independently re-downloadable. A fresh Android 35 source compile generated identical DEX and resource/manifest/asset bytes; **83/83 local regression checks passed**. The API 37 emulator subsequently confirmed cold launch, horizontal swipes, swipe-up search, native keyboard rendering, Settings, four configured side shortcuts and **all four dock targets opening**. It also confirmed Android's widget picker and an [optional native Analog Clock widget](docs/screenshots/ronin-home-1.14/widget-analog-result.png).
 
 Not everything is proven on a physical phone. The emulator Battery widget reported “Couldn't add widget,” and the system navigation indicator can overlap bottom keyboard controls on that emulator. Real Pixel gesture feel, haptics, physical controller behavior, GIF insertion in third-party editors, wallpaper persistence on device, live home-node metrics and device-wide PQC remain unverified. No fake telemetry or live backend is included.
@@ -76,10 +79,11 @@ Not everything is proven on a physical phone. The emulator Battery widget report
 - [Fresh 83-check build receipt](review/ronin-home-local/build-review/TEST-RECEIPT-1.14.txt)
 - [Actual emulator test receipt and known limitations](review/ronin-home-local/build-review/EMULATOR-1.14-RECEIPT.md)
 - [Screenshot digests](docs/screenshots/ronin-home-1.14/screenshots-manifest.json)
+<!-- end -->
 
 ## Source and contributions
 
-- [Ronin Home 1.14 source and revision notes](review/ronin-home-local/README.md)
+- [Ronin Home source and revision notes](review/ronin-home-local/README.md)
 - [Android launcher implementation](review/ronin-home-local/src)
 - [Local regression tests](review/ronin-home-local/tests), run on every change together with a build: `review/ronin-home-local/build.sh`
 - [Download details and checksum](downloads/README.md)
