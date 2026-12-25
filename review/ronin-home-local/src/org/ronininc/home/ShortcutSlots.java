@@ -10,28 +10,31 @@ final class ShortcutSlots {
  static String id(ResolveInfo a){String id=a.activityInfo.packageName+"/"+a.activityInfo.name;return own(a)?id:id+"@"+user(a).hashCode();}
  static android.os.UserHandle user(ResolveInfo a){return android.os.UserHandle.getUserHandleForUid(a.activityInfo.applicationInfo.uid);}
  static boolean own(ResolveInfo a){return a.activityInfo.applicationInfo.uid<100000||user(a).equals(android.os.Process.myUserHandle());}
- /** What Android's own list of apps leaves out: work apps and copied apps. No permission is needed for them. */
- static List<ResolveInfo> others(Context c){
+ /** Android 15 can take an unused app off the phone and keep what it saved. */
+ static boolean archived(ResolveInfo a){return android.os.Build.VERSION.SDK_INT>=35&&a.activityInfo.isArchived;}
+ /** What Android's ordinary list of apps leaves out: those of a work profile, second copies, and archived ones. No permission is needed for them. */
+ private static List<ResolveInfo> others(Context c){
   ArrayList<ResolveInfo> out=new ArrayList<>();android.content.pm.LauncherApps la=c.getSystemService(android.content.pm.LauncherApps.class);
-  for(android.os.UserHandle u:la.getProfiles())if(!u.equals(android.os.Process.myUserHandle()))try{
-   for(android.content.pm.LauncherActivityInfo i:la.getActivityList(null,u)){ResolveInfo r=new ResolveInfo();r.activityInfo=i.getActivityInfo();r.nonLocalizedLabel=i.getLabel();out.add(r);}
-  }catch(RuntimeException asleep){/* a paused profile */}
+  for(android.os.UserHandle u:la.getProfiles()){
+   boolean mine=u.equals(android.os.Process.myUserHandle());if(mine&&android.os.Build.VERSION.SDK_INT<35)continue;
+   try{for(android.content.pm.LauncherActivityInfo i:la.getActivityList(null,u)){ResolveInfo r=new ResolveInfo();r.activityInfo=i.getActivityInfo();if(!mine||archived(r))out.add(r);}}
+   catch(RuntimeException asleep){/* a profile that is just being set up or removed */}
+  }
   return out;
  }
  static boolean eligible(ResolveInfo a,String own){return a!=null&&a.activityInfo!=null&&(!own.equals(a.activityInfo.packageName)||SettingsActivity.class.getName().equals(a.activityInfo.name));}
  static List<ResolveInfo> inventory(Context c){
   Intent q=new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER);
-  ArrayList<ResolveInfo> result=new ArrayList<>();
-  for(ResolveInfo a:c.getPackageManager().queryIntentActivities(q,0))if(eligible(a,c.getPackageName()))result.add(a);
-  result.addAll(others(c));
-  result.sort(Comparator.comparing(a->AppLooks.label(c,a),java.text.Collator.getInstance()));return result;
+  ArrayList<ResolveInfo> result=new ArrayList<>(c.getPackageManager().queryIntentActivities(q,0));result.addAll(others(c));
+  result.removeIf(a->!eligible(a,c.getPackageName()));
+  result.sort(Comparator.comparing((ResolveInfo a)->AppLooks.label(c,a),java.text.Collator.getInstance()).thenComparing(ShortcutSlots::id));return result;
  }
  /** The names for a list with ticks. Where two apps have the same name, each shows its icon. */
  static CharSequence[] names(Context c,List<ResolveInfo> all){
   HashMap<String,Integer> times=new HashMap<>();for(ResolveInfo a:all)times.merge(AppLooks.label(c,a),1,Integer::sum);
   CharSequence[] names=new CharSequence[all.size()];int size=Math.round(28*c.getResources().getDisplayMetrics().density);
-  for(int i=0;i<names.length;i++){String name=AppLooks.label(c,all.get(i));names[i]=name;if(times.get(name)<2)continue;
-   android.graphics.drawable.Drawable d=all.get(i).loadIcon(c.getPackageManager());d.setBounds(0,0,size,size);
+  for(int i=0;i<names.length;i++){String name=AppLooks.full(c,all.get(i));names[i]=name;if(times.get(AppLooks.label(c,all.get(i)))<2)continue;
+   android.graphics.drawable.Drawable d=AppLooks.read(c,all.get(i));d.setBounds(0,0,size,size);
    android.text.SpannableString s=new android.text.SpannableString("\u25cf  "+name);s.setSpan(new android.text.style.ImageSpan(d,android.text.style.ImageSpan.ALIGN_CENTER),0,1,0);names[i]=s;}
   return names;
  }

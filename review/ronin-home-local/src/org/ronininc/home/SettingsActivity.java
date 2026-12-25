@@ -107,9 +107,9 @@ public final class SettingsActivity extends Activity {
  }
  private void editSlots(String side){
    java.util.List<android.content.pm.ResolveInfo> all=ShortcutSlots.inventory(this);
-   String[] names=new String[all.size()];boolean[] checked=new boolean[all.size()];
+   CharSequence[] names=ShortcutSlots.names(this,all);boolean[] checked=new boolean[all.size()];
    java.util.List<String> selected=ShortcutSlots.get(this,side,all);
-   for(int i=0;i<all.size();i++){names[i]=AppLooks.label(this,all.get(i));checked[i]=selected.contains(ShortcutSlots.id(all.get(i)));}
+   for(int i=0;i<all.size();i++)checked[i]=selected.contains(ShortcutSlots.id(all.get(i)));
    new AlertDialog.Builder(this).setTitle(side.equals("left")?"Left shortcuts":"Right shortcuts")
     .setMultiChoiceItems(names,checked,(dialog,index,on)->{
       checked[index]=on;

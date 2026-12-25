@@ -10,7 +10,7 @@ final class ProtectionProvider {
  private static final String PREF="owner_protection_provider";
  private static List<ResolveInfo> apps(Context c){
   List<ResolveInfo> out=new ArrayList<>(ShortcutSlots.inventory(c));
-  out.removeIf(a->a.activityInfo.packageName.equals(c.getPackageName()));
+  out.removeIf(a->!ShortcutSlots.own(a)||a.activityInfo.packageName.equals(c.getPackageName()));
   return out;
  }
  private static String selected(Context c){return c.getSharedPreferences(PREF,0).getString("component","");}
@@ -30,8 +30,7 @@ final class ProtectionProvider {
  }
  static void open(Activity a){
   ResolveInfo ri=ShortcutSlots.resolve(selected(a),apps(a));if(ri==null){Toast.makeText(a,"Choose an installed protection app first",Toast.LENGTH_SHORT).show();return;}
-  Intent launch=new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(new ComponentName(ri.activityInfo.packageName,ri.activityInfo.name)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
-  try{a.startActivity(launch);}catch(ActivityNotFoundException|SecurityException failure){Toast.makeText(a,"Selected app unavailable",Toast.LENGTH_SHORT).show();}
+  AppActions.open(a,ri);
  }
  static String networkState(Context c){
   try{ConnectivityManager cm=c.getSystemService(ConnectivityManager.class);if(cm==null)return ProtectionPolicy.transport(null);

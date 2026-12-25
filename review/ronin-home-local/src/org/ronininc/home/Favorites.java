@@ -27,9 +27,9 @@ final class Favorites {
  private static List<String> starters(Context c,List<ResolveInfo> all){
   String[] names={"Phone","Messages","Camera","Chrome","Photos"};ArrayList<String> found=new ArrayList<>();
   for(int i=0;i<names.length;i++){String id=null;try{id=of(starter(c,i),all);}catch(RuntimeException unknown){/* the name decides */}
-   if(id==null)for(ResolveInfo a:all)if(AppLooks.label(c,a).equalsIgnoreCase(names[i])){id=ShortcutSlots.id(a);break;}
+   if(id==null)for(ResolveInfo a:all)if(ShortcutSlots.own(a)&&AppLooks.label(c,a).equalsIgnoreCase(names[i])){id=ShortcutSlots.id(a);break;}
    if(id!=null)found.add(id);}
-  for(ResolveInfo a:all)if(a.activityInfo.packageName.equals(c.getPackageName())&&a.activityInfo.name.equals(SettingsActivity.class.getName()))found.add(ShortcutSlots.id(a));
+  for(ResolveInfo a:all)if(ShortcutSlots.own(a)&&a.activityInfo.packageName.equals(c.getPackageName())&&a.activityInfo.name.equals(SettingsActivity.class.getName()))found.add(ShortcutSlots.id(a));
   return found;
  }
  /** The packages for one job, the owner's own choice first. */
@@ -42,7 +42,7 @@ final class Favorites {
   for(ResolveInfo r:pm.queryIntentActivities(i,0))if((r.activityInfo.applicationInfo.flags&android.content.pm.ApplicationInfo.FLAG_SYSTEM)!=0)packages.add(r.activityInfo.packageName);
   return packages;
  }
- private static String of(List<String> packages,List<ResolveInfo> all){for(String p:packages)for(ResolveInfo a:all)if(a.activityInfo.packageName.equals(p))return ShortcutSlots.id(a);return null;}
+ private static String of(List<String> packages,List<ResolveInfo> all){for(String p:packages)for(ResolveInfo a:all)if(ShortcutSlots.own(a)&&a.activityInfo.packageName.equals(p))return ShortcutSlots.id(a);return null;}
  static void record(Context c,String id){
   android.content.SharedPreferences p=c.getSharedPreferences(PREF,0);
   // Manual mode does not collect launch counts. No Android usage access or network.
