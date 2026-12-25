@@ -1,0 +1,242 @@
+12-25 17:25:41.352  9611  9611 E AndroidRuntime: FATAL EXCEPTION: main
+12-25 17:25:41.352  9611  9611 E AndroidRuntime: Process: com.android.vending:background, PID: 9611
+12-25 17:25:41.352  9611  9611 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'android.content.res.Configuration android.content.res.Resources.getConfiguration()' on a null object reference
+12-25 17:25:41.352  9611  9611 E AndroidRuntime: 	at android.app.ConfigurationController.updateLocaleListFromAppContext(ConfigurationController.java:285)
+12-25 17:25:41.352  9611  9611 E AndroidRuntime: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:7708)
+12-25 17:25:41.352  9611  9611 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+12-25 17:25:41.352  9611  9611 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2546)
+12-25 17:25:41.352  9611  9611 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+12-25 17:25:41.352  9611  9611 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:248)
+12-25 17:25:41.352  9611  9611 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:338)
+12-25 17:25:41.352  9611  9611 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+12-25 17:25:41.352  9611  9611 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 17:25:41.352  9611  9611 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+12-25 17:25:41.352  9611  9611 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+12-25 17:25:41.353   638  1499 W incfs   : isIncFsPathImpl(): could not statfs /data/app/~~660fdrzV1kC63klawMZ4OQ==/com.android.vending--DMghBN78hMyKsxMrum3gQ==: No such file or directory
+12-25 17:25:41.355  1231  1239 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.inputmethod.KeyboardAccessibilityStickyKeysController
+12-25 17:25:41.360  1231  5914 I ActiveUnlockStatusUtils: authority not set
+12-25 17:25:41.364  1231  5821 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.accessibility.KeyboardVibrationTogglePreferenceController
+12-25 17:25:41.365  9624  9624 W screencap: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-25 17:25:41.370  9624  9624 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-25 17:25:41.370  9624  9624 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-25 17:25:41.372   514   524 E HwcComposer: getLuts failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+12-25 17:25:41.372   514   524 E HWComposer: getLuts: getLuts failed for display 4619827259835644672: UNSUPPORTED (8)
+12-25 17:25:41.373  1327  5470 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 17:25:41.391  1231  5821 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.development.AdbDeviceNamePreferenceController
+12-25 17:25:41.391  1231  5821 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.development.AdbQrCodePreferenceController
+--
+12-25 17:25:45.045  9869  9869 E AndroidRuntime: FATAL EXCEPTION: main
+12-25 17:25:45.045  9869  9869 E AndroidRuntime: Process: com.android.vending, PID: 9869
+12-25 17:25:45.045  9869  9869 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'android.content.res.Configuration android.content.res.Resources.getConfiguration()' on a null object reference
+12-25 17:25:45.045  9869  9869 E AndroidRuntime: 	at android.app.ConfigurationController.updateLocaleListFromAppContext(ConfigurationController.java:285)
+12-25 17:25:45.045  9869  9869 E AndroidRuntime: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:7708)
+12-25 17:25:45.045  9869  9869 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+12-25 17:25:45.045  9869  9869 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2546)
+12-25 17:25:45.045  9869  9869 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+12-25 17:25:45.045  9869  9869 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:248)
+12-25 17:25:45.045  9869  9869 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:338)
+12-25 17:25:45.045  9869  9869 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+12-25 17:25:45.045  9869  9869 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 17:25:45.045  9869  9869 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+12-25 17:25:45.045  9869  9869 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+12-25 17:25:45.047   638  1804 W incfs   : isIncFsPathImpl(): could not statfs /data/app/~~660fdrzV1kC63klawMZ4OQ==/com.android.vending--DMghBN78hMyKsxMrum3gQ==: No such file or directory
+12-25 17:25:45.049  9869  9869 I Process : Sending signal. PID: 9869 SIG: 9
+12-25 17:25:45.049   638  9901 I DropBoxManagerService: add tag=system_app_crash isTagEnabled=true flags=0x2
+12-25 17:25:45.052  1231  5822 D WifiCallingSliceHelper: Wifi calling is either not provisioned or not enabled by Platform
+12-25 17:25:45.055  9589  9627 W SQLiteLog: (28) double-quoted string literal: "com.android.healthconnect.controller"
+12-25 17:25:45.060  9589  9627 W SQLiteLog: (28) double-quoted string literal: "com.android.permissioncontroller"
+12-25 17:25:45.064  1231  5914 D SliceBuilder: Creating slice for: com.android.settings.fuelgauge.batterysaver.BatterySaverButtonPreferenceController
+12-25 17:25:45.065  1231  1352 D SlicesIndexer: Slices already indexed - returning.
+12-25 17:25:45.065  1231  1352 D SettingsSliceProvider: Could not create slicedata for uri: content://android.settings.slices/action/airplane_mode
+12-25 17:25:45.065  1231  1352 D SettingsSliceProvider: java.lang.IllegalStateException: Invalid Slices key from path: airplane_mode
+12-25 17:25:45.065  1231  1352 D SettingsSliceProvider: 	at com.android.settings.slices.SlicesDatabaseAccessor.getIndexedSliceData(SlicesDatabaseAccessor.java:133)
+12-25 17:25:45.065  1231  1352 D SettingsSliceProvider: 	at com.android.settings.slices.SlicesDatabaseAccessor.getSliceDataFromUri(SlicesDatabaseAccessor.java:76)
+--
+12-25 17:25:53.748 10001 10001 E AndroidRuntime: FATAL EXCEPTION: main
+12-25 17:25:53.748 10001 10001 E AndroidRuntime: Process: com.android.vending, PID: 10001
+12-25 17:25:53.748 10001 10001 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'android.content.res.Configuration android.content.res.Resources.getConfiguration()' on a null object reference
+12-25 17:25:53.748 10001 10001 E AndroidRuntime: 	at android.app.ConfigurationController.updateLocaleListFromAppContext(ConfigurationController.java:285)
+12-25 17:25:53.748 10001 10001 E AndroidRuntime: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:7708)
+12-25 17:25:53.748 10001 10001 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+12-25 17:25:53.748 10001 10001 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2546)
+12-25 17:25:53.748 10001 10001 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+12-25 17:25:53.748 10001 10001 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:248)
+12-25 17:25:53.748 10001 10001 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:338)
+12-25 17:25:53.748 10001 10001 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+12-25 17:25:53.748 10001 10001 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 17:25:53.748 10001 10001 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+12-25 17:25:53.748 10001 10001 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+12-25 17:25:53.748   638  1804 W incfs   : isIncFsPathImpl(): could not statfs /data/app/~~660fdrzV1kC63klawMZ4OQ==/com.android.vending--DMghBN78hMyKsxMrum3gQ==: No such file or directory
+12-25 17:25:53.750  1659  3712 I incfs-mounts: [incfs] Loaded incremental-fs mount info: 2 instances, 4 mount points
+12-25 17:25:53.750  1659  3712 I gle.android.gms: AssetManager2(0x7805acc23498) locale list changing from [] to [en-US]
+12-25 17:25:53.754   638 10031 I DropBoxManagerService: add tag=system_app_crash isTagEnabled=true flags=0x2
+12-25 17:25:53.760   638  1804 W ActivityManager: Process com.android.vending has crashed too many times, killing! Reason: crashed quickly
+12-25 17:25:53.760   638  1804 I ActivityManager: Killing 10001:com.android.vending/u0a146 (adj 0): crash
+12-25 17:25:53.782   440   440 D Zygote  : Forked child process 10034
+12-25 17:25:53.784   638   676 I ActivityManager: Start proc 10034:com.android.vending:background/u0a146 for broadcast {com.android.vending/com.google.android.finsky.packagemonitor.backgroundimpl.BackgroundPackageMonitorReceiverImpl$RegisteredReceiver}
+12-25 17:25:53.784   638   676 I ActivityManager: ProcessObserver broadcast disabled
+12-25 17:25:53.800  1242  1271 D AlphabeticIndexCompat: computeSectionName: cs: Settings sectionName: S
+12-25 17:25:53.800  1242  1271 D AlphabeticIndexCompat: computeSectionName: cs: Photos sectionName: P
+12-25 17:25:53.800  1242  1271 D AlphabeticIndexCompat: computeSectionName: cs: Battery sectionName: B
+--
+12-25 17:25:53.855 10034 10034 E AndroidRuntime: FATAL EXCEPTION: main
+12-25 17:25:53.855 10034 10034 E AndroidRuntime: Process: com.android.vending:background, PID: 10034
+12-25 17:25:53.855 10034 10034 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'android.content.res.Configuration android.content.res.Resources.getConfiguration()' on a null object reference
+12-25 17:25:53.855 10034 10034 E AndroidRuntime: 	at android.app.ConfigurationController.updateLocaleListFromAppContext(ConfigurationController.java:285)
+12-25 17:25:53.855 10034 10034 E AndroidRuntime: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:7708)
+12-25 17:25:53.855 10034 10034 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+12-25 17:25:53.855 10034 10034 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2546)
+12-25 17:25:53.855 10034 10034 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+12-25 17:25:53.855 10034 10034 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:248)
+12-25 17:25:53.855 10034 10034 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:338)
+12-25 17:25:53.855 10034 10034 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+12-25 17:25:53.855 10034 10034 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 17:25:53.855 10034 10034 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+12-25 17:25:53.855 10034 10034 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+12-25 17:25:53.855   638   657 W incfs   : isIncFsPathImpl(): could not statfs /data/app/~~660fdrzV1kC63klawMZ4OQ==/com.android.vending--DMghBN78hMyKsxMrum3gQ==: No such file or directory
+12-25 17:25:53.859   638   657 W ActivityManager: Process com.android.vending:background has crashed too many times, killing! Reason: crashed quickly
+12-25 17:25:53.861   638   657 I ActivityManager: Killing 10034:com.android.vending:background/u0a146 (adj 0): crash
+12-25 17:25:53.865   638 10045 I DropBoxManagerService: add tag=system_app_crash isTagEnabled=true flags=0x2
+12-25 17:25:53.901  1242  1242 D b/387844520: getOutlineOffsetX: measured width = 0, mNormalizedIconSize = 159, last updated width = 0
+12-25 17:25:53.906  1242  1271 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[org.example.app], user=UserHandle{0}
+12-25 17:25:53.944  1614  1614 I faht    : (REDACTED) O received %s
+12-25 17:25:53.949   638  1901 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@397e3fd8 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-25 17:25:53.950   638  1901 D CompatChangeReporter: Compat change id reported: 151861875; UID 10149; state: ENABLED
+12-25 17:25:53.956   440   440 I Zygote  : Process 10001 exited due to signal 9 (Killed)
+12-25 17:25:53.962   638  1804 V ActivityManager: Got obituary of 10001:com.android.vending
+12-25 17:25:53.989   638   652 W system_server: Suspending all threads took: 5.000ms
+--
+12-25 17:26:15.765 10296 10296 E AndroidRuntime: FATAL EXCEPTION: main
+12-25 17:26:15.765 10296 10296 E AndroidRuntime: Process: com.android.vending, PID: 10296
+12-25 17:26:15.765 10296 10296 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'android.content.res.Configuration android.content.res.Resources.getConfiguration()' on a null object reference
+12-25 17:26:15.765 10296 10296 E AndroidRuntime: 	at android.app.ConfigurationController.updateLocaleListFromAppContext(ConfigurationController.java:285)
+12-25 17:26:15.765 10296 10296 E AndroidRuntime: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:7708)
+12-25 17:26:15.765 10296 10296 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+12-25 17:26:15.765 10296 10296 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2546)
+12-25 17:26:15.765 10296 10296 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+12-25 17:26:15.765 10296 10296 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:248)
+12-25 17:26:15.765 10296 10296 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:338)
+12-25 17:26:15.765 10296 10296 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+12-25 17:26:15.765 10296 10296 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 17:26:15.765 10296 10296 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+12-25 17:26:15.765 10296 10296 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+12-25 17:26:15.765   638  1828 W incfs   : isIncFsPathImpl(): could not statfs /data/app/~~660fdrzV1kC63klawMZ4OQ==/com.android.vending--DMghBN78hMyKsxMrum3gQ==: No such file or directory
+12-25 17:26:15.766   638 10307 I DropBoxManagerService: add tag=system_app_crash isTagEnabled=true flags=0x2
+12-25 17:26:15.767   638   667 I ActivityManager: Showing crash dialog for package com.android.vending u0
+12-25 17:26:15.768   638   667 W ziparchive: Unable to open '/data/app/~~660fdrzV1kC63klawMZ4OQ==/com.android.vending--DMghBN78hMyKsxMrum3gQ==/base.apk': No such file or directory
+12-25 17:26:15.768   638   667 E system_server: Failed to open APK '/data/app/~~660fdrzV1kC63klawMZ4OQ==/com.android.vending--DMghBN78hMyKsxMrum3gQ==/base.apk': I/O error
+12-25 17:26:15.768   638   667 W ResourcesManager: failed to preload asset path '/data/app/~~660fdrzV1kC63klawMZ4OQ==/com.android.vending--DMghBN78hMyKsxMrum3gQ==/base.apk'
+12-25 17:26:15.768   638   667 W ResourcesManager: java.io.IOException: Failed to load asset path /data/app/~~660fdrzV1kC63klawMZ4OQ==/com.android.vending--DMghBN78hMyKsxMrum3gQ==/base.apk
+12-25 17:26:15.768   638   667 W ResourcesManager: 	at android.content.res.ApkAssets.nativeLoad(Native Method)
+12-25 17:26:15.768   638   667 W ResourcesManager: 	at android.content.res.ApkAssets.<init>(ApkAssets.java:322)
+12-25 17:26:15.768   638   667 W ResourcesManager: 	at android.content.res.ApkAssets.loadFromPath(ApkAssets.java:171)
+12-25 17:26:15.768   638   667 W ResourcesManager: 	at android.app.ResourcesManager.loadApkAssets(ResourcesManager.java:618)
+12-25 17:26:15.768   638   667 W ResourcesManager: 	at android.app.ResourcesManager$ApkAssetsSupplier.load(ResourcesManager.java:287)
+--
+12-25 17:26:46.574 10459 10459 E AndroidRuntime: FATAL EXCEPTION: main
+12-25 17:26:46.574 10459 10459 E AndroidRuntime: Process: com.android.vending, PID: 10459
+12-25 17:26:46.574 10459 10459 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'android.content.res.Configuration android.content.res.Resources.getConfiguration()' on a null object reference
+12-25 17:26:46.574 10459 10459 E AndroidRuntime: 	at android.app.ConfigurationController.updateLocaleListFromAppContext(ConfigurationController.java:285)
+12-25 17:26:46.574 10459 10459 E AndroidRuntime: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:7708)
+12-25 17:26:46.574 10459 10459 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+12-25 17:26:46.574 10459 10459 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2546)
+12-25 17:26:46.574 10459 10459 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+12-25 17:26:46.574 10459 10459 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:248)
+12-25 17:26:46.574 10459 10459 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:338)
+12-25 17:26:46.574 10459 10459 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+12-25 17:26:46.574 10459 10459 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 17:26:46.574 10459 10459 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+12-25 17:26:46.574 10459 10459 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+12-25 17:26:46.575   638  1828 W incfs   : isIncFsPathImpl(): could not statfs /data/app/~~660fdrzV1kC63klawMZ4OQ==/com.android.vending--DMghBN78hMyKsxMrum3gQ==: No such file or directory
+12-25 17:26:46.575   638 10470 I DropBoxManagerService: add tag=system_app_crash isTagEnabled=true flags=0x2
+12-25 17:26:46.577 10459 10459 I Process : Sending signal. PID: 10459 SIG: 9
+12-25 17:26:46.581   440   440 I Zygote  : Process 10459 exited due to signal 9 (Killed)
+12-25 17:26:46.584   638  1828 I ActivityManager: Process com.android.vending (pid 10459) has died: fg  CEM 
+12-25 17:26:46.584   638   677 I libprocessgroup: Removed cgroup /sys/fs/cgroup/apps/uid_10146/pid_10459
+12-25 17:26:46.663  1659  5594 E WakeLock: IntentOp:.chimera.container.InitConfigOperation ** IS FORCE-RELEASED ON TIMEOUT ** [CONTEXT service_id=259 ]
+12-25 17:26:46.739 10474 10474 W dumpsys : Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: package
+12-25 17:26:46.761 10478 10478 W dumpsys : Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: window
+12-25 17:26:46.763   638  1828 I system_server: AssetManager2(0x7805accd11d8) locale list changing from [] to [en-US]
+12-25 17:26:46.765   638  1828 I system_server: AssetManager2(0x7805accdaaf8) locale list changing from [] to [en-US]
+12-25 17:26:46.765   638  1828 I system_server: AssetManager2(0x7805acc10bb8) locale list changing from [] to [en-US]
+--
+12-25 17:26:47.598 10493 10493 E AndroidRuntime: FATAL EXCEPTION: main
+12-25 17:26:47.598 10493 10493 E AndroidRuntime: Process: com.android.vending, PID: 10493
+12-25 17:26:47.598 10493 10493 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'android.content.res.Configuration android.content.res.Resources.getConfiguration()' on a null object reference
+12-25 17:26:47.598 10493 10493 E AndroidRuntime: 	at android.app.ConfigurationController.updateLocaleListFromAppContext(ConfigurationController.java:285)
+12-25 17:26:47.598 10493 10493 E AndroidRuntime: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:7708)
+12-25 17:26:47.598 10493 10493 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+12-25 17:26:47.598 10493 10493 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2546)
+12-25 17:26:47.598 10493 10493 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+12-25 17:26:47.598 10493 10493 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:248)
+12-25 17:26:47.598 10493 10493 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:338)
+12-25 17:26:47.598 10493 10493 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+12-25 17:26:47.598 10493 10493 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 17:26:47.598 10493 10493 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+12-25 17:26:47.598 10493 10493 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+12-25 17:26:47.599  1004  1331 D AccessibilitySourceService: enabled a11y services count 0
+12-25 17:26:47.599  1004  1331 D AccessibilitySourceService: a11y source sending 0 issue to sc
+12-25 17:26:47.599   638  1089 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+12-25 17:26:47.599   638   657 W incfs   : isIncFsPathImpl(): could not statfs /data/app/~~660fdrzV1kC63klawMZ4OQ==/com.android.vending--DMghBN78hMyKsxMrum3gQ==: No such file or directory
+12-25 17:26:47.600  1004  1331 D AccessibilitySourceService: enabled a11y services count 0
+12-25 17:26:47.600  1004  1331 D AccessibilitySourceService: a11y source sending 0 issue to sc
+12-25 17:26:47.600   638  1828 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+12-25 17:26:47.601   638   657 W ActivityManager: Process com.android.vending has crashed too many times, killing! Reason: crashed quickly
+12-25 17:26:47.601   638   657 I ActivityManager: Killing 10493:com.android.vending/u0a146 (adj 0): crash
+12-25 17:26:47.602  1004  1331 D AccessibilitySourceService: enabled a11y services count 0
+12-25 17:26:47.602  1004  1331 D AccessibilitySourceService: a11y source sending 0 issue to sc
+12-25 17:26:47.602   638  1828 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+--
+12-25 17:27:17.029 10645 10645 E AndroidRuntime: FATAL EXCEPTION: main
+12-25 17:27:17.029 10645 10645 E AndroidRuntime: Process: com.android.vending, PID: 10645
+12-25 17:27:17.029 10645 10645 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'android.content.res.Configuration android.content.res.Resources.getConfiguration()' on a null object reference
+12-25 17:27:17.029 10645 10645 E AndroidRuntime: 	at android.app.ConfigurationController.updateLocaleListFromAppContext(ConfigurationController.java:285)
+12-25 17:27:17.029 10645 10645 E AndroidRuntime: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:7708)
+12-25 17:27:17.029 10645 10645 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+12-25 17:27:17.029 10645 10645 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2546)
+12-25 17:27:17.029 10645 10645 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+12-25 17:27:17.029 10645 10645 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:248)
+12-25 17:27:17.029 10645 10645 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:338)
+12-25 17:27:17.029 10645 10645 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+12-25 17:27:17.029 10645 10645 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 17:27:17.029 10645 10645 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+12-25 17:27:17.029 10645 10645 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+12-25 17:27:17.029   638   727 W incfs   : isIncFsPathImpl(): could not statfs /data/app/~~660fdrzV1kC63klawMZ4OQ==/com.android.vending--DMghBN78hMyKsxMrum3gQ==: No such file or directory
+12-25 17:27:17.030   638 10656 I DropBoxManagerService: add tag=system_app_crash isTagEnabled=true flags=0x2
+12-25 17:27:17.030 10645 10645 I Process : Sending signal. PID: 10645 SIG: 9
+12-25 17:27:17.042   638   727 I ActivityManager: Process com.android.vending (pid 10645) has died: fg  CEM 
+12-25 17:27:17.043   638   677 I libprocessgroup: Removed cgroup /sys/fs/cgroup/apps/uid_10146/pid_10645
+12-25 17:27:17.044   440   440 I Zygote  : Process 10645 exited due to signal 9 (Killed)
+12-25 17:27:17.059  1327  7053 I HeterodyneSyncScheduler: (REDACTED) Scheduling Phenotype for a %s(%d, %s) one off with window [%d, %d] in seconds
+12-25 17:27:17.172 10626 10626 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@231554; boundsInParent: Rect(0, 0 - 990, 1874); boundsInScreen: Rect(1057, 210 - 1035, 2000); boundsInWindow: Rect(1057, 210 - 1035, 2000); packageName: org.ronininc.home.test; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 17:27:17.172 10626 10626 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@248175; boundsInParent: Rect(0, 0 - 990, 1874); boundsInScreen: Rect(2047, 210 - 1035, 2000); boundsInWindow: Rect(2047, 210 - 1035, 2000); packageName: org.ronininc.home.test; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-25 17:27:17.180 10626 10626 W AccessibilityNodeInfoDumper: Fetch time: 11ms
+12-25 17:27:17.181   638  1080 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+12-25 17:27:17.182   638  1080 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+--
+12-25 17:27:52.423 10888 10888 E AndroidRuntime: FATAL EXCEPTION: main
+12-25 17:27:52.423 10888 10888 E AndroidRuntime: Process: com.android.vending, PID: 10888
+12-25 17:27:52.423 10888 10888 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'android.content.res.Configuration android.content.res.Resources.getConfiguration()' on a null object reference
+12-25 17:27:52.423 10888 10888 E AndroidRuntime: 	at android.app.ConfigurationController.updateLocaleListFromAppContext(ConfigurationController.java:285)
+12-25 17:27:52.423 10888 10888 E AndroidRuntime: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:7708)
+12-25 17:27:52.423 10888 10888 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+12-25 17:27:52.423 10888 10888 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2546)
+12-25 17:27:52.423 10888 10888 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+12-25 17:27:52.423 10888 10888 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:248)
+12-25 17:27:52.423 10888 10888 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:338)
+12-25 17:27:52.423 10888 10888 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+12-25 17:27:52.423 10888 10888 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 17:27:52.423 10888 10888 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+12-25 17:27:52.423 10888 10888 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+12-25 17:27:52.425   638   700 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 17:27:52.425   638   700 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 17:27:52.425  1242  1242 D ActivityThread: Package [org.example.app] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-25 17:27:52.425  1923  1923 D ActivityThread: Package [org.example.app] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-25 17:27:52.425  1523  1523 D ActivityThread: Package [org.example.app] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-25 17:27:52.425  7375  7375 D ActivityThread: Package [org.example.app] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-25 17:27:52.425  1327  1327 D ActivityThread: Package [org.example.app] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-25 17:27:52.426  1659  1659 D ActivityThread: Package [org.example.app] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-25 17:27:52.426   638   700 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 17:27:52.426   638   700 W IPCThreadState: Sending oneway calls to frozen process.
+12-25 17:27:52.426  2850  2850 D ActivityThread: Package [org.example.app] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-25 17:27:52.426   638   700 W IPCThreadState: Sending oneway calls to frozen process.

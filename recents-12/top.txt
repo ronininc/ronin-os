@@ -1,0 +1,741 @@
+TASK 1000:com.android.settings.root id=14 userId=0
+  ACTIVITY com.android.settings/.homepage.SettingsHomepageActivity 901d941 pid=1064
+    Local Activity 3d3e152 State:
+      mResumed=false mStopped=true mFinished=false
+      mIsInMultiWindowMode=false mIsInPictureInPictureMode=false
+      mChangingConfigurations=false
+      mCurrentConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2400) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} s.1 fontWeightAdjustment=0}
+      mLoadersStarted=true
+      Active Fragments in e477cc:
+        #0: ReportFragment{18f5a15 #0 androidx.lifecycle.LifecycleDispatcher.report_fragment_tag}
+          mFragmentId=#0 mContainerId=#0 mTag=androidx.lifecycle.LifecycleDispatcher.report_fragment_tag
+          mState=3 mIndex=0 mWho=android:fragment:0 mBackStackNesting=0
+          mAdded=true mRemoving=false mFromLayout=false mInLayout=false
+          mHidden=false mDetached=false mMenuVisible=true mHasMenu=false
+          mRetainInstance=false mRetaining=false mUserVisibleHint=true
+          mFragmentManager=FragmentManager{e477cc in HostCallbacks{8b9f12a}}
+          mHost=android.app.Activity$HostCallbacks@8b9f12a
+          Child FragmentManager{f22ab1b in ReportFragment{18f5a15}}:
+            FragmentManager misc state:
+              mHost=android.app.Activity$HostCallbacks@8b9f12a
+              mContainer=android.app.Fragment$1@3c744b8
+              mParent=ReportFragment{18f5a15 #0 androidx.lifecycle.LifecycleDispatcher.report_fragment_tag}
+              mCurState=3 mStateSaved=true mDestroyed=false
+      Added Fragments:
+        #0: ReportFragment{18f5a15 #0 androidx.lifecycle.LifecycleDispatcher.report_fragment_tag}
+      FragmentManager misc state:
+        mHost=android.app.Activity$HostCallbacks@8b9f12a
+        mContainer=android.app.Activity$HostCallbacks@8b9f12a
+        mCurState=3 mStateSaved=true mDestroyed=false
+    ViewRoot:
+      mAdded=true
+      mRemoved=false
+      mStopped=true
+      mPausedForTransition=false
+      mConsumeBatchedInputScheduled=false
+      mConsumeBatchedInputImmediatelyScheduled=false
+      mPendingInputEventCount=0
+      mProcessInputEventsScheduled=false
+      mTraversalScheduled=false
+      mIsAmbientMode=false
+      mUnbufferedInputSource=0
+      mAttachInfo=       AttachInfo:
+        mHasWindowFocus=false
+        mWindowVisibility=8
+        mInTouchMode=true
+        mUnbufferedDispatchRequested=false
+      android.view.ViewRootImpl$NativePreImeInputStage: mQueueLength=0
+      android.view.ViewRootImpl$ImeInputStage: mQueueLength=0
+      android.view.ViewRootImpl$NativePostImeInputStage: mQueueLength=0
+      android.view.ViewRootImpl$WindowInputEventReceiver
+       mInputChannel: 3a12916 com.android.settings/com.android.settings.homepage.SettingsHomepageActivity (client)
+       mSeqMap: {}
+       mReceiverPtr:
+        mInputConsumer:
+          mResampleTouch = true
+          mChannel = 3a12916 com.android.settings/com.android.settings.homepage.SettingsHomepageActivity (client)
+          mMsgDeferred: false
+          Batches:
+              <empty>
+          mSeqChains:
+              <empty>
+          mConsumeTimes:
+              <empty>
+          
+        mBatchedInputEventPending: false
+        mOutboundQueue:
+          <empty>
+        
+    Choreographer:
+      mFrameScheduled=false
+      mLastFrameTime=51148 (5744 ms ago)
+    InsetsController:
+      InsetsState
+        mDisplayFrame=Rect(0, 0 - 1080, 2400)
+        mDisplayCutout=DisplayCutout{insets=Rect(0, 0 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=0 displayHeight=0 density={0.0} cutoutSpec={} rotation={0} scale={0.0}}}}
+        mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=0, center=Point(0, 0)}, RoundedCorner{position=TopRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomLeft, radius=0, center=Point(0, 0)}]}
+        mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(827, 0 - 1043, 63) rotation=0}
+          InsetsSource type=ITYPE_STATUS_BAR frame=[0,0][1080,63] visible=true
+          InsetsSource type=ITYPE_NAVIGATION_BAR frame=[0,2274][1080,2400] visible=true
+          InsetsSource type=ITYPE_LEFT_GESTURES frame=[0,0][0,2400] visible=true
+          InsetsSource type=ITYPE_RIGHT_GESTURES frame=[1080,0][1080,2400] visible=true
+          InsetsSource type=ITYPE_TOP_MANDATORY_GESTURES frame=[0,0][1080,63] visible=true
+          InsetsSource type=ITYPE_BOTTOM_MANDATORY_GESTURES frame=[0,2274][1080,2400] visible=true
+          InsetsSource type=ITYPE_TOP_TAPPABLE_ELEMENT frame=[0,0][1080,63] visible=true
+          InsetsSource type=ITYPE_BOTTOM_TAPPABLE_ELEMENT frame=[0,2274][1080,2400] visible=true
+          InsetsSource type=ITYPE_IME frame=[0,0][0,0] visible=false
+    View Hierarchy:
+      DecorView@1188291[SettingsHomepageActivity]
+        android.widget.LinearLayout{42acd87 V.E...... ......ID 0,0-1080,2274}
+          android.view.ViewStub{c5df5f6 G.E...... ......I. 0,0-0,0 #10201b0 android:id/action_mode_bar_stub}
+          android.widget.FrameLayout{70d63a1 V.E...... ......ID 0,0-1080,2274 #1020002 android:id/content}
+            androidx.coordinatorlayout.widget.CoordinatorLayout{573c1ab V.ED..... ......ID 0,0-1080,2274 #7f0d04d4 app:id/settings_homepage_container}
+              androidx.core.widget.NestedScrollView{effe2bf VFED..... ......ID 0,705-1080,2916 #7f0d0336 app:id/main_content_scrollable_container}
+                android.widget.LinearLayout{b22de1c VFE...... ......ID 0,0-1080,4182 #7f0d029e app:id/homepage_container}
+                  android.widget.FrameLayout{736ddf7 V.E...... ........ 11,0-1069,0 #7f0d017a app:id/contextual_cards_content}
+                  android.widget.FrameLayout{d58fb8f V.E...... ......ID 0,0-1080,4182 #7f0d0335 app:id/main_content}
+                    android.widget.LinearLayout{bd62aee V.E..V... ......ID 0,0-1080,4182 #7f0d016f app:id/container_material}
+                      android.widget.FrameLayout{e07f464 G.E..V... ......ID 0,0-0,0 #7f0d0432 app:id/pinned_header}
+                      android.widget.FrameLayout{f31b6cd V.E..V... ......ID 0,0-1080,4182 #102003f android:id/list_container}
+                        android.widget.LinearLayout{d6b7b82 G.E..V... ......I. 0,0-0,0 #7f0d0327 app:id/loading_container}
+                          android.widget.ProgressBar{ef16293 V.ED.V... ......ID 0,0-0,0}
+                          android.widget.TextView{981f2d0 V.ED.V... ......I. 0,0-0,0}
+                        androidx.recyclerview.widget.RecyclerView{12ff2c9 VFED.V... ......ID 0,0-1080,4182 #7f0d0478 app:id/recycler_view}
+                          android.widget.LinearLayout{dd9cdce VFE..VC.. ......ID 0,0-1080,206 #0}
+                            android.widget.LinearLayout{dc594ef V.E..V... ......ID 63,60-189,145 #7f0d02ac app:id/icon_frame}
+                              androidx.preference.internal.PreferenceImageView{5b6bfc V.ED.V... ......ID 0,11-63,74 #1020006 android:id/icon}
+                            android.widget.RelativeLayout{2bbf285 V.E..V... ......ID 189,0-1038,206}
+                              android.widget.TextView{5c8f8da V.ED.V... ......ID 0,42-436,113 #1020016 android:id/title}
+                              android.widget.TextView{500910b V.ED.V... ......ID 0,113-351,164 #1020010 android:id/summary}
+                            android.widget.LinearLayout{6f14be8 G.E..V... ......I. 0,0-0,0 #1020018 android:id/widget_frame}
+                          android.widget.LinearLayout{74e3201 VFE..VC.. ......ID 0,206-1080,412 #0}
+                            android.widget.LinearLayout{d4dc8a6 V.E..V... ......ID 63,60-189,145 #7f0d02ac app:id/icon_frame}
+                              androidx.preference.internal.PreferenceImageView{3a532e7 V.ED.V... ......ID 0,11-63,74 #1020006 android:id/icon}
+                            android.widget.RelativeLayout{8833e94 V.E..V... ......ID 189,0-1038,206}
+                              android.widget.TextView{76aed3d V.ED.V... ......ID 0,42-447,113 #1020016 android:id/title}
+                              android.widget.TextView{6fdc932 V.ED.V... ......ID 0,113-287,164 #1020010 android:id/summary}
+                            android.widget.LinearLayout{c081683 G.E..V... ......I. 0,0-0,0 #1020018 android:id/widget_frame}
+                          android.widget.LinearLayout{29fb000 VFE..VC.. ......ID 0,412-1080,618 #0}
+                            android.widget.LinearLayout{59e2039 V.E..V... ......ID 63,60-189,145 #7f0d02ac app:id/icon_frame}
+                              androidx.preference.internal.PreferenceImageView{73b467e V.ED.V... ......ID 0,11-63,74 #1020006 android:id/icon}
+                            android.widget.RelativeLayout{72b97df V.E..V... ......ID 189,0-1038,206}
+                              android.widget.TextView{b4fcc2c V.ED.V... ......ID 0,42-122,113 #1020016 android:id/title}
+                              android.widget.TextView{73786f5 V.ED.V... ......ID 0,113-585,164 #1020010 android:id/summary}
+                            android.widget.LinearLayout{4414c8a G.E..V... ......I. 0,0-0,0 #1020018 android:id/widget_frame}
+                          android.widget.LinearLayout{1dbd2fb VFE..VC.. ......ID 0,618-1080,824 #0}
+                            android.widget.LinearLayout{e037f18 V.E..V... ......ID 63,60-189,145 #7f0d02ac app:id/icon_frame}
+                              androidx.preference.internal.PreferenceImageView{cc69d71 V.ED.V... ......ID 0,11-63,74 #1020006 android:id/icon}
+                            android.widget.RelativeLayout{aefa756 V.E..V... ......ID 189,0-1038,206}
+                              android.widget.TextView{f8aa3d7 V.ED.V... ......ID 0,42-300,113 #1020016 android:id/title}
+                              android.widget.TextView{b3d74c4 V.ED.V... ......ID 0,113-556,164 #1020010 android:id/summary}
+                            android.widget.LinearLayout{6569fad G.E..V... ......I. 0,0-0,0 #1020018 android:id/widget_frame}
+                          android.widget.LinearLayout{456e2e2 VFE..VC.. ......ID 0,824-1080,1030 #0}
+                            android.widget.LinearLayout{eeba673 V.E..V... ......ID 63,60-189,145 #7f0d02ac app:id/icon_frame}
+                              androidx.preference.internal.PreferenceImageView{6ff1930 V.ED.V... ......ID 0,11-63,74 #1020006 android:id/icon}
+                            android.widget.RelativeLayout{f6a89a9 V.E..V... ......ID 189,0-1038,206}
+                              android.widget.TextView{8044b2e V.ED.V... ......ID 0,42-168,113 #1020016 android:id/title}
+                              android.widget.TextView{c5036cf V.ED.V... ......ID 0,113-90,164 #1020010 android:id/summary}
+                            android.widget.LinearLayout{1f4985c G.E..V... ......I. 0,0-0,0 #1020018 android:id/widget_frame}
+                          android.widget.LinearLayout{eb91765 VFE..VC.. ......ID 0,1030-1080,1236 #0}
+                            android.widget.LinearLayout{70dec3a V.E..V... ......ID 63,60-189,145 #7f0d02ac app:id/icon_frame}
+                              androidx.preference.internal.PreferenceImageView{dc370eb V.ED.V... ......ID 0,11-63,74 #1020006 android:id/icon}
+                            android.widget.RelativeLayout{960de48 V.E..V... ......ID 189,0-1038,206}
+                              android.widget.TextView{5a8c4e1 V.ED.V... ......ID 0,42-182,113 #1020016 android:id/title}
+                              android.widget.TextView{bde9206 V.ED.V... ......ID 0,113-9,164 #1020010 android:id/summary}
+                            android.widget.LinearLayout{4e630c7 G.E..V... ......I. 0,0-0,0 #1020018 android:id/widget_frame}
+                          android.widget.LinearLayout{9c996f4 VFE..VC.. ......ID 0,1236-1080,1442 #0}
+                            android.widget.LinearLayout{b8bce1d V.E..V... ......ID 63,60-189,145 #7f0d02ac app:id/icon_frame}
+                              androidx.preference.internal.PreferenceImageView{ac1c892 V.ED.V... ......ID 0,11-63,74 #1020006 android:id/icon}
+                            android.widget.RelativeLayout{28b1263 V.E..V... ......ID 189,0-1038,206}
+                              android.widget.TextView{632e60 V.ED.V... ......ID 0,42-412,113 #1020016 android:id/title}
+                              android.widget.TextView{9c2f19 V.ED.V... ......ID 0,113-518,164 #1020010 android:id/summary}
+                            android.widget.LinearLayout{f2fdbde G.E..V... ......I. 0,0-0,0 #1020018 android:id/widget_frame}
+                          android.widget.LinearLayout{81271bf VFE..VC.. ......ID 0,1442-1080,1648 #0}
+                            android.widget.LinearLayout{73cd08c V.E..V... ......ID 63,60-189,145 #7f0d02ac app:id/icon_frame}
+                              androidx.preference.internal.PreferenceImageView{4b7a3d5 V.ED.V... ......ID 0,11-63,74 #1020006 android:id/icon}
+                            android.widget.RelativeLayout{1d9d7ea V.E..V... ......ID 189,0-1038,206}
+                              android.widget.TextView{2866adb V.ED.V... ......ID 0,42-172,113 #1020016 android:id/title}
+                              android.widget.TextView{82c6978 V.ED.V... ......ID 0,113-536,164 #1020010 android:id/summary}
+                            android.widget.LinearLayout{ddba851 G.E..V... ......I. 0,0-0,0 #1020018 android:id/widget_frame}
+                          android.widget.LinearLayout{37588b6 VFE..VC.. ......ID 0,1648-1080,1854 #0}
+                            android.widget.LinearLayout{b76d9b7 V.E..V... ......ID 63,60-189,145 #7f0d02ac app:id/icon_frame}
+                              androidx.preference.internal.PreferenceImageView{27aa524 V.ED.V... ......ID 0,11-63,74 #1020006 android:id/icon}
+                            android.widget.RelativeLayout{a61788d V.E..V... ......ID 189,0-1038,206}
+                              android.widget.TextView{8497a42 V.ED.V... ......ID 0,42-406,113 #1020016 android:id/title}
+                              android.widget.TextView{b955a53 V.ED.V... ......ID 0,113-496,164 #1020010 android:id/summary}
+                            android.widget.LinearLayout{f4eef90 G.E..V... ......I. 0,0-0,0 #1020018 android:id/widget_frame}
+                          android.widget.LinearLayout{afa1089 VFE..VC.. ......ID 0,1854-1080,2060 #0}
+                            android.widget.LinearLayout{78f88e V.E..V... ......ID 63,60-189,145 #7f0d02ac app:id/icon_frame}
+                              androidx.preference.internal.PreferenceImageView{b1148af V.ED.V... ......ID 0,11-63,74 #1020006 android:id/icon}
+                            android.widget.RelativeLayout{db74bc V.E..V... ......ID 189,0-1038,206}
+                              android.widget.TextView{6a2c45 V.ED.V... ......ID 0,42-297,113 #1020016 android:id/title}
+                              android.widget.TextView{9100f9a V.ED.V... ......ID 0,113-416,164 #1020010 android:id/summary}
+                            android.widget.LinearLayout{bb3c0cb G.E..V... ......I. 0,0-0,0 #1020018 android:id/widget_frame}
+                          android.widget.LinearLayout{84920a8 VFE..VC.. ......ID 0,2060-1080,2266 #0}
+                            android.widget.LinearLayout{90647c1 V.E..V... ......ID 63,60-189,145 #7f0d02ac app:id/icon_frame}
+                              androidx.preference.internal.PreferenceImageView{1cf8b66 V.ED.V... ......ID 0,11-63,74 #1020006 android:id/icon}
+                            android.widget.RelativeLayout{8bb9ea7 V.E..V... ......ID 189,0-1038,206}
+                              android.widget.TextView{e639f54 V.ED.V... ......ID 0,42-189,113 #1020016 android:id/title}
+                              android.widget.TextView{9ee9efd V.ED.V... ......ID 0,113-672,164 #1020010 android:id/summary}
+                            android.widget.LinearLayout{3b8f7f2 G.E..V... ......I. 0,0-0,0 #1020018 android:id/widget_frame}
+                          android.widget.LinearLayout{8797e43 VFE..VC.. ......ID 0,2266-1080,2472 #0}
+                            android.widget.LinearLayout{b055cc0 V.E..V... ......ID 63,60-189,145 #7f0d02ac app:id/icon_frame}
+                              androidx.preference.internal.PreferenceImageView{b2df9 V.ED.V... ......ID 0,11-63,74 #1020006 android:id/icon}
+                            android.widget.RelativeLayout{45aa13e V.E..V... ......ID 189,0-1038,206}
+                              android.widget.TextView{babbb9f V.ED.V... ......ID 0,42-172,113 #1020016 android:id/title}
+                              android.widget.TextView{74384ec V.ED.V... ......ID 0,113-716,164 #1020010 android:id/summary}
+                            android.widget.LinearLayout{4c7b0b5 G.E..V... ......I. 0,0-0,0 #1020018 android:id/widget_frame}
+                          android.widget.LinearLayout{1db934a VFE..VC.. ......ID 0,2472-1080,2678 #0}
+                            android.widget.LinearLayout{69a72bb V.E..V... ......ID 63,60-189,145 #7f0d02ac app:id/icon_frame}
+                              androidx.preference.internal.PreferenceImageView{65a03d8 V.ED.V... ......ID 0,11-63,74 #1020006 android:id/icon}
+                            android.widget.RelativeLayout{28fa331 V.E..V... ......ID 189,0-1038,206}
+                              android.widget.TextView{3c79a16 V.ED.V... ......ID 0,42-205,113 #1020016 android:id/title}
+                              android.widget.TextView{ff37f97 V.ED.V... ......ID 0,113-578,164 #1020010 android:id/summary}
+                            android.widget.LinearLayout{1578584 G.E..V... ......I. 0,0-0,0 #1020018 android:id/widget_frame}
+                          android.widget.LinearLayout{50a416d VFE..VC.. ......ID 0,2678-1080,2884 #0}
+                            android.widget.LinearLayout{c9b41a2 V.E..V... ......ID 63,60-189,145 #7f0d02ac app:id/icon_frame}
+                              androidx.preference.internal.PreferenceImageView{1667e33 V.ED.V... ......ID 0,11-63,74 #1020006 android:id/icon}
+                            android.widget.RelativeLayout{18975f0 V.E..V... ......ID 189,0-1038,206}
+                              android.widget.TextView{1168769 V.ED.V... ......ID 0,42-466,113 #1020016 android:id/title}
+                              android.widget.TextView{80fd5ee V.ED.V... ......ID 0,113-590,164 #1020010 android:id/summary}
+                            android.widget.LinearLayout{600ca8f G.E..V... ......I. 0,0-0,0 #1020018 android:id/widget_frame}
+                          android.widget.LinearLayout{5a8011c VFE..VC.. ......ID 0,2884-1080,3090 #0}
+                            android.widget.LinearLayout{873125 V.E..V... ......ID 63,60-189,145 #7f0d02ac app:id/icon_frame}
+                              androidx.preference.internal.PreferenceImageView{22762fa V.ED.V... ......ID 0,11-63,74 #1020006 android:id/icon}
+                            android.widget.RelativeLayout{24980ab V.E..V... ......ID 189,0-1038,206}
+                              android.widget.TextView{dc21308 V.ED.V... ......ID 0,42-537,113 #1020016 android:id/title}
+                              android.widget.TextView{d9ebaa1 V.ED.V... ......ID 0,113-710,164 #1020010 android:id/summary}
+                            android.widget.LinearLayout{2f8b4c6 G.E..V... ......I. 0,0-0,0 #1020018 android:id/widget_frame}
+                          android.widget.LinearLayout{21d7c87 VFE..VC.. ......ID 0,3090-1080,3358 #0}
+                            android.widget.LinearLayout{9e957b4 V.E..V... ......ID 63,91-189,176 #7f0d02ac app:id/icon_frame}
+                              androidx.preference.internal.PreferenceImageView{a4b5fdd V.ED.V... ......ID 0,11-63,74 #1020006 android:id/icon}
+                            android.widget.RelativeLayout{b3b5752 V.E..V... ......ID 189,0-1038,268}
+                              android.widget.TextView{84b5a23 V.ED.V... ......ID 0,42-849,175 #1020016 android:id/title}
+                              android.widget.TextView{79e3b20 V.ED.V... ......ID 0,175-715,226 #1020010 android:id/summary}
+                            android.widget.LinearLayout{f231cd9 G.E..V... ......I. 0,0-0,0 #1020018 android:id/widget_frame}
+                          android.widget.LinearLayout{d93969e VFE..VC.. ......ID 0,3358-1080,3564 #0}
+                            android.widget.LinearLayout{bef757f V.E..V... ......ID 63,60-189,145 #7f0d02ac app:id/icon_frame}
+                              androidx.preference.internal.PreferenceImageView{9fbe94c V.ED.V... ......ID 0,11-63,74 #1020006 android:id/icon}
+                            android.widget.RelativeLayout{e1fad95 V.E..V... ......ID 189,0-1038,206}
+                              android.widget.TextView{9e7eaa V.ED.V... ......ID 0,42-167,113 #1020016 android:id/title}
+                              android.widget.TextView{f8fea9b V.ED.V... ......ID 0,113-379,164 #1020010 android:id/summary}
+                            android.widget.LinearLayout{8a44e38 G.E..V... ......I. 0,0-0,0 #1020018 android:id/widget_frame}
+                          android.widget.LinearLayout{51a8e11 VFE..VC.. ......ID 0,3564-1080,3770 #0}
+                            android.widget.LinearLayout{5bddb76 V.E..V... ......ID 63,60-189,145 #7f0d02ac app:id/icon_frame}
+                              androidx.preference.internal.PreferenceImageView{df89577 V.ED.V... ......ID 0,11-63,74 #1020006 android:id/icon}
+                            android.widget.RelativeLayout{16c15e4 V.E..V... ......ID 189,0-1038,206}
+                              android.widget.TextView{c08fa4d V.ED.V... ......ID 0,42-174,113 #1020016 android:id/title}
+                              android.widget.TextView{a43902 V.ED.V... ......ID 0,113-566,164 #1020010 android:id/summary}
+                            android.widget.LinearLayout{8d71213 G.E..V... ......I. 0,0-0,0 #1020018 android:id/widget_frame}
+                          android.widget.LinearLayout{8c6ac50 VFE..VC.. ......ID 0,3770-1080,3976 #0}
+                            android.widget.LinearLayout{af7ee49 V.E..V... ......ID 63,60-189,145 #7f0d02ac app:id/icon_frame}
+                              androidx.preference.internal.PreferenceImageView{ba0e34e V.ED.V... ......ID 0,11-63,74 #1020006 android:id/icon}
+                            android.widget.RelativeLayout{516bc6f V.E..V... ......ID 189,0-1038,206}
+                              android.widget.TextView{4f23d7c V.ED.V... ......ID 0,42-540,113 #1020016 android:id/title}
+                              android.widget.TextView{3c82605 V.ED.V... ......ID 0,113-377,164 #1020010 android:id/summary}
+                            android.widget.LinearLayout{4abe65a G.E..V... ......I. 0,0-0,0 #1020018 android:id/widget_frame}
+                          android.widget.LinearLayout{fcb08b VFE..VC.. ......ID 0,3976-1080,4182 #0}
+                            android.widget.LinearLayout{fe3b568 V.E..V... ......ID 63,60-189,145 #7f0d02ac app:id/icon_frame}
+                              androidx.preference.internal.PreferenceImageView{baa1d81 V.ED.V... ......ID 0,11-63,74 #1020006 android:id/icon}
+                            android.widget.RelativeLayout{f320e26 V.E..V... ......ID 189,0-1038,206}
+                              android.widget.TextView{3ca67 V.ED.V... ......ID 0,42-344,113 #1020016 android:id/title}
+                              android.widget.TextView{bf2c014 V.ED.V... ......ID 0,113-437,164 #1020010 android:id/summary}
+                            android.widget.LinearLayout{5a10bd G.E..V... ......I. 0,0-0,0 #1020018 android:id/widget_frame}
+                      android.widget.TextView{6a0e6b2 G.ED.V... ......I. 0,0-0,0 #1020004 android:id/empty}
+                      android.widget.LinearLayout{878a603 G.E..V... ......I. 0,0-0,0 #7f0d058b app:id/tab_container}
+                        com.google.android.material.tabs.TabLayout{745c980 VFED.V... ......I. 0,0-0,0 #7f0d058c app:id/tabs}
+                          com.google.android.material.tabs.TabLayout$SlidingTabIndicator{51bfbb9 V.ED.V... ......I. 0,0-0,0}
+                        androidx.viewpager.widget.ViewPager{db2bbfe VFED.V... ......I. 0,0-0,0 #7f0d0612 app:id/view_pager}
+              com.google.android.material.appbar.AppBarLayout{8c3ed8c V.E...... ......ID 0,63-1080,705 #7f0d008d app:id/app_bar}
+                android.widget.LinearLayout{ed59f5f V.E...... .......D 0,0-1080,642 #7f0d008e app:id/app_bar_container}
+                  android.widget.ImageView{9fdfdac VFED..C.. ......ID 891,147-1017,273 #7f0d0034 app:id/account_avatar}
+                  android.widget.TextView{3779a75 V.ED..... ........ 63,273-408,400 #7f0d02a0 app:id/homepage_title}
+                  android.widget.FrameLayout{67a9a0a G.E...... ......I. 0,0-0,0 #7f0d0574 app:id/suggestion_content}
+                    com.google.android.material.card.MaterialCardView{aded27b V.E...... ......I. 0,0-0,0 #7f0d0573 app:id/suggestion_card}
+                      android.widget.LinearLayout{b234898 V.E...... ......I. 0,0-0,0 #7f0d0136 app:id/card_container}
+                        android.widget.ImageView{bb468f1 V.ED..... ......I. 0,0-0,0 #1020006 android:id/icon}
+                        android.widget.LinearLayout{f304cd6 V.E...... ......I. 0,0-0,0 #7f0d05a7 app:id/text_container}
+                          android.widget.TextView{27e1b57 V.ED..... ......ID 0,0-0,0 #1020016 android:id/title}
+                          android.widget.TextView{8505644 V.ED..... ......ID 0,0-0,0 #1020010 android:id/summary}
+                  android.widget.LinearLayout{115a32d V.E...... .......D 42,463-1038,600}
+                    com.google.android.material.card.MaterialCardView{fbc6062 V.E...... ......ID 0,0-996,137 #7f0d04b6 app:id/search_bar}
+                      android.widget.Toolbar{65f15f3 VFE...C.. ......ID 0,0-996,137 #7f0d04b2 app:id/search_action_bar}
+                        android.widget.ImageButton{c1e92b0 VFED..... ......ID 11,0-158,137}
+                        android.widget.TextView{dd64529 V.ED..... ........ 158,33-511,104 #7f0d04b3 app:id/search_action_bar_title}
+        android.view.View{40420ae V.ED..... ......ID 0,2274-1080,2400 #1020030 android:id/navigationBarBackground}
+        android.view.View{c4b1e4f V.ED..... ......ID 0,0-1080,63 #102002f android:id/statusBarBackground}
+    Looper (main, tid 2) {f5229dc}
+      Message 0: { when=+2s477ms callback=android.permission.PermissionControllerManager$1 target=android.os.Handler }
+      (Total messages: 1, polling=false, quitting=false)
+    AutofillManager:
+      sessionId: 2147483647
+      state: UNKNOWN
+      context: com.android.settings.homepage.SettingsHomepageActivity@3d3e152
+      service client: null
+      client: com.android.settings.homepage.SettingsHomepageActivity@3d3e152 (android.os.BinderProxy@ddd0416)
+      enabled: false
+      enabledAugmentedOnly: false
+      hasService: true
+      hasCallback: false
+      onInvisibleCalled false
+      last autofilled data: null
+      id of last fill UI shown: null
+      tracked views: null
+      fillable ids: null
+      entered ids: null
+      save trigger id: null
+      save on finish(): false
+      compat mode enabled: false
+      debug: false verbose: false
+    Autofill Compat Mode: false
+    No ContentCaptureManager
+    No UiTranslationController
+    ResourcesManager:
+      total apks: 2
+      resources: 6
+      resource impls: 4
+    Local FragmentActivity 3d3e152 State:
+      mCreated=true mResumed=false mStopped=true    Active Fragments:    TopLevelSettings{ae50ae5} (0da012b3-8ea4-4ac6-a961-a22ddba176a2) id=0x7f0d0335}
+        mFragmentId=#7f0d0335 mContainerId=#7f0d0335 mTag=null
+        mState=4 mWho=0da012b3-8ea4-4ac6-a961-a22ddba176a2 mBackStackNesting=0
+        mAdded=true mRemoving=false mFromLayout=false mInLayout=false
+        mHidden=false mDetached=false mMenuVisible=true mHasMenu=true
+        mRetainInstance=false mUserVisibleHint=true
+        mFragmentManager=FragmentManager{ef599ba in HostCallbacks{345506b}}}
+        mHost=androidx.fragment.app.FragmentActivity$HostCallbacks@345506b
+        mArguments=Bundle[{need_search_icon_in_action_bar=false}]
+        mSavedViewState={16908292=android.view.AbsSavedState$1@c607c8, 16908351=android.view.AbsSavedState$1@c607c8, 2131558767=android.view.AbsSavedState$1@c607c8, 2131559207=android.view.AbsSavedState$1@c607c8, 2131559474=android.view.AbsSavedState$1@c607c8, 2131559544=androidx.recyclerview.widget.RecyclerView$SavedState@7607061, 2131559819=android.view.AbsSavedState$1@c607c8, 2131559820=HorizontalScrollView.SavedState{2539786 scrollPosition=0}, 2131559954=FragmentPager.SavedState{d668847 position=0}}
+        mSavedViewRegistryState=Bundle[{androidx.lifecycle.BundlableSavedStateRegistry.key=Bundle[{}]}]
+        mContainer=android.widget.FrameLayout{d58fb8f V.E...... ......ID 0,0-1080,4182 #7f0d0335 app:id/main_content}
+        mView=android.widget.LinearLayout{bd62aee V.E..V... ......ID 0,0-1080,4182 #7f0d016f app:id/container_material}
+        Child FragmentManager{17d874 in TopLevelSettings{ae50ae5}}}:
+          Back Stack Index: 0
+          FragmentManager misc state:
+            mHost=androidx.fragment.app.FragmentActivity$HostCallbacks@345506b
+            mContainer=androidx.fragment.app.Fragment$4@bd2b19d
+            mParent=TopLevelSettings{ae50ae5} (0da012b3-8ea4-4ac6-a961-a22ddba176a2) id=0x7f0d0335}
+            mCurState=4 mStateSaved=true mStopped=true mDestroyed=false
+    ContextualSuggestionFragment{741a612} (fd7cdf32-1611-48b5-8fba-b4573f891ae0) id=0x7f0d0574}
+        mFragmentId=#7f0d0574 mContainerId=#7f0d0574 mTag=null
+        mState=4 mWho=fd7cdf32-1611-48b5-8fba-b4573f891ae0 mBackStackNesting=0
+        mAdded=true mRemoving=false mFromLayout=false mInLayout=false
+        mHidden=false mDetached=false mMenuVisible=true mHasMenu=false
+        mRetainInstance=false mUserVisibleHint=true
+        mFragmentManager=FragmentManager{ef599ba in HostCallbacks{345506b}}}
+        mHost=androidx.fragment.app.FragmentActivity$HostCallbacks@345506b
+        mContainer=android.widget.FrameLayout{67a9a0a G.E...... ......I. 0,0-0,0 #7f0d0574 app:id/suggestion_content}
+        Child FragmentManager{b7961e3 in ContextualSuggestionFragment{741a612}}}:
+          Back Stack Index: 0
+          FragmentManager misc state:
+            mHost=androidx.fragment.app.FragmentActivity$HostCallbacks@345506b
+            mContainer=androidx.fragment.app.Fragment$4@71407e0
+            mParent=ContextualSuggestionFragment{741a612} (fd7cdf32-1611-48b5-8fba-b4573f891ae0) id=0x7f0d0574}
+            mCurState=4 mStateSaved=true mStopped=true mDestroyed=false
+    Added Fragments:
+      #0: ContextualSuggestionFragment{741a612} (fd7cdf32-1611-48b5-8fba-b4573f891ae0) id=0x7f0d0574}
+      #1: TopLevelSettings{ae50ae5} (0da012b3-8ea4-4ac6-a961-a22ddba176a2) id=0x7f0d0335}
+    Back Stack Index: 0
+    FragmentManager misc state:
+      mHost=androidx.fragment.app.FragmentActivity$HostCallbacks@345506b
+      mContainer=androidx.fragment.app.FragmentActivity$HostCallbacks@345506b
+      mCurState=4 mStateSaved=true mStopped=true mDestroyed=false
+
+TASK null id=16 userId=0
+  ACTIVITY com.google.android.apps.nexuslauncher/com.android.quickstep.RecentsActivity 9fa938e pid=1008
+    Local Activity d2ddfc7 State:
+      mResumed=false mStopped=false mFinished=false
+      mIsInMultiWindowMode=false mIsInPictureInPictureMode=false
+      mChangingConfigurations=false
+      mCurrentConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2400) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=recents mAlwaysOnTop=undefined mRotation=ROTATION_0} s.2 fontWeightAdjustment=0}
+      mLoadersStarted=true
+      FragmentManager misc state:
+        mHost=android.app.Activity$HostCallbacks@52558e4
+        mContainer=android.app.Activity$HostCallbacks@52558e4
+        mCurState=4 mStateSaved=false mDestroyed=false
+    ViewRoot:
+      mAdded=true
+      mRemoved=false
+      mStopped=false
+      mPausedForTransition=false
+      mConsumeBatchedInputScheduled=false
+      mConsumeBatchedInputImmediatelyScheduled=false
+      mPendingInputEventCount=0
+      mProcessInputEventsScheduled=false
+      mTraversalScheduled=false
+      mIsAmbientMode=false
+      mUnbufferedInputSource=0
+      mAttachInfo=       AttachInfo:
+        mHasWindowFocus=false
+        mWindowVisibility=0
+        mInTouchMode=true
+        mUnbufferedDispatchRequested=false
+      android.view.ViewRootImpl$NativePreImeInputStage: mQueueLength=0
+      android.view.ViewRootImpl$ImeInputStage: mQueueLength=0
+      android.view.ViewRootImpl$NativePostImeInputStage: mQueueLength=0
+      android.view.ViewRootImpl$WindowInputEventReceiver
+       mInputChannel: 397a2f2 com.google.android.apps.nexuslauncher/com.android.quickstep.RecentsActivity (client)
+       mSeqMap: {}
+       mReceiverPtr:
+        mInputConsumer:
+          mResampleTouch = true
+          mChannel = 397a2f2 com.google.android.apps.nexuslauncher/com.android.quickstep.RecentsActivity (client)
+          mMsgDeferred: false
+          Batches:
+              <empty>
+          mSeqChains:
+              <empty>
+          mConsumeTimes:
+              <empty>
+          
+        mBatchedInputEventPending: false
+        mOutboundQueue:
+          <empty>
+        
+    Choreographer:
+      mFrameScheduled=false
+      mLastFrameTime=52848 (4067 ms ago)
+    InsetsController:
+      InsetsState
+        mDisplayFrame=Rect(0, 0 - 1080, 2400)
+        mDisplayCutout=DisplayCutout{insets=Rect(0, 0 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=0 displayHeight=0 density={0.0} cutoutSpec={} rotation={0} scale={0.0}}}}
+        mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=0, center=Point(0, 0)}, RoundedCorner{position=TopRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomLeft, radius=0, center=Point(0, 0)}]}
+        mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(827, 0 - 1043, 63) rotation=0}
+          InsetsSource type=ITYPE_STATUS_BAR frame=[0,0][1080,63] visible=true
+          InsetsSource type=ITYPE_NAVIGATION_BAR frame=[0,2274][1080,2400] visible=true
+          InsetsSource type=ITYPE_LEFT_GESTURES frame=[0,0][0,2400] visible=true
+          InsetsSource type=ITYPE_RIGHT_GESTURES frame=[1080,0][1080,2400] visible=true
+          InsetsSource type=ITYPE_TOP_MANDATORY_GESTURES frame=[0,0][1080,63] visible=true
+          InsetsSource type=ITYPE_BOTTOM_MANDATORY_GESTURES frame=[0,2274][1080,2400] visible=true
+          InsetsSource type=ITYPE_TOP_TAPPABLE_ELEMENT frame=[0,0][1080,63] visible=true
+          InsetsSource type=ITYPE_BOTTOM_TAPPABLE_ELEMENT frame=[0,2274][1080,2400] visible=true
+          InsetsSource type=ITYPE_IME frame=[0,0][0,0] visible=false
+    View Hierarchy:
+      DecorView@654814d[RecentsActivity]
+        android.widget.LinearLayout{feeb402 V.E...... ........ 0,0-1080,2400}
+          android.view.ViewStub{f077113 G.E...... ......I. 0,0-0,0 #10201b0 android:id/action_mode_bar_stub}
+          android.widget.FrameLayout{2511f50 V.E...... ........ 0,0-1080,2400 #1020002 android:id/content}
+            com.android.launcher3.LauncherRootView{bf4e549 V.E...... ........ 0,0-1080,2400}
+              com.android.quickstep.views.SplitPlaceholderView{4980e4e G.E...... ......ID 0,0-0,0 #7f0a01a6 app:id/split_placeholder}
+              com.android.quickstep.fallback.RecentsDragLayer{76e0b6f V.E...... ........ 0,0-1080,2400 #7f0a00bc app:id/drag_layer}
+                com.android.launcher3.views.ScrimView{830e07c V.ED..... ........ 0,0-1080,2400 #7f0a0165 app:id/scrim_view}
+                com.android.quickstep.fallback.FallbackRecentsView{d1d8d05 V.ED..... ........ 0,0-1080,2400 #7f0a0140 app:id/overview_panel}
+                  com.android.quickstep.views.TaskView{d6ac15a VFE...C.. ........ 1222,101-1956,1942}
+                    com.android.quickstep.views.TaskThumbnailView{60ee9db V.ED..... ........ 0,210-734,1841 #7f0a019c app:id/snapshot}
+                    com.android.quickstep.views.IconView{2f9ef8b V.ED..CL. ........ 304,42-430,168 #7f0a0104 app:id/icon}
+                  com.android.quickstep.views.TaskView{be98868 VFE...C.. ........ 446,101-1180,1942}
+                    com.android.quickstep.views.TaskThumbnailView{9fc7c78 V.ED..... ........ 0,210-734,1841 #7f0a019c app:id/snapshot}
+                    com.android.quickstep.views.IconView{26ef481 V.ED..CL. ........ 304,42-430,168 #7f0a0104 app:id/icon}
+                  com.android.quickstep.views.ClearAllButton{4839926 VFED..... ........ 173,958-404,1084 #7f0a0095 app:id/clear_all}
+                com.google.android.apps.nexuslauncher.overview.NexusOverviewActionsView{e15f967 V........ ........ 0,2106-1080,2400 #7f0a013f app:id/overview_actions_view}
+                  android.widget.LinearLayout{e02c314 V........ ........ 0,21-1080,147 #7f0a0038 app:id/action_buttons}
+                    android.widget.Space{41557bd I..D..... ......I. 0,0-222,126 #7f0a019e app:id/space_start_screenshot}
+                    android.widget.Button{70021b2 VF.D..C.. ........ 222,0-544,126 #7f0a0050 app:id/action_screenshot}
+                    android.widget.Space{6fec503 I..D..... ......I. 544,0-618,3}
+                    android.widget.Button{dd2fc80 VF.D..C.. ........ 618,0-856,126 #7f0a0051 app:id/action_select}
+                    android.widget.Space{6c4b2b9 I..D..... ......I. 856,0-1080,126 #7f0a019d app:id/space_end_select}
+                    android.widget.Button{44aa6fe GF.D..C.. ......I. 0,0-0,0 #7f0a0053 app:id/action_share}
+                    android.widget.Button{91eae5f GF.D..C.. ......I. 0,0-0,0 #7f0a003a app:id/action_content_push}
+                    android.widget.Space{7ab60ac G..D..... ......I. 0,0-0,0 #7f0a013b app:id/oav_three_button_space}
+                  android.widget.FrameLayout{c74c175 G........ ......I. 0,0-0,0 #7f0a0186 app:id/select_mode_buttons}
+                    android.widget.ImageButton{626350a VF.D..C.. ......I. 0,0-0,0 #7f0a0098 app:id/close}
+                  com.google.android.apps.nexuslauncher.overview.ShareTargetsView{229d17b I........ ......I. 0,42-1080,42 #7f0a018c app:id/share_targets_view}
+    Looper (main, tid 2) {9c3db98}
+      (Total messages: 0, polling=false, quitting=false)
+    AutofillManager:
+      sessionId: 2147483647
+      state: UNKNOWN
+      context: com.android.quickstep.RecentsActivity@d2ddfc7
+      service client: null
+      client: com.android.quickstep.RecentsActivity@d2ddfc7 (android.os.BinderProxy@64fd00b)
+      enabled: false
+      enabledAugmentedOnly: false
+      hasService: true
+      hasCallback: false
+      onInvisibleCalled false
+      last autofilled data: null
+      id of last fill UI shown: null
+      tracked views: null
+      fillable ids: null
+      entered ids: null
+      save trigger id: null
+      save on finish(): false
+      options: logLvl=2, compatMode=false, augmented=false, appDisabledExpiration=0
+      compat mode enabled: false
+      debug: true verbose: false
+    Autofill Compat Mode: false
+    No ContentCaptureManager
+    No UiTranslationController
+    ResourcesManager:
+      total apks: 4
+      resources: 12
+      resource impls: 7
+    Misc:
+    	deviceProfile isTransposed=false
+    	orientation=1
+    	mSystemUiController: mStates=[10, 5, 0, 0, 0]
+    	mActivityFlags: 17
+    	mForceInvisible: 0
+
+TASK 10145:org.ronininc.home.test id=12 userId=0
+  ACTIVITY org.ronininc.home.test/org.ronininc.home.MainActivity f4526c3 pid=2580
+    Local Activity 5f201d6 State:
+      mResumed=true mStopped=false mFinished=false
+      mIsInMultiWindowMode=false mIsInPictureInPictureMode=false
+      mChangingConfigurations=false
+      mCurrentConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2274) mMaxBounds=Rect(0, 0 - 1080, 2400) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0} s.2 fontWeightAdjustment=0}
+      mLoadersStarted=true
+      FragmentManager misc state:
+        mHost=android.app.Activity$HostCallbacks@3a532e7
+        mContainer=android.app.Activity$HostCallbacks@3a532e7
+        mCurState=5 mStateSaved=false mDestroyed=false
+    ViewRoot:
+      mAdded=true
+      mRemoved=false
+      mStopped=false
+      mPausedForTransition=false
+      mConsumeBatchedInputScheduled=false
+      mConsumeBatchedInputImmediatelyScheduled=false
+      mPendingInputEventCount=0
+      mProcessInputEventsScheduled=false
+      mTraversalScheduled=false
+      mIsAmbientMode=false
+      mUnbufferedInputSource=0
+      mAttachInfo=       AttachInfo:
+        mHasWindowFocus=false
+        mWindowVisibility=0
+        mInTouchMode=true
+        mUnbufferedDispatchRequested=false
+      android.view.ViewRootImpl$NativePreImeInputStage: mQueueLength=0
+      android.view.ViewRootImpl$ImeInputStage: mQueueLength=0
+      android.view.ViewRootImpl$NativePostImeInputStage: mQueueLength=0
+      android.view.ViewRootImpl$WindowInputEventReceiver
+       mInputChannel: 58f10ce org.ronininc.home.test/org.ronininc.home.MainActivity (client)
+       mSeqMap: {}
+       mReceiverPtr:
+        mInputConsumer:
+          mResampleTouch = true
+          mChannel = 58f10ce org.ronininc.home.test/org.ronininc.home.MainActivity (client)
+          mMsgDeferred: false
+          Batches:
+              <empty>
+          mSeqChains:
+              <empty>
+          mConsumeTimes:
+              <empty>
+          
+        mBatchedInputEventPending: false
+        mOutboundQueue:
+          <empty>
+        
+    Choreographer:
+      mFrameScheduled=false
+      mLastFrameTime=52132 (4785 ms ago)
+    InsetsController:
+      InsetsState
+        mDisplayFrame=Rect(0, 0 - 1080, 2400)
+        mDisplayCutout=DisplayCutout{insets=Rect(0, 0 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=0 displayHeight=0 density={0.0} cutoutSpec={} rotation={0} scale={0.0}}}}
+        mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=0, center=Point(0, 0)}, RoundedCorner{position=TopRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomRight, radius=0, center=Point(0, 0)}, RoundedCorner{position=BottomLeft, radius=0, center=Point(0, 0)}]}
+        mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(827, 0 - 1043, 63) rotation=0}
+          InsetsSource type=ITYPE_STATUS_BAR frame=[0,0][1080,63] visible=true
+          InsetsSource type=ITYPE_NAVIGATION_BAR frame=[0,2274][1080,2400] visible=true
+          InsetsSource type=ITYPE_LEFT_GESTURES frame=[0,0][0,2400] visible=true
+          InsetsSource type=ITYPE_RIGHT_GESTURES frame=[1080,0][1080,2400] visible=true
+          InsetsSource type=ITYPE_TOP_MANDATORY_GESTURES frame=[0,0][1080,63] visible=true
+          InsetsSource type=ITYPE_BOTTOM_MANDATORY_GESTURES frame=[0,2274][1080,2400] visible=true
+          InsetsSource type=ITYPE_TOP_TAPPABLE_ELEMENT frame=[0,0][1080,63] visible=true
+          InsetsSource type=ITYPE_BOTTOM_TAPPABLE_ELEMENT frame=[0,2274][1080,2400] visible=true
+          InsetsSource type=ITYPE_IME frame=[0,0][0,0] visible=false
+    View Hierarchy:
+      DecorView@8833e94[MainActivity]
+        android.widget.LinearLayout{76aed3d V.E...... ........ 0,0-1080,2400}
+          android.view.ViewStub{6fdc932 G.E...... ......I. 0,0-0,0 #10201b0 android:id/action_mode_bar_stub}
+          android.widget.FrameLayout{c081683 V.E...... ........ 0,0-1080,2400 #1020002 android:id/content}
+            android.widget.FrameLayout{29fb000 V.E...... ........ 0,0-1080,2400}
+              android.view.View{59e2039 V.ED..... ........ 0,0-1080,231}
+              android.widget.LinearLayout{73b467e V.E...... ........ 0,0-1080,2400}
+                org.ronininc.home.HomePager{72b97df V.E...... ........ 45,95-1035,1979}
+                  android.widget.LinearLayout{b4fcc2c V.E...... ........ 0,0-990,1884}
+                    android.widget.LinearLayout{73786f5 V.E...... ........ 26,32-964,158}
+                      org.ronininc.home.FitText{4414c8a V.ED..... ........ 0,0-744,126}
+                      org.ronininc.home.FitText{1dbd2fb VFED..C.. ........ 744,5-938,121}
+                    android.widget.LinearLayout{e037f18 V.E...... ........ 39,171-951,800}
+                      android.widget.LinearLayout{cc69d71 V.E...... ........ 37,21-875,126}
+                        org.ronininc.home.FitText{aefa756 V.ED..... ........ 0,10-659,94}
+                        android.widget.TextView{f8aa3d7 VFED..C.. ........ 659,0-838,105}
+                      android.widget.LinearLayout{b3d74c4 VFE...C.. ........ 37,126-875,608}
+                        org.ronininc.home.MissionGlyph{6569fad V.ED..... ........ 0,0-231,482}
+                        android.widget.TextView{456e2e2 V.ED..... ........ 231,0-838,482}
+                    android.widget.LinearLayout{eeba673 V.E...... ........ 26,813-964,1162}
+                      org.ronininc.home.FavoriteCard{6ff1930 VFE...CL. ........ 13,16-456,333}
+                        android.widget.FrameLayout{f6a89a9 V.E...... ........ 32,26-411,225}
+                          android.widget.ImageView{8044b2e V.ED..... ........ 89,0-289,199}
+                        org.ronininc.home.FitText{c5036cf V.ED..... ........ 32,225-411,296}
+                      org.ronininc.home.FavoriteCard{1f4985c VFE...CL. ........ 482,16-925,333}
+                        android.widget.FrameLayout{eb91765 V.E...... ........ 32,26-411,225}
+                          android.widget.ImageView{70dec3a V.ED..... ........ 89,0-289,199}
+                        org.ronininc.home.FitText{dc370eb V.ED..... ........ 32,225-411,296}
+                    android.widget.LinearLayout{960de48 V.E...... ........ 26,1162-964,1512}
+                      org.ronininc.home.FavoriteCard{5a8c4e1 VFE...CL. ........ 13,16-456,334}
+                        android.widget.FrameLayout{bde9206 V.E...... ........ 32,26-411,226}
+                          android.widget.ImageView{4e630c7 V.ED..... ........ 89,0-289,200}
+                        org.ronininc.home.FitText{9c996f4 V.ED..... ........ 32,226-411,297}
+                      org.ronininc.home.FavoriteCard{b8bce1d VFE...CL. ........ 482,16-925,334}
+                        android.widget.FrameLayout{ac1c892 V.E...... ........ 32,26-411,226}
+                          android.widget.ImageView{28b1263 V.ED..... ........ 89,0-289,200}
+                        org.ronininc.home.FitText{632e60 V.ED..... ........ 32,226-411,297}
+                    android.widget.LinearLayout{9c2f19 V.E...... ........ 26,1512-964,1862}
+                      org.ronininc.home.FavoriteCard{f2fdbde VFE...CL. ........ 13,16-456,334}
+                        android.widget.FrameLayout{81271bf V.E...... ........ 32,26-411,226}
+                          android.widget.ImageView{73cd08c V.ED..... ........ 89,0-289,200}
+                        org.ronininc.home.FitText{4b7a3d5 V.ED..... ........ 32,226-411,297}
+                      org.ronininc.home.FavoriteCard{1d9d7ea VFE...CL. ........ 482,16-925,334}
+                        android.widget.FrameLayout{2866adb V.E...... ........ 32,26-411,226}
+                          android.widget.ImageView{82c6978 V.ED..... ........ 89,0-289,200}
+                        org.ronininc.home.FitText{ddba851 V.ED..... ........ 32,226-411,297}
+                  android.widget.LinearLayout{37588b6 V.E...... ........ 990,0-1980,1884}
+                    android.widget.LinearLayout{b76d9b7 V.E...... ........ 29,42-961,346}
+                      org.ronininc.home.FitTile{27aa524 VFE...CL. ........ 0,0-233,304}
+                        android.widget.FrameLayout{a61788d V.E...... ........ 43,39-190,186}
+                          android.widget.ImageView{8497a42 V.ED..... ........ 0,0-147,147}
+                        android.widget.TextView{b955a53 V.ED..... ........ 8,186-225,265}
+                      org.ronininc.home.FitTile{f4eef90 VFE...CL. ........ 233,0-466,304}
+                        android.widget.FrameLayout{afa1089 V.E...... ........ 43,39-190,186}
+                          android.widget.ImageView{78f88e V.ED..... ........ 0,0-147,147}
+                        android.widget.TextView{b1148af V.ED..... ........ 8,186-225,265}
+                      org.ronininc.home.FitTile{db74bc VFE...CL. ........ 466,0-699,304}
+                        android.widget.FrameLayout{6a2c45 V.E...... ........ 43,39-190,186}
+                          android.widget.ImageView{9100f9a V.ED..... ........ 0,0-147,147}
+                        android.widget.TextView{bb3c0cb V.ED..... ........ 8,186-225,265}
+                      org.ronininc.home.FitTile{84920a8 VFE...CL. ........ 699,0-932,304}
+                        android.widget.FrameLayout{90647c1 V.E...... ........ 43,39-190,186}
+                          android.widget.ImageView{1cf8b66 V.ED..... ........ 0,0-147,147}
+                        android.widget.TextView{8bb9ea7 V.ED..... ........ 8,186-225,265}
+                    android.widget.LinearLayout{e639f54 V.E...... ........ 29,346-961,650}
+                      org.ronininc.home.FitTile{9ee9efd VFE...CL. ........ 0,0-233,304}
+                        android.widget.FrameLayout{3b8f7f2 V.E...... ........ 43,39-190,186}
+                          android.widget.ImageView{8797e43 V.ED..... ........ 0,0-147,147}
+                        android.widget.TextView{b055cc0 V.ED..... ........ 8,186-225,265}
+                      org.ronininc.home.FitTile{b2df9 VFE...CL. ........ 233,0-466,304}
+                        android.widget.FrameLayout{45aa13e V.E...... ........ 43,39-190,186}
+                          android.widget.ImageView{babbb9f V.ED..... ........ 0,0-147,147}
+                        android.widget.TextView{74384ec V.ED..... ........ 8,186-225,265}
+                      org.ronininc.home.FitTile{4c7b0b5 VFE...CL. ........ 466,0-699,304}
+                        android.widget.FrameLayout{1db934a V.E...... ........ 43,39-190,186}
+                          android.widget.ImageView{69a72bb V.ED..... ........ 0,0-147,147}
+                        android.widget.TextView{65a03d8 V.ED..... ........ 8,186-225,265}
+                      org.ronininc.home.FitTile{28fa331 VFE...CL. ........ 699,0-932,304}
+                        android.widget.FrameLayout{3c79a16 V.E...... ........ 43,39-190,186}
+                          android.widget.ImageView{ff37f97 V.ED..... ........ 0,0-147,147}
+                        android.widget.TextView{1578584 V.ED..... ........ 8,186-225,265}
+                    android.widget.LinearLayout{50a416d V.E...... ........ 29,650-961,954}
+                      org.ronininc.home.FitTile{c9b41a2 VFE...CL. ........ 0,0-233,304}
+                        android.widget.FrameLayout{1667e33 V.E...... ........ 43,39-190,186}
+                          android.widget.ImageView{18975f0 V.ED..... ........ 0,0-147,147}
+                        android.widget.TextView{1168769 V.ED..... ........ 8,186-225,265}
+                      org.ronininc.home.FitTile{80fd5ee VFE...CL. ........ 233,0-466,304}
+                        android.widget.FrameLayout{600ca8f V.E...... ........ 43,39-190,186}
+                          android.widget.ImageView{5a8011c V.ED..... ........ 0,0-147,147}
+                        android.widget.TextView{873125 V.ED..... ........ 8,186-225,265}
+                      org.ronininc.home.FitTile{22762fa VFE...CL. ........ 466,0-699,304}
+                        android.widget.FrameLayout{24980ab V.E...... ........ 43,39-190,186}
+                          android.widget.ImageView{dc21308 V.ED..... ........ 0,0-147,147}
+                        android.widget.TextView{d9ebaa1 V.ED..... ........ 8,186-225,265}
+                      org.ronininc.home.FitTile{2f8b4c6 VFE...CL. ........ 699,0-932,304}
+                        android.widget.FrameLayout{21d7c87 V.E...... ........ 43,39-190,186}
+                          android.widget.ImageView{9e957b4 V.ED..... ........ 0,0-147,147}
+                        android.widget.TextView{a4b5fdd V.ED..... ........ 8,186-225,265}
+                    android.widget.LinearLayout{b3b5752 V.E...... ........ 29,954-961,1258}
+                      org.ronininc.home.FitTile{84b5a23 VFE...CL. ........ 0,0-233,304}
+                        android.widget.FrameLayout{79e3b20 V.E...... ........ 43,39-190,186}
+                          android.widget.ImageView{f231cd9 V.ED..... ........ 0,0-147,147}
+                        android.widget.TextView{d93969e V.ED..... ........ 8,186-225,265}
+                      org.ronininc.home.FitTile{bef757f VFE...CL. ........ 233,0-466,304}
+                        android.widget.FrameLayout{9fbe94c V.E...... ........ 43,39-190,186}
+                          android.widget.ImageView{e1fad95 V.ED..... ........ 0,0-147,147}
+                        android.widget.TextView{9e7eaa V.ED..... ........ 8,186-225,265}
+                      org.ronininc.home.FitTile{f8fea9b VFE...CL. ........ 466,0-699,304}
+                        android.widget.FrameLayout{8a44e38 V.E...... ........ 43,39-190,186}
+                          android.widget.ImageView{51a8e11 V.ED..... ........ 0,0-147,147}
+                        android.widget.TextView{5bddb76 V.ED..... ........ 8,186-225,265}
+                      org.ronininc.home.FitTile{df89577 VFE...CL. ........ 699,0-932,304}
+                        android.widget.FrameLayout{16c15e4 V.E...... ........ 43,39-190,186}
+                          android.widget.ImageView{c08fa4d V.ED..... ........ 0,0-147,147}
+                        android.widget.TextView{a43902 V.ED..... ........ 8,186-225,265}
+                    android.widget.LinearLayout{8d71213 V.E...... ........ 29,1258-961,1563}
+                      org.ronininc.home.FitTile{8c6ac50 VFE...CL. ........ 0,0-233,305}
+                        android.widget.FrameLayout{af7ee49 V.E...... ........ 43,39-190,186}
+                          android.widget.ImageView{ba0e34e V.ED..... ........ 0,0-147,147}
+                        android.widget.TextView{516bc6f V.ED..... ........ 8,186-225,265}
+                      org.ronininc.home.FitTile{4f23d7c VFE...CL. ........ 233,0-466,305}
+                        android.widget.FrameLayout{3c82605 V.E...... ........ 43,39-190,186}
+                          android.widget.ImageView{4abe65a V.ED..... ........ 0,0-147,147}
+                        android.widget.TextView{fcb08b V.ED..... ........ 8,186-225,265}
+                      org.ronininc.home.FitTile{fe3b568 VFE...CL. ........ 466,0-699,305}
+                        android.widget.FrameLayout{baa1d81 V.E...... ........ 43,39-190,186}
+                          android.widget.ImageView{f320e26 V.ED..... ........ 0,0-147,147}
+                        android.widget.TextView{3ca67 V.ED..... ........ 8,186-225,265}
+                      android.view.View{bf2c014 V.ED..... ........ 699,0-932,305}
+                    android.widget.LinearLayout{5a10bd V.E...... ........ 29,1563-961,1868}
+                      android.view.View{6a0e6b2 V.ED..... ........ 0,0-233,305}
+                      android.view.View{878a603 V.ED..... ........ 233,0-466,305}
+                      android.view.View{745c980 V.ED..... ........ 466,0-699,305}
+                      android.view.View{51bfbb9 V.ED..... ........ 699,0-932,305}
+                  android.widget.LinearLayout{db2bbfe V.E...... ........ 1980,0-2970,1884}
+                    android.widget.FrameLayout{ed59f5f VFE...CL. ........ 29,42-961,1868}
+                      android.widget.TextView{9fdfdac VFED..CL. ........ 326,850-605,976}
+                android.widget.LinearLayout{3779a75 V.E...... ........ 45,1979-1035,2063}
+                  android.widget.ImageView{67a9a0a VFED..C.. ........ 342,0-458,84}
+                  android.widget.LinearLayout{aded27b V.E...... ........ 458,0-647,84}
+                    android.widget.FrameLayout{b234898 VFE...C.. ..S..... 0,0-63,84}
+                      android.view.View{bb468f1 V.ED..... ..S..... 22,34-40,50}
+                    android.widget.FrameLayout{f304cd6 VFE...C.. ........ 63,0-126,84}
+                      android.view.View{27e1b57 V.ED..... ........ 22,34-40,50}
+                    android.widget.FrameLayout{8505644 VFE...C.. ........ 126,0-189,84}
+                      android.view.View{115a32d V.ED..... ........ 22,34-40,50}
+                android.widget.LinearLayout{fbc6062 V.E...... ........ 45,2063-1035,2242}
+                  android.widget.LinearLayout{65f15f3 VFE...C.. ........ 21,13-246,166}
+                    android.widget.ImageView{c1e92b0 V.ED..... ........ 78,24-146,92}
+                    org.ronininc.home.FitText{dd64529 V.ED..... ........ 0,92-225,128}
+                  android.widget.LinearLayout{40420ae VFE...C.. ........ 262,13-487,166}
+                    android.widget.ImageView{c4b1e4f V.ED..... ........ 78,24-146,92}
+                    org.ronininc.home.FitText{f5229dc V.ED..... ........ 0,92-225,128}
+                  android.widget.LinearLayout{ae50ae5 VFE...C.. ........ 503,13-728,166}
+                    android.widget.ImageView{ef599ba V.ED..... ........ 78,24-146,92}
+                    org.ronininc.home.FitText{345506b V.ED..... ........ 0,92-225,128}
+                  android.widget.LinearLayout{c607c8 VFE...C.. ........ 744,13-969,166}
+                    android.widget.ImageView{7607061 V.ED..... ........ 78,24-146,92}
+                    org.ronininc.home.FitText{2539786 V.ED..... ........ 0,92-225,128}
+              android.widget.TextView{d668847 VFED..C.. ........ 8,1088-82,1311}
+              android.widget.TextView{17d874 VFED..C.. ........ 998,1088-1072,1311}
+        android.view.View{bd2b19d V.ED..... ........ 0,2274-1080,2400 #1020030 android:id/navigationBarBackground}
+    Looper (main, tid 2) {741a612}
+      Message 0: { when=+213ms callback=org.ronininc.home.MainActivity$$ExternalSyntheticLambda31 target=android.os.Handler }
+      (Total messages: 1, polling=false, quitting=false)
+    AutofillManager:
+      sessionId: 2147483647
+      state: UNKNOWN
+      context: org.ronininc.home.MainActivity@5f201d6
+      service client: null
+      client: org.ronininc.home.MainActivity@5f201d6 (android.os.BinderProxy@d45a99c)
+      enabled: false
+      enabledAugmentedOnly: false
+      hasService: true
+      hasCallback: false
+      onInvisibleCalled false
+      last autofilled data: null
+      id of last fill UI shown: null
+      tracked views: null
+      fillable ids: null
+      entered ids: null
+      save trigger id: null
+      save on finish(): false
+      options: logLvl=2, compatMode=false, augmented=false, appDisabledExpiration=0
+      compat mode enabled: false
+      debug: true verbose: false
+    Autofill Compat Mode: false
+    No ContentCaptureManager
+    No UiTranslationController
+    ResourcesManager:
+      total apks: 1
+      resources: 4
+      resource impls: 3

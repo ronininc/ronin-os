@@ -1,0 +1,146 @@
+[
+ {
+  "step": "make it the Home app",
+  "found": [
+   "Success",
+   true,
+   "Android API",
+   31
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 11.1,
+  "crashed": false
+ },
+ {
+  "step": "a work profile, and an app that comes into it while Home is in sight",
+  "found": [
+   "Success: created user id 10",
+   "Success: user started",
+   "Package com.android.chrome installed for user: 10",
+   "?",
+   "?",
+   "Work Chrome on page 1, Chrome on page 1"
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 41.6,
+  "crashed": false
+ },
+ {
+  "step": "it opens in its own profile, the other copy in the owner's",
+  "found": [
+   false,
+   [
+    [
+     "Work Chrome",
+     "?"
+    ],
+    [
+     "Chrome",
+     "?"
+    ]
+   ]
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 79.2,
+  "crashed": false
+ },
+ {
+  "step": "holding it: App info of that copy, and no Delete",
+  "found": [
+   false,
+   [
+    "Work Chrome",
+    "App info",
+    "CANCEL"
+   ],
+   "?",
+   [
+    "Chrome",
+    "Open",
+    "Disable",
+    "Force stop",
+    "Notifications",
+    "~0 notifications per week",
+    "Permissions",
+    "Location and Nearby devices",
+    "Storage & cache",
+    "51.83 MB used in internal storage",
+    "Mobile data & Wi‑Fi",
+    "No data used",
+    "Screen time",
+    "Less than 1 minute today"
+   ]
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 37.1,
+  "crashed": false
+ },
+ {
+  "step": "both copies can be chosen and told apart",
+  "found": [
+   "Chrome",
+   "Work Chrome"
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 14.4,
+  "crashed": false
+ },
+ {
+  "step": "search finds both",
+  "found": [
+   false,
+   [
+    "Chrome",
+    "Work Chrome"
+   ],
+   "?"
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 26.2,
+  "crashed": false
+ },
+ {
+  "step": "the work profile is asleep",
+  "found": [
+   "",
+   [
+    "tapped",
+    "?",
+    "org.ronininc.home.test/org.ronininc.home.MainActivity",
+    [
+     "Ronin Settings (test)",
+     "Calendar",
+     "Calendar",
+     "Camera",
+     "Camera",
+     "Chrome",
+     "Chrome",
+     "Clock",
+     "Clock",
+     "Contacts"
+    ]
+   ]
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 23.7,
+  "crashed": false
+ },
+ {
+  "step": "the work profile is taken away",
+  "found": [
+   "Success: removed user",
+   "its tiles are gone"
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 27.6,
+  "crashed": false
+ }
+]

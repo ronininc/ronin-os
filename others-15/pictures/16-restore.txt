@@ -1,0 +1,27 @@
+[388, 813, 692, 875] TextView | Example app | 
+[42, 954, 372, 1177] View tap |  | 
+[143, 1081, 271, 1124] TextView | Restore | 
+[375, 954, 705, 1177] View tap |  | 
+[468, 1081, 613, 1124] TextView | Uninstall | 
+[708, 954, 1038, 1177] View tap |  | 
+[786, 1081, 961, 1124] TextView | Force stop | 
+[0, 1209, 1080, 1408] View tap |  | 
+[63, 1256, 373, 1318] TextView | Notifications | 
+[63, 1323, 116, 1366] TextView | Off | 
+[0, 1408, 1080, 1607] View tap |  | 
+[63, 1455, 366, 1517] TextView | Permissions | 
+[63, 1522, 496, 1565] TextView | No permissions requested | 
+[0, 1607, 1080, 1806] View tap |  | 
+[63, 1654, 508, 1716] TextView | Mobile data usage | 
+[63, 1721, 283, 1764] TextView | No data used | 
+[0, 1806, 1080, 1962] View tap |  | 
+[63, 1853, 352, 1915] TextView | Screen time | 
+[0, 1962, 1080, 2118] View tap |  | 
+[63, 2009, 503, 2071] TextView | App battery usage | 
+[0, 2118, 1080, 2317] View tap |  | 
+[63, 2165, 443, 2227] TextView | Open by default | 
+[63, 2232, 536, 2275] TextView | Don’t allow app to open links | 
+[63, 2370, 400, 2400] TextView | Unused app settings | 
+[12, 147, 138, 273] View tap |  | 
+[43, 178, 106, 241] View |  | Navigate up
+[64, 434, 416, 550] TextView | App info | 

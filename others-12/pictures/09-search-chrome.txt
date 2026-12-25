@@ -1,0 +1,9 @@
+[45, 95, 161, 226] TextView tap | ‹ | Back to Home
+[161, 95, 1035, 226] TextView | Search | 
+[45, 226, 1035, 365] EditText tap hold focus | chrome | 
+[45, 365, 292, 654] LinearLayout tap hold |  | Chrome
+[53, 543, 284, 622] TextView | Chrome | 
+[292, 365, 539, 654] LinearLayout tap hold |  | Work Chrome
+[300, 543, 531, 622] TextView | Chrome | 
+[53, 1372, 532, 1488] TextView tap | Chrome | 
+[548, 1372, 1027, 1488] TextView tap | Work Chrome | 

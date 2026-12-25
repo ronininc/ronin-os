@@ -1,0 +1,19 @@
+[191, 157, 888, 228] TextView | Choose favorite apps | 
+[128, 249, 951, 375] CheckedTextView | ●  Camera | 
+[128, 375, 951, 501] CheckedTextView | ●  Chrome | 
+[128, 501, 951, 627] CheckedTextView | ●  Work Chrome | 
+[128, 627, 951, 753] CheckedTextView | ●  Messages | 
+[128, 753, 951, 879] CheckedTextView | ●  Phone | 
+[128, 879, 951, 1005] CheckedTextView | ●  Photos | 
+[128, 1005, 951, 1131] CheckedTextView | ●  Calendar | 
+[128, 1131, 951, 1257] CheckedTextView | ●  Work Calendar | 
+[128, 1257, 951, 1383] CheckedTextView | ●  Work Camera | 
+[128, 1383, 951, 1509] CheckedTextView | ●  Clock | 
+[128, 1509, 951, 1635] CheckedTextView | ●  Work Clock | 
+[128, 1635, 951, 1761] CheckedTextView | ●  Contacts | 
+[128, 1761, 951, 1887] CheckedTextView | ●  Work Contacts | 
+[128, 1887, 951, 2013] CheckedTextView | ●  Drive | 
+[128, 2013, 951, 2062] CheckedTextView | ●  Work Drive | 
+[160, 2073, 522, 2215] Button tap | MOST LAUNCHED | 
+[550, 2073, 751, 2215] Button tap | CANCEL | 
+[751, 2073, 919, 2215] Button tap | SAVE | 

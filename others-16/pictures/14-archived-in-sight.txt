@@ -1,0 +1,3 @@
+[133, 1045, 947, 1163] TextView | com.google.android.finsky.application.classic.Class… keeps stopping | 
+[70, 1202, 1010, 1328] Button tap | App info | 
+[70, 1328, 1010, 1454] Button tap | Close app | 

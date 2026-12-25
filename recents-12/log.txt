@@ -1,0 +1,48 @@
+crw-rw-rw- 1 root kvm 10, 232 Dec 25 17:18 /dev/kvm
+yes: standard output: Broken pipe
+image system-images;android-31;google_apis;x86_64
+yes: standard output: Broken pipe
+  6/6 app delete checks passed
+  7/7 search name checks passed
+  9/9 favorite policy checks passed
+  39/39 viewport fit checks passed
+  18/18 bounded motion and transition checks passed
+  68/68 package promises checked
+  10/10 page snap checks passed
+  7/7 protection provider and truthful transport checks passed
+  5/5 shortcut slot allowlist/order/limit checks passed
+  8/8 modal tray selection checks passed
+  31/31 wallpaper checks passed
+  10/10 widget list checks passed
+  6/6 search cursor and Unicode deletion checks passed
+All 224 checks passed.
+build/Ronin-Home-1.15-local-test-copy.apk  517fb4c83a232c3d2b1f0fa2e7eda7098a6ab24551a8a5468a8047af038cc362
+started after 34 s: Android 12, sdk_gphone64_x86_64, Physical size: 1080x2400, Physical density: 420
+ready after 1 look(s)
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 3431 ms
+{"step": "recent apps open", "found": ["?", "?"], "ok": true, "front": "?", "seconds": 30.3, "crashed": false}
+4044:12-25 17:20:14.355   522   558 W StrictMode: No activity manager; failed to Dropbox violation.
+4045:12-25 17:20:14.355   522   558 W StrictMode: No activity manager; failed to Dropbox violation.
+4046:12-25 17:20:14.355   522   558 W StrictMode: No activity manager; failed to Dropbox violation.
+4047:12-25 17:20:14.355   522   558 W StrictMode: No activity manager; failed to Dropbox violation.
+4048:12-25 17:20:14.355   522   558 W StrictMode: No activity manager; failed to Dropbox violation.
+4049:12-25 17:20:14.355   522   558 W StrictMode: No activity manager; failed to Dropbox violation.
+4052:12-25 17:20:14.359   522   558 W StrictMode: No activity manager; failed to Dropbox violation.
+4053:12-25 17:20:14.359   522   558 W StrictMode: No activity manager; failed to Dropbox violation.
+4054:12-25 17:20:14.359   522   558 W StrictMode: No activity manager; failed to Dropbox violation.
+4055:12-25 17:20:14.359   522   558 W StrictMode: No activity manager; failed to Dropbox violation.
+13756:12-25 17:20:35.720  1578  1578 D StrictMode: StrictMode policy violation; ~duration=157 ms: android.os.strictmode.DiskWriteViolation
+13757:12-25 17:20:35.720  1578  1578 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onWriteToDisk(StrictMode.java:1615)
+13758:12-25 17:20:35.720  1578  1578 D StrictMode: 	at libcore.io.BlockGuardOs.mkdir(BlockGuardOs.java:254)
+13759:12-25 17:20:35.720  1578  1578 D StrictMode: 	at libcore.io.ForwardingOs.mkdir(ForwardingOs.java:494)
+13760:12-25 17:20:35.720  1578  1578 D StrictMode: 	at android.system.Os.mkdir(Os.java:466)
+13761:12-25 17:20:35.720  1578  1578 D StrictMode: 	at android.app.ContextImpl.ensurePrivateDirExists(ContextImpl.java:746)
+13762:12-25 17:20:35.720  1578  1578 D StrictMode: 	at android.app.ContextImpl.ensurePrivateDirExists(ContextImpl.java:734)
+13763:12-25 17:20:35.720  1578  1578 D StrictMode: 	at android.app.ContextImpl.getPreferencesDir(ContextImpl.java:690)
+13764:12-25 17:20:35.720  1578  1578 D StrictMode: 	at android.app.ContextImpl.getSharedPreferencesPath(ContextImpl.java:915)
+13765:12-25 17:20:35.720  1578  1578 D StrictMode: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:537)
+grep: write error: Broken pipe

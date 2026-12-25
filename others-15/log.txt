@@ -1,0 +1,62 @@
+crw-rw-rw- 1 root kvm 10, 232 Dec 25 17:18 /dev/kvm
+yes: standard output: Broken pipe
+image system-images;android-35;google_apis_playstore;x86_64
+yes: standard output: Broken pipe
+no device pixel_8, taking pixel_7
+  6/6 app delete checks passed
+  7/7 search name checks passed
+  9/9 favorite policy checks passed
+  39/39 viewport fit checks passed
+  18/18 bounded motion and transition checks passed
+  68/68 package promises checked
+  10/10 page snap checks passed
+  7/7 protection provider and truthful transport checks passed
+  5/5 shortcut slot allowlist/order/limit checks passed
+  8/8 modal tray selection checks passed
+  31/31 wallpaper checks passed
+  10/10 widget list checks passed
+  6/6 search cursor and Unicode deletion checks passed
+All 224 checks passed.
+build/Ronin-Home-1.15-local-test-copy.apk  4d0ed689175a2d1569ba65964b40e29d5609097560531691b2a697274423b2bc
+started after 40 s: Android 15, sdk_gphone64_x86_64, Physical size: 1080x2400, Physical density: 420
+ready after 1 look(s)
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 1829 ms
+{"step": "make it the Home app", "found": ["Success", true, "Android API", 35], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 11.3, "crashed": false}
+{"step": "a work profile, and an app that comes into it while Home is in sight", "found": ["Success: created user id 10", "Success: user started", "Package com.android.chrome installed for user: 10", "u0 org.ronininc.home.test/org.ronininc.home.MainActivity", "u0 org.ronininc.home.test/org.ronininc.home.MainActivity", "Work Chrome on page 1, Chrome on page 1"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 54.1, "crashed": false}
+{"step": "it opens in its own profile, the other copy in the owner's", "found": [["Work Chrome", "u10 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity"], ["Chrome", "u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity"]], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 42.4, "crashed": false}
+{"step": "holding it: App info of that copy, and no Delete", "found": [["Work Chrome", "App info", "CANCEL"], "u10 com.android.settings/.applications.InstalledAppDetails", ["Chrome", "Archive", "Disable", "Force stop", "Notifications", "Off", "Permissions", "Location", "Storage & cache", "60.21 MB used in internal storage", "Mobile data usage", "No data used", "Screen time", " "]], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 31.1, "crashed": false}
+{"step": "both copies can be chosen and told apart", "found": ["Chrome", "Work Chrome"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 21.0, "crashed": false}
+{"step": "search finds both", "found": [["Chrome", "Work Chrome"], "Enter opens", "u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 23.1, "crashed": false}
+{"step": "the work profile is asleep", "found": ["", ["tapped", "u0 org.ronininc.home.test/org.ronininc.home.MainActivity", "org.ronininc.home.test/org.ronininc.home.MainActivity", ["Ronin Settings (test)", "Calendar", "Calendar", "Camera", "Camera", "Chrome", "Chrome", "Clock", "Clock", "Contacts"]]], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 30.9, "crashed": false}
+{"step": "the work profile is taken away", "found": ["Success: removed user", "its tiles are gone"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 29.0, "crashed": false}
+{"step": "an app from the store", "found": ["Serving...\nPerforming Incremental Install\nSuccess\nInstall command complete in 4322 ms\nAll files should be loaded. Notifying the device.", 1, "u0 org.example.app/android.app.Activity"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 19.5, "crashed": false}
+{"step": "Android archives it: it stays in its place, with the sign", "found": ["Success", "without leaving the page: ['Example app, archived']", 1, true], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 28.5, "crashed": false}
+{"step": "a tap leads to Restore", "found": ["u0 com.android.settings/.applications.InstalledAppDetails", ["Example app", "Restore", "Uninstall", "Force stop", "Notifications", "Off", "Permissions", "No permissions requested", "Mobile data usage", "No data used", "Screen time", "App battery usage", "Open by default", "Don’t allow app to open links"]], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 18.9, "crashed": false}
+{"step": "and it can be deleted for good", "found": [["Example app, archived", "Delete app", "App info", "CANCEL"], ["Example app", "Do you want to uninstall this app?", "Cancel", "OK"], "com.google.android.packageinstaller/com.android.packageinstaller.UninstallerActivity", "gone"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 52.2, "crashed": false}
+{"step": "it comes back from the store", "found": ["Serving...\nPerforming Incremental Install\nSuccess\nInstall command complete in 84 ms\nAll files should be loaded. Notifying the device.", "Success", "Serving...\nPerforming Incremental Install\nSuccess\nInstall command complete in 104 ms\nAll files should be loaded. Notifying the device."], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 28.9, "crashed": false}
+13 of 13 steps right; not as it should be: nothing
+34125:12-25 17:23:00.930  1477  1818 D StrictMode: StrictMode policy violation: android.os.strictmode.DiskReadViolation
+34126:12-25 17:23:00.930  1477  1818 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1683)
+34127:12-25 17:23:00.930  1477  1818 D StrictMode: 	at android.app.SharedPreferencesImpl.awaitLoadedLocked(SharedPreferencesImpl.java:283)
+34128:12-25 17:23:00.930  1477  1818 D StrictMode: 	at android.app.SharedPreferencesImpl.getString(SharedPreferencesImpl.java:309)
+34129:12-25 17:23:00.930  1477  1818 D StrictMode: 	at com.google.android.apps.gsa.shared.util.q.a.g(PG:7)
+34130:12-25 17:23:00.930  1477  1818 D StrictMode: 	at com.google.android.apps.gsa.shared.util.q.a.h(PG:19)
+34131:12-25 17:23:00.930  1477  1818 D StrictMode: 	at com.google.android.apps.gsa.nga.engine.g.a.au.l(PG:15)
+34132:12-25 17:23:00.930  1477  1818 D StrictMode: 	at com.google.android.apps.gsa.nga.engine.g.a.am.a(PG:19)
+34133:12-25 17:23:00.930  1477  1818 D StrictMode: 	at com.google.android.libraries.gsa.h.a.i.apply(PG:9)
+34134:12-25 17:23:00.930  1477  1818 D StrictMode: 	at com.google.common.util.concurrent.h.e(PG:3)
+34135:12-25 17:23:00.930  1477  1818 D StrictMode: 	at com.google.common.util.concurrent.j.run(PG:42)
+34136:12-25 17:23:00.930  1477  1818 D StrictMode: 	at com.google.android.libraries.k.x.run(PG:3)
+34137:12-25 17:23:00.930  1477  1818 D StrictMode: 	at com.google.common.n.c.c.run(PG:50)
+34138:12-25 17:23:00.930  1477  1818 D StrictMode: 	at com.google.android.libraries.k.e.run(PG:8)
+34139:12-25 17:23:00.930  1477  1818 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+34140:12-25 17:23:00.930  1477  1818 D StrictMode: 	at com.google.android.libraries.k.d.b.run(PG:74)
+34168:12-25 17:23:01.091  1633  1968 D StrictMode: StrictMode policy violation: android.os.strictmode.DiskReadViolation
+34169:12-25 17:23:01.091  1633  1968 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1683)
+34170:12-25 17:23:01.091  1633  1968 D StrictMode: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:269)
+34171:12-25 17:23:01.091  1633  1968 D StrictMode: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+grep: write error: Broken pipe

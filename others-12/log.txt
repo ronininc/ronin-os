@@ -1,0 +1,56 @@
+crw-rw-rw- 1 root kvm 10, 232 Dec 25 17:18 /dev/kvm
+yes: standard output: Broken pipe
+image system-images;android-31;google_apis;x86_64
+yes: standard output: Broken pipe
+  6/6 app delete checks passed
+  7/7 search name checks passed
+  9/9 favorite policy checks passed
+  39/39 viewport fit checks passed
+  18/18 bounded motion and transition checks passed
+  68/68 package promises checked
+  10/10 page snap checks passed
+  7/7 protection provider and truthful transport checks passed
+  5/5 shortcut slot allowlist/order/limit checks passed
+  8/8 modal tray selection checks passed
+  31/31 wallpaper checks passed
+  10/10 widget list checks passed
+  6/6 search cursor and Unicode deletion checks passed
+All 224 checks passed.
+build/Ronin-Home-1.15-local-test-copy.apk  a07f3ab6f107fb066e726ad450e0dd6de2b7f0ee76824a5f883f543ec472a0df
+started after 37 s: Android 12, sdk_gphone64_x86_64, Physical size: 1080x2400, Physical density: 420
+ready after 1 look(s)
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 2504 ms
+{"step": "make it the Home app", "found": ["Success", true, "Android API", 31], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 11.1, "crashed": false}
+{"step": "a work profile, and an app that comes into it while Home is in sight", "found": ["Success: created user id 10", "Success: user started", "Package com.android.chrome installed for user: 10", "?", "?", "Work Chrome on page 1, Chrome on page 1"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 41.6, "crashed": false}
+{"step": "it opens in its own profile, the other copy in the owner's", "found": [false, [["Work Chrome", "?"], ["Chrome", "?"]]], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 79.2, "crashed": false}
+{"step": "holding it: App info of that copy, and no Delete", "found": [false, ["Work Chrome", "App info", "CANCEL"], "?", ["Chrome", "Open", "Disable", "Force stop", "Notifications", "~0 notifications per week", "Permissions", "Location and Nearby devices", "Storage & cache", "51.83 MB used in internal storage", "Mobile data & Wi‑Fi", "No data used", "Screen time", "Less than 1 minute today"]], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 37.1, "crashed": false}
+{"step": "both copies can be chosen and told apart", "found": ["Chrome", "Work Chrome"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 14.4, "crashed": false}
+{"step": "search finds both", "found": [false, ["Chrome", "Work Chrome"], "?"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 26.2, "crashed": false}
+{"step": "the work profile is asleep", "found": ["", ["tapped", "?", "org.ronininc.home.test/org.ronininc.home.MainActivity", ["Ronin Settings (test)", "Calendar", "Calendar", "Camera", "Camera", "Chrome", "Chrome", "Clock", "Clock", "Contacts"]]], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 23.7, "crashed": false}
+{"step": "the work profile is taken away", "found": ["Success: removed user", "its tiles are gone"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 27.6, "crashed": false}
+5 of 8 steps right; not as it should be: ["it opens in its own profile, the other copy in the owner's", 'holding it: App info of that copy, and no Delete', 'search finds both']
+4034:12-25 17:20:29.322   519   557 W StrictMode: No activity manager; failed to Dropbox violation.
+4036:12-25 17:20:29.322   519   557 W StrictMode: No activity manager; failed to Dropbox violation.
+4037:12-25 17:20:29.323   519   557 W StrictMode: No activity manager; failed to Dropbox violation.
+4038:12-25 17:20:29.323   519   557 W StrictMode: No activity manager; failed to Dropbox violation.
+4039:12-25 17:20:29.323   519   557 W StrictMode: No activity manager; failed to Dropbox violation.
+4040:12-25 17:20:29.323   519   557 W StrictMode: No activity manager; failed to Dropbox violation.
+4041:12-25 17:20:29.325   519   557 W StrictMode: No activity manager; failed to Dropbox violation.
+4042:12-25 17:20:29.325   519   557 W StrictMode: No activity manager; failed to Dropbox violation.
+4043:12-25 17:20:29.326   519   557 W StrictMode: No activity manager; failed to Dropbox violation.
+4044:12-25 17:20:29.326   519   557 W StrictMode: No activity manager; failed to Dropbox violation.
+14133:12-25 17:20:56.651  1682  1682 D StrictMode: StrictMode policy violation; ~duration=75 ms: android.os.strictmode.DiskWriteViolation
+14134:12-25 17:20:56.651  1682  1682 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onWriteToDisk(StrictMode.java:1615)
+14135:12-25 17:20:56.651  1682  1682 D StrictMode: 	at libcore.io.BlockGuardOs.mkdir(BlockGuardOs.java:254)
+14136:12-25 17:20:56.651  1682  1682 D StrictMode: 	at libcore.io.ForwardingOs.mkdir(ForwardingOs.java:494)
+14137:12-25 17:20:56.651  1682  1682 D StrictMode: 	at android.system.Os.mkdir(Os.java:466)
+14138:12-25 17:20:56.651  1682  1682 D StrictMode: 	at android.app.ContextImpl.ensurePrivateDirExists(ContextImpl.java:746)
+14139:12-25 17:20:56.651  1682  1682 D StrictMode: 	at android.app.ContextImpl.ensurePrivateDirExists(ContextImpl.java:734)
+14140:12-25 17:20:56.651  1682  1682 D StrictMode: 	at android.app.ContextImpl.getPreferencesDir(ContextImpl.java:690)
+14141:12-25 17:20:56.651  1682  1682 D StrictMode: 	at android.app.ContextImpl.getSharedPreferencesPath(ContextImpl.java:915)
+14142:12-25 17:20:56.651  1682  1682 D StrictMode: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:537)
+grep: write error: Broken pipe

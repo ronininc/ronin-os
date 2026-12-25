@@ -1,0 +1,5 @@
+[0, 942, 1080, 1027] TextView | Make Chrome your own | 
+[0, 1027, 1080, 1160] TextView | Sign in to get your bookmarks, passwords, and more on all your devices | 
+[63, 1896, 1017, 2022] Button tap | Add account to device | 
+[63, 2022, 1017, 2148] Button tap | Use without an account | 
+[63, 2180, 1017, 2274] TextView hold | By continuing, you agree to the Terms of Service. To help improve the app, Chrome sends usage and crash data to Google. Manage | 

@@ -1,0 +1,4 @@
+[133, 1069, 947, 1140] TextView | Example app | 
+[70, 1161, 1010, 1218] TextView | Do you want to uninstall this app? | 
+[636, 1298, 810, 1440] Button tap | Cancel | 
+[810, 1298, 978, 1440] Button tap | OK | 

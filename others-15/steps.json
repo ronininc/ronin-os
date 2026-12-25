@@ -1,0 +1,228 @@
+[
+ {
+  "step": "make it the Home app",
+  "found": [
+   "Success",
+   true,
+   "Android API",
+   35
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 11.3,
+  "crashed": false
+ },
+ {
+  "step": "a work profile, and an app that comes into it while Home is in sight",
+  "found": [
+   "Success: created user id 10",
+   "Success: user started",
+   "Package com.android.chrome installed for user: 10",
+   "u0 org.ronininc.home.test/org.ronininc.home.MainActivity",
+   "u0 org.ronininc.home.test/org.ronininc.home.MainActivity",
+   "Work Chrome on page 1, Chrome on page 1"
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 54.1,
+  "crashed": false
+ },
+ {
+  "step": "it opens in its own profile, the other copy in the owner's",
+  "found": [
+   [
+    "Work Chrome",
+    "u10 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity"
+   ],
+   [
+    "Chrome",
+    "u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity"
+   ]
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 42.4,
+  "crashed": false
+ },
+ {
+  "step": "holding it: App info of that copy, and no Delete",
+  "found": [
+   [
+    "Work Chrome",
+    "App info",
+    "CANCEL"
+   ],
+   "u10 com.android.settings/.applications.InstalledAppDetails",
+   [
+    "Chrome",
+    "Archive",
+    "Disable",
+    "Force stop",
+    "Notifications",
+    "Off",
+    "Permissions",
+    "Location",
+    "Storage & cache",
+    "60.21 MB used in internal storage",
+    "Mobile data usage",
+    "No data used",
+    "Screen time",
+    " "
+   ]
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 31.1,
+  "crashed": false
+ },
+ {
+  "step": "both copies can be chosen and told apart",
+  "found": [
+   "Chrome",
+   "Work Chrome"
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 21.0,
+  "crashed": false
+ },
+ {
+  "step": "search finds both",
+  "found": [
+   [
+    "Chrome",
+    "Work Chrome"
+   ],
+   "Enter opens",
+   "u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity"
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 23.1,
+  "crashed": false
+ },
+ {
+  "step": "the work profile is asleep",
+  "found": [
+   "",
+   [
+    "tapped",
+    "u0 org.ronininc.home.test/org.ronininc.home.MainActivity",
+    "org.ronininc.home.test/org.ronininc.home.MainActivity",
+    [
+     "Ronin Settings (test)",
+     "Calendar",
+     "Calendar",
+     "Camera",
+     "Camera",
+     "Chrome",
+     "Chrome",
+     "Clock",
+     "Clock",
+     "Contacts"
+    ]
+   ]
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 30.9,
+  "crashed": false
+ },
+ {
+  "step": "the work profile is taken away",
+  "found": [
+   "Success: removed user",
+   "its tiles are gone"
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 29.0,
+  "crashed": false
+ },
+ {
+  "step": "an app from the store",
+  "found": [
+   "Serving...\nPerforming Incremental Install\nSuccess\nInstall command complete in 4322 ms\nAll files should be loaded. Notifying the device.",
+   1,
+   "u0 org.example.app/android.app.Activity"
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 19.5,
+  "crashed": false
+ },
+ {
+  "step": "Android archives it: it stays in its place, with the sign",
+  "found": [
+   "Success",
+   "without leaving the page: ['Example app, archived']",
+   1,
+   true
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 28.5,
+  "crashed": false
+ },
+ {
+  "step": "a tap leads to Restore",
+  "found": [
+   "u0 com.android.settings/.applications.InstalledAppDetails",
+   [
+    "Example app",
+    "Restore",
+    "Uninstall",
+    "Force stop",
+    "Notifications",
+    "Off",
+    "Permissions",
+    "No permissions requested",
+    "Mobile data usage",
+    "No data used",
+    "Screen time",
+    "App battery usage",
+    "Open by default",
+    "Don’t allow app to open links"
+   ]
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 18.9,
+  "crashed": false
+ },
+ {
+  "step": "and it can be deleted for good",
+  "found": [
+   [
+    "Example app, archived",
+    "Delete app",
+    "App info",
+    "CANCEL"
+   ],
+   [
+    "Example app",
+    "Do you want to uninstall this app?",
+    "Cancel",
+    "OK"
+   ],
+   "com.google.android.packageinstaller/com.android.packageinstaller.UninstallerActivity",
+   "gone"
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 52.2,
+  "crashed": false
+ },
+ {
+  "step": "it comes back from the store",
+  "found": [
+   "Serving...\nPerforming Incremental Install\nSuccess\nInstall command complete in 84 ms\nAll files should be loaded. Notifying the device.",
+   "Success",
+   "Serving...\nPerforming Incremental Install\nSuccess\nInstall command complete in 104 ms\nAll files should be loaded. Notifying the device."
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 28.9,
+  "crashed": false
+ }
+]

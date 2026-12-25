@@ -1,0 +1,62 @@
+crw-rw-rw- 1 root kvm 10, 232 Dec 25 17:18 /dev/kvm
+yes: standard output: Broken pipe
+image system-images;android-36;google_apis_playstore;x86_64
+yes: standard output: Broken pipe
+no device pixel_9, taking pixel_7
+  6/6 app delete checks passed
+  7/7 search name checks passed
+  9/9 favorite policy checks passed
+  39/39 viewport fit checks passed
+  18/18 bounded motion and transition checks passed
+  68/68 package promises checked
+  10/10 page snap checks passed
+  7/7 protection provider and truthful transport checks passed
+  5/5 shortcut slot allowlist/order/limit checks passed
+  8/8 modal tray selection checks passed
+  31/31 wallpaper checks passed
+  10/10 widget list checks passed
+  6/6 search cursor and Unicode deletion checks passed
+All 224 checks passed.
+build/Ronin-Home-1.15-local-test-copy.apk  de012d89d1825f9970db603039dfe9560b9218103c9be2bac18d0476eb7fcfa8
+started after 53 s: Android 16, sdk_gphone64_x86_64, Physical size: 1080x2400, Physical density: 420
+ready after 1 look(s)
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 7198 ms
+{"step": "make it the Home app", "found": ["Success", true, "Android API", 36], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 14.2, "crashed": false}
+{"step": "a work profile, and an app that comes into it while Home is in sight", "found": ["Success: created user id 10", "Success: user started", "Package com.android.chrome installed for user: 10", "u0 org.ronininc.home.test/org.ronininc.home.MainActivity", "u0 org.ronininc.home.test/org.ronininc.home.MainActivity", "Work Chrome on page 1, Chrome on page 1"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 53.7, "crashed": false}
+{"step": "it opens in its own profile, the other copy in the owner's", "found": [["Work Chrome", "u10 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity"], ["Chrome", "u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity"]], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 60.0, "crashed": false}
+{"step": "holding it: App info of that copy, and no Delete", "found": [["Work Chrome", "App info", "CANCEL"], "u10 com.android.settings/.applications.InstalledAppDetails", ["Chrome", "Archive", "Disable", "Force stop", "Notifications", "Off", "Permissions", "Location", "Storage & cache", "90.66 MB used in internal storage", "Mobile data usage", "No data used", "Screen time", " "]], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 30.2, "crashed": false}
+{"step": "both copies can be chosen and told apart", "found": ["Chrome", "Work Chrome"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 19.9, "crashed": false}
+{"step": "search finds both", "found": [["Chrome", "Work Chrome"], "Enter opens", "u0 com.android.chrome/com.google.android.apps.chrome.Main"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 18.6, "crashed": false}
+{"step": "the work profile is asleep", "found": ["", ["tapped", "u0 org.ronininc.home.test/org.ronininc.home.MainActivity", "org.ronininc.home.test/org.ronininc.home.MainActivity", ["Ronin Settings (test)", "Calendar", "Calendar", "Camera", "Camera", "Chrome", "Chrome", "Clock", "Clock", "Contacts"]]], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 30.9, "crashed": false}
+{"step": "the work profile is taken away", "found": ["Success: removed user", "its tiles are gone"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 31.5, "crashed": false}
+{"step": "an app from the store", "found": ["Serving...\nPerforming Incremental Install\nSuccess\nInstall command complete in 77 ms\nAll files should be loaded. Notifying the device.", 1, "u0 org.example.app/android.app.Activity"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 14.0, "crashed": false}
+{"step": "Android archives it: it stays in its place, with the sign", "found": [false, "Failure [android.content.pm.PackageManager$NameNotFoundException: Application package com.android.vending not found]", [], null, {"text": "", "desc": "Example app", "cls": "LinearLayout", "pkg": "org.ronininc.home.test", "click": true, "long": true, "focus": false, "b": [773, 512, 1006, 814], "page": 1}, "pp\n    com.google.android.apps.accessibility.voiceaccess:\n      org.example.app\n    org.ronininc.home.test:\n      org.example.app\n  queryable via interaction:\n    User 0:\n      [com.android.location.fused,com.android.dynsystem,com.android.server.telecom,com.android.inputdevices,com.android.emulator.multidisplay,android,com.android.localtransport,com.android.settings,com.android.keychain,com.android.DeviceAsWebcam,com.android.providers.settings]:\n        org.example.app\n  queryable via uses-l
+{"step": "a tap leads to Restore", "found": [false, "u0 org.ronininc.home.test/org.ronininc.home.MainActivity", ["Ronin Settings (test)", "Calendar", "Camera", "Chrome", "Clock", "Contacts", "Drive", "Example app", "Files", "Gmail", "Google", "Maps", "Messages", "Phone"]], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 26.9, "crashed": false}
+{"step": "and it can be deleted for good", "found": [false, ["Ronin Settings (test)", "Calendar", "Camera", "Chrome", "Clock", "Contacts", "Drive", "Example app", "Files", "Gmail", "Google", "Maps", "Messages", "Phone", "Photos", "Play Store", "Safety", "Settings", "TMoble", "Voice Search", "YouTube", "YT Music", "Phone", "Messages", "Browser", "Camera", "›", "‹"], ["Ronin Settings (test)", "Calendar", "Camera", "Chrome", "Clock", "Contacts", "Drive", "Example app", "Files", "Gmail", "Google", "Maps", "Messages", "Phone", "Photos", "Play Store", "Safety", "Settings", "TMoble", "Voice Search", "YouTube", "YT Music", "Phone", "Messages", "Browser", "Camera", "›", "‹"], "org.ronininc.home.test/org.ronininc.home.MainActivity", "still there"], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 38.1, "crashed": false}
+{"step": "it comes back from the store", "found": [false, ["Serving...\nPerforming Incremental Install\nSuccess\nInstall command complete in 328 ms\nAll files should be loaded. Notifying the device.", "Failure [android.content.pm.PackageManager$NameNotFoundException: Application package com.android.vending not found]", "Serving...\nPerforming Incremental Install\nSuccess\nInstall command complete in 161 ms\nAll files should be loaded. Notifying the device."], null, {"text": "", "desc": "Example app", "cls": "LinearLayout", "pkg": "org.ronininc.home.test", "click": true, "long": true, "focus": false, "b": [773, 512, 1006, 814], "page": 1}, null], "ok": true, "front": "org.ronininc.home.test/org.ronininc.home.MainActivity", "seconds": 41.4, "crashed": false}
+9 of 13 steps right; not as it should be: ['Android archives it: it stays in its place, with the sign', 'a tap leads to Restore', 'and it can be deleted for good', 'it comes back from the store']
+7138:12-25 17:21:22.847   638  2392 E ActivityManager: ANR in com.android.vending
+40418:12-25 17:23:58.171  4264  4350 D StrictMode: StrictMode policy violation: android.os.strictmode.CustomViolation: gcore.dynamite
+40419:12-25 17:23:58.171  4264  4350 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onCustomSlowCall(StrictMode.java:1695)
+40420:12-25 17:23:58.171  4264  4350 D StrictMode: 	at android.os.StrictMode.noteSlowCall(StrictMode.java:2873)
+40421:12-25 17:23:58.171  4264  4350 D StrictMode: 	at atnj.a(:com.google.android.gms@250834038@25.08.34 (260800-739221510):3)
+40422:12-25 17:23:58.171  4264  4350 D StrictMode: 	at com.google.android.gms.chimera.container.GmsModuleChimeraProvider.query(:com.google.android.gms@250834038@25.08.34 (260800-739221510):143)
+40423:12-25 17:23:58.171  4264  4350 D StrictMode: 	at aoln.query(:com.google.android.gms@250834038@25.08.34 (260800-739221510):3)
+40424:12-25 17:23:58.171  4264  4350 D StrictMode: 	at android.content.ContentProvider.query(ContentProvider.java:1625)
+40425:12-25 17:23:58.171  4264  4350 D StrictMode: 	at scx.superQuery(:com.google.android.gms@250834038@25.08.34 (260800-739221510):2)
+40426:12-25 17:23:58.171  4264  4350 D StrictMode: 	at com.google.android.chimera.ContentProvider.query(:com.google.android.gms@250834038@25.08.34 (260800-739221510):2)
+40427:12-25 17:23:58.171  4264  4350 D StrictMode: 	at aoln.query(:com.google.android.gms@250834038@25.08.34 (260800-739221510):13)
+40428:12-25 17:23:58.171  4264  4350 D StrictMode: 	at android.content.ContentProvider.query(ContentProvider.java:1721)
+40429:12-25 17:23:58.171  4264  4350 D StrictMode: 	at scx.superQuery(:com.google.android.gms@250834038@25.08.34 (260800-739221510):1)
+40430:12-25 17:23:58.171  4264  4350 D StrictMode: 	at com.google.android.chimera.ContentProvider.query(:com.google.android.gms@250834038@25.08.34 (260800-739221510):1)
+40431:12-25 17:23:58.171  4264  4350 D StrictMode: 	at scx.query(:com.google.android.gms@250834038@25.08.34 (260800-739221510):2)
+40432:12-25 17:23:58.171  4264  4350 D StrictMode: 	at android.content.ContentProvider$Transport.query(ContentProvider.java:296)
+40433:12-25 17:23:58.171  4264  4350 D StrictMode: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:107)
+40434:12-25 17:23:58.171  4264  4350 D StrictMode: 	at android.os.Binder.execTransactInternal(Binder.java:1421)
+40435:12-25 17:23:58.171  4264  4350 D StrictMode: 	at android.os.Binder.execTransact(Binder.java:1365)
+40436:12-25 17:23:58.171  4264  4350 D StrictMode: # via Binder call with stack:
+grep: write error: Broken pipe

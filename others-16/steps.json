@@ -1,0 +1,316 @@
+[
+ {
+  "step": "make it the Home app",
+  "found": [
+   "Success",
+   true,
+   "Android API",
+   36
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 14.2,
+  "crashed": false
+ },
+ {
+  "step": "a work profile, and an app that comes into it while Home is in sight",
+  "found": [
+   "Success: created user id 10",
+   "Success: user started",
+   "Package com.android.chrome installed for user: 10",
+   "u0 org.ronininc.home.test/org.ronininc.home.MainActivity",
+   "u0 org.ronininc.home.test/org.ronininc.home.MainActivity",
+   "Work Chrome on page 1, Chrome on page 1"
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 53.7,
+  "crashed": false
+ },
+ {
+  "step": "it opens in its own profile, the other copy in the owner's",
+  "found": [
+   [
+    "Work Chrome",
+    "u10 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity"
+   ],
+   [
+    "Chrome",
+    "u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity"
+   ]
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 60.0,
+  "crashed": false
+ },
+ {
+  "step": "holding it: App info of that copy, and no Delete",
+  "found": [
+   [
+    "Work Chrome",
+    "App info",
+    "CANCEL"
+   ],
+   "u10 com.android.settings/.applications.InstalledAppDetails",
+   [
+    "Chrome",
+    "Archive",
+    "Disable",
+    "Force stop",
+    "Notifications",
+    "Off",
+    "Permissions",
+    "Location",
+    "Storage & cache",
+    "90.66 MB used in internal storage",
+    "Mobile data usage",
+    "No data used",
+    "Screen time",
+    " "
+   ]
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 30.2,
+  "crashed": false
+ },
+ {
+  "step": "both copies can be chosen and told apart",
+  "found": [
+   "Chrome",
+   "Work Chrome"
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 19.9,
+  "crashed": false
+ },
+ {
+  "step": "search finds both",
+  "found": [
+   [
+    "Chrome",
+    "Work Chrome"
+   ],
+   "Enter opens",
+   "u0 com.android.chrome/com.google.android.apps.chrome.Main"
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 18.6,
+  "crashed": false
+ },
+ {
+  "step": "the work profile is asleep",
+  "found": [
+   "",
+   [
+    "tapped",
+    "u0 org.ronininc.home.test/org.ronininc.home.MainActivity",
+    "org.ronininc.home.test/org.ronininc.home.MainActivity",
+    [
+     "Ronin Settings (test)",
+     "Calendar",
+     "Calendar",
+     "Camera",
+     "Camera",
+     "Chrome",
+     "Chrome",
+     "Clock",
+     "Clock",
+     "Contacts"
+    ]
+   ]
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 30.9,
+  "crashed": false
+ },
+ {
+  "step": "the work profile is taken away",
+  "found": [
+   "Success: removed user",
+   "its tiles are gone"
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 31.5,
+  "crashed": false
+ },
+ {
+  "step": "an app from the store",
+  "found": [
+   "Serving...\nPerforming Incremental Install\nSuccess\nInstall command complete in 77 ms\nAll files should be loaded. Notifying the device.",
+   1,
+   "u0 org.example.app/android.app.Activity"
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 14.0,
+  "crashed": false
+ },
+ {
+  "step": "Android archives it: it stays in its place, with the sign",
+  "found": [
+   false,
+   "Failure [android.content.pm.PackageManager$NameNotFoundException: Application package com.android.vending not found]",
+   [],
+   null,
+   {
+    "text": "",
+    "desc": "Example app",
+    "cls": "LinearLayout",
+    "pkg": "org.ronininc.home.test",
+    "click": true,
+    "long": true,
+    "focus": false,
+    "b": [
+     773,
+     512,
+     1006,
+     814
+    ],
+    "page": 1
+   },
+   "pp\n    com.google.android.apps.accessibility.voiceaccess:\n      org.example.app\n    org.ronininc.home.test:\n      org.example.app\n  queryable via interaction:\n    User 0:\n      [com.android.location.fused,com.android.dynsystem,com.android.server.telecom,com.android.inputdevices,com.android.emulator.multidisplay,android,com.android.localtransport,com.android.settings,com.android.keychain,com.android.DeviceAsWebcam,com.android.providers.settings]:\n        org.example.app\n  queryable via uses-library:\n\nDexopt state:\n  [org.example.app]\n\nCompiler stats:\n  [org.example.app]\n    (No recorded stats)\n"
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 39.3,
+  "crashed": false
+ },
+ {
+  "step": "a tap leads to Restore",
+  "found": [
+   false,
+   "u0 org.ronininc.home.test/org.ronininc.home.MainActivity",
+   [
+    "Ronin Settings (test)",
+    "Calendar",
+    "Camera",
+    "Chrome",
+    "Clock",
+    "Contacts",
+    "Drive",
+    "Example app",
+    "Files",
+    "Gmail",
+    "Google",
+    "Maps",
+    "Messages",
+    "Phone"
+   ]
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 26.9,
+  "crashed": false
+ },
+ {
+  "step": "and it can be deleted for good",
+  "found": [
+   false,
+   [
+    "Ronin Settings (test)",
+    "Calendar",
+    "Camera",
+    "Chrome",
+    "Clock",
+    "Contacts",
+    "Drive",
+    "Example app",
+    "Files",
+    "Gmail",
+    "Google",
+    "Maps",
+    "Messages",
+    "Phone",
+    "Photos",
+    "Play Store",
+    "Safety",
+    "Settings",
+    "TMoble",
+    "Voice Search",
+    "YouTube",
+    "YT Music",
+    "Phone",
+    "Messages",
+    "Browser",
+    "Camera",
+    "›",
+    "‹"
+   ],
+   [
+    "Ronin Settings (test)",
+    "Calendar",
+    "Camera",
+    "Chrome",
+    "Clock",
+    "Contacts",
+    "Drive",
+    "Example app",
+    "Files",
+    "Gmail",
+    "Google",
+    "Maps",
+    "Messages",
+    "Phone",
+    "Photos",
+    "Play Store",
+    "Safety",
+    "Settings",
+    "TMoble",
+    "Voice Search",
+    "YouTube",
+    "YT Music",
+    "Phone",
+    "Messages",
+    "Browser",
+    "Camera",
+    "›",
+    "‹"
+   ],
+   "org.ronininc.home.test/org.ronininc.home.MainActivity",
+   "still there"
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 38.1,
+  "crashed": false
+ },
+ {
+  "step": "it comes back from the store",
+  "found": [
+   false,
+   [
+    "Serving...\nPerforming Incremental Install\nSuccess\nInstall command complete in 328 ms\nAll files should be loaded. Notifying the device.",
+    "Failure [android.content.pm.PackageManager$NameNotFoundException: Application package com.android.vending not found]",
+    "Serving...\nPerforming Incremental Install\nSuccess\nInstall command complete in 161 ms\nAll files should be loaded. Notifying the device."
+   ],
+   null,
+   {
+    "text": "",
+    "desc": "Example app",
+    "cls": "LinearLayout",
+    "pkg": "org.ronininc.home.test",
+    "click": true,
+    "long": true,
+    "focus": false,
+    "b": [
+     773,
+     512,
+     1006,
+     814
+    ],
+    "page": 1
+   },
+   null
+  ],
+  "ok": true,
+  "front": "org.ronininc.home.test/org.ronininc.home.MainActivity",
+  "seconds": 41.4,
+  "crashed": false
+ }
+]

@@ -1,0 +1,20 @@
+12-25 17:20:43.983   522   587 V BackupManagerService: [UserID:0] restoreAtInstall pkg=org.ronininc.home.test token=1 restoreSet=0
+12-25 17:20:44.163  1482  1482 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:org.ronininc.home.test flg=0x4000010 (has extras) }
+12-25 17:20:44.164  1559  1559 I MediaProvider: Invalidating LocalCallingIdentity cache for package org.ronininc.home.test. Reason: package android.intent.action.PACKAGE_ADDED
+12-25 17:20:44.169   745   745 D MediaPlayerList: Name of package changed: org.ronininc.home.test
+12-25 17:20:44.537   944   944 D ImsResolver: maybeAddedImsService, packageName: org.ronininc.home.test
+12-25 17:20:44.694   522   552 W PackageManager: Cannot suspend package "org.ronininc.home.test": contains the active launcher
+12-25 17:20:44.859   522   556 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=org.ronininc.home.test/org.ronininc.home.MainActivity (has extras)} from uid 0
+12-25 17:20:45.141   522   567 I ActivityManager: Start proc 2580:org.ronininc.home.test/u0a145 for pre-activity {org.ronininc.home.test/org.ronininc.home.MainActivity}
+12-25 17:20:45.676  2580  2580 V GraphicsEnvironment: ANGLE Developer option for 'org.ronininc.home.test' set to: 'default'
+12-25 17:20:47.442   522   558 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{f4526c3 u0 org.ronininc.home.test/org.ronininc.home.MainActivity t12}
+12-25 17:20:47.443   522   558 W ActivityTaskManager: Activity pause timeout for ActivityRecord{f4526c3 u0 org.ronininc.home.test/org.ronininc.home.MainActivity t12}
+12-25 17:20:48.144   522   552 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:org.ronininc.home.test flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-25 17:20:48.157   522   566 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:org.ronininc.home.test flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-25 17:20:50.037   522   556 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=org.ronininc.home.test/org.ronininc.home.MainActivity (has extras)} from uid 0
+12-25 17:20:53.992   522   837 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:org.ronininc.home.test flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-25 17:20:53.994   522   566 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:org.ronininc.home.test flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-25 17:20:53.994   522   566 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:org.ronininc.home.test flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 17:20:54.335  1047  2762 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:org.ronininc.home.test flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-25 17:20:54.336  1047  2757 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:org.ronininc.home.test flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-25 17:20:54.336  1047  2758 I FontLog : Package org.ronininc.home.test has no metadata [CONTEXT service_id=132 ]
