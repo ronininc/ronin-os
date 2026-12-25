@@ -1,0 +1,6 @@
+[
+ {"name":"android-12-phone","os":"ubuntu-24.04","minutes":45,"script":"phone.sh","what":"31 google_apis pixel_6"},
+ {"name":"android-15-phone","os":"ubuntu-24.04","minutes":45,"script":"phone.sh","what":"35 google_apis pixel_8"},
+ {"name":"android-16-phone","os":"ubuntu-24.04","minutes":45,"script":"phone.sh","what":"36 google_apis pixel_9"},
+ {"name":"android-15-tablet","os":"ubuntu-24.04","minutes":45,"script":"phone.sh","what":"35 google_apis pixel_tablet"}
+]
