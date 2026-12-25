@@ -117,7 +117,7 @@ public final class MainActivity extends Activity {
    outer.addView(root,new FrameLayout.LayoutParams(-1,-1));tray=null;leftHandle=null;rightHandle=null;previousFocus=null;trayControls.clear();setContentView(outer);root.requestApplyInsets();
  }
  private void home(boolean move,int direction){
-   nameHeight=Math.max(dp(30),lines(12,2));
+   nameHeight=Math.max(dp(30),lines(12,2)+dp(2));
    if(searchField!=null){InputMethodManager im=getSystemService(InputMethodManager.class);if(im!=null)im.hideSoftInputFromWindow(searchField.getWindowToken(),0);}
    boolean wasSearching=searching;searching=false;searchField=null;resultScroll=null;returning=false;openingSearch=false;
    android.content.SharedPreferences prefs=getSharedPreferences("appearance",0);
@@ -199,16 +199,20 @@ public final class MainActivity extends Activity {
  }
  private View missionStatus(){
    LinearLayout panel=vertical();panel.setPadding(dp(14),dp(8),dp(14),dp(8));panel.setBackground(favoriteSurface(false));
-   LinearLayout top=horizontal();TextView title=text("HOME NODE",11,MUTED);title.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);title.setLetterSpacing(.12f);top.addView(title,new LinearLayout.LayoutParams(0,dp(32),1));
-   TextView edit=text(activeWidget()<0||widgetManager.getAppWidgetInfo(activeWidget())==null?"+ Add widget":"Edit widget",12,SILVER);edit.setMinimumHeight(dp(40));edit.setContentDescription("Choose a home-node widget provider");edit.setOnClickListener(v->{Haptics.tap(v,false);widgetOptions();});top.addView(edit,new LinearLayout.LayoutParams(-2,dp(40)));panel.addView(top);
+   LinearLayout top=horizontal();TextView title=fit("HOME NODE",11,9,MUTED);title.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);title.setLetterSpacing(.12f);top.addView(title,new LinearLayout.LayoutParams(0,dp(32),1));
+   TextView edit=text(activeWidget()<0||widgetManager.getAppWidgetInfo(activeWidget())==null?"+ Add widget":"Edit widget",12,SILVER);edit.setMinimumHeight(dp(40));edit.setMaxLines(1);edit.setContentDescription("Choose a home-node widget provider");edit.setOnClickListener(v->{Haptics.tap(v,false);widgetOptions();});top.addView(edit,new LinearLayout.LayoutParams(-2,dp(40)));panel.addView(top);
    int id=activeWidget();AppWidgetProviderInfo info=id>=0?widgetManager.getAppWidgetInfo(id):null;
    if(info!=null&&widgetHost!=null){
      try{AppWidgetHostView v=widgetHost.createView(this,id,info);panel.addView(v,new LinearLayout.LayoutParams(-1,0,1));v.addOnLayoutChangeListener((w,l,t,r,b,ol,ot,or,ob)->{if(r-l!=or-ol||b-t!=ob-ot){float den=getResources().getDisplayMetrics().density;int width=Math.max(1,Math.round((r-l)/den)),height=Math.max(1,Math.round((b-t)/den));v.updateAppWidgetSize(null,width,height,width,height);}});return panel;}catch(RuntimeException ignored){}
    }
    LinearLayout disconnected=horizontal();
    MissionGlyph glyph=new MissionGlyph(this);disconnected.addView(glyph,new LinearLayout.LayoutParams(dp(88),-1));
-   LinearLayout copy=vertical();copy.setGravity(Gravity.CENTER_VERTICAL);TextView empty=text("No node widget selected",15,SILVER);empty.setGravity(Gravity.START);copy.addView(empty);
-   TextView detail=text("Choose an installed provider for your home node",12,MUTED);detail.setGravity(Gravity.START);copy.addView(detail);disconnected.addView(copy,new LinearLayout.LayoutParams(0,-1,1));panel.addView(disconnected,new LinearLayout.LayoutParams(-1,0,1));
+   // Both sentences in one text that gets smaller as a whole, so large text never loses its last line on a small phone.
+   String first="No node widget selected";android.text.SpannableString words=new android.text.SpannableString(first+"\nTap to choose one for your home node");
+   words.setSpan(new android.text.style.RelativeSizeSpan(.8f),first.length(),words.length(),0);words.setSpan(new android.text.style.ForegroundColorSpan(MUTED),first.length(),words.length(),0);
+   TextView empty=text("",15,SILVER);int full=Math.round(empty.getTextSize());empty.setText(words);empty.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);
+   empty.setAutoSizeTextTypeUniformWithConfiguration(Math.min(dp(10),full-1),full,1,android.util.TypedValue.COMPLEX_UNIT_PX);
+   disconnected.addView(empty,new LinearLayout.LayoutParams(0,-1,1));disconnected.setOnClickListener(v->{Haptics.tap(v,false);widgetOptions();});panel.addView(disconnected,new LinearLayout.LayoutParams(-1,0,1));
    return panel;
  }
  private View favoritesPage(){
@@ -269,7 +273,7 @@ public final class MainActivity extends Activity {
  private View tile(ResolveInfo a){
    FitTile tile=new FitTile(this);tile.setOrientation(LinearLayout.VERTICAL);tile.setGravity(Gravity.CENTER);tile.setPadding(dp(3),dp(4),dp(3),dp(4));tile.setContentDescription(label(a));tile.setFocusable(true);tile.setClickable(true);MotionFX.press(tile,false);tile.setOnFocusChangeListener((v,focus)->v.setBackground(focus?shape(0x33333333,0x22222222,0x99eeeeee,14):null));
    FrameLayout frame=new FrameLayout(this);frame.setElevation(dp(4));ImageView icon=new ImageView(this);AppLooks.icon(icon,a);icon.setScaleType(ImageView.ScaleType.FIT_CENTER);FrameLayout.LayoutParams ip=new FrameLayout.LayoutParams(dp(iconSize),dp(iconSize),Gravity.CENTER);frame.addView(icon,ip);tile.addView(frame,new LinearLayout.LayoutParams(dp(iconSize+4),dp(iconSize+4)));
-   TextView name=text(label(a),12,SILVER);name.setVisibility(labels||searching?View.VISIBLE:View.GONE);name.setMaxLines(2);name.setEllipsize(android.text.TextUtils.TruncateAt.END);name.setShadowLayer(dp(3),0,1,Color.BLACK);tile.addView(name,new LinearLayout.LayoutParams(-1,nameHeight));tile.bind(frame,icon,name,dp(iconSize));
+   TextView name=text(label(a),12,SILVER);name.setVisibility(labels||searching?View.VISIBLE:View.GONE);name.setMaxLines(2);name.setIncludeFontPadding(false);name.setEllipsize(android.text.TextUtils.TruncateAt.END);name.setShadowLayer(dp(3),0,1,Color.BLACK);tile.addView(name,new LinearLayout.LayoutParams(-1,nameHeight));tile.bind(frame,icon,name,dp(iconSize));
    tile.setOnClickListener(v->{Haptics.tap(v,false);launch(a);});
    if(searching)tile.setOnLongClickListener(v->{Haptics.tap(v,false);appMenu(a,null,null);return true;});
    else {
