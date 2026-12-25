@@ -1,0 +1,12 @@
+Ronin Home 1.15 is built from the source on GitHub.
+All 39 checks passed.
+
+Sign it with your key?, Ronin Home
+Sign it: true
+-1719 System Events got an error: Can’t get item 2 of every process whose name = "osascript". Invalid index.
+Ronin Home 1.15 is signed. The file also lies in the folder "build", in case you want to try it on your phone first.
+
+Put it online now? GitHub opens in your browser, and the last press is there., Ronin Home
+Put it online: true
+GitHub is open in your browser. Press "Create pull request" there, then merge it like the ones before. From then on people download Ronin Home 1.15., Ronin Home
+OK: true
