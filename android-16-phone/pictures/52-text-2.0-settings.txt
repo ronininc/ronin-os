@@ -1,0 +1,27 @@
+[53, 168, 1027, 324] TextView tap | ‹  Home | 
+[53, 324, 1027, 412] TextView | R O N I N | 
+[53, 412, 1027, 570] TextView | Settings | 
+[53, 570, 1027, 744] TextView | HOME & APPEARANCE | 
+[53, 744, 1027, 1082] LinearLayout tap |  | Favorites home. Choose up to six large tiles, or use most launched
+[98, 776, 959, 874] TextView | Favorites home | 
+[98, 874, 959, 1050] TextView | Choose up to six large tiles, or use most launched | 
+[959, 848, 988, 977] TextView | › | 
+[53, 1085, 1027, 1346] LinearLayout tap |  | App grid. 4 columns
+[98, 1117, 959, 1215] TextView | App grid | 
+[98, 1215, 959, 1314] TextView | 4 columns | 
+[959, 1151, 988, 1280] TextView | › | 
+[53, 1349, 1027, 1610] LinearLayout tap |  | Icon size. 56 dp
+[98, 1381, 959, 1479] TextView | Icon size | 
+[98, 1479, 959, 1578] TextView | 56 dp | 
+[959, 1415, 988, 1544] TextView | › | 
+[53, 1613, 1027, 1874] LinearLayout tap |  | App labels. Visible
+[98, 1645, 959, 1743] TextView | App labels | 
+[98, 1743, 959, 1842] TextView | Visible | 
+[959, 1679, 988, 1808] TextView | › | 
+[53, 1877, 1027, 2215] LinearLayout tap |  | Turn sideways. On · Home turns with the phone
+[98, 1909, 959, 2007] TextView | Turn sideways | 
+[98, 2007, 959, 2183] TextView | On · Home turns with the phone | 
+[959, 1981, 988, 2110] TextView | › | 
+[53, 2218, 1027, 2305] LinearLayout tap |  | Keyboard colors. Obsidian keys · silver text
+[98, 2250, 959, 2305] TextView | Keyboard colors | 
+[959, 2284, 988, 2305] TextView | › | 

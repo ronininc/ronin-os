@@ -1,0 +1,30 @@
+[434, 813, 646, 875] TextView | Calendar | 
+[42, 954, 372, 1177] View tap |  | 
+[145, 1081, 270, 1124] TextView | Archive | 
+[375, 954, 705, 1177] View tap |  | 
+[479, 1081, 602, 1124] TextView | Disable | 
+[708, 954, 1038, 1177] View tap |  | 
+[786, 1081, 961, 1124] TextView | Force stop | 
+[0, 1209, 1080, 1408] View tap |  | 
+[63, 1256, 373, 1318] TextView | Notifications | 
+[63, 1323, 563, 1366] TextView | About 0 notifications per week | 
+[0, 1408, 1080, 1607] View tap |  | 
+[63, 1455, 366, 1517] TextView | Permissions | 
+[63, 1522, 673, 1565] TextView | Calendar, Contacts, and Notifications | 
+[0, 1607, 1080, 1806] View tap |  | 
+[63, 1654, 456, 1716] TextView | Storage & cache | 
+[63, 1721, 601, 1764] TextView | 65.54 kB used in internal storage | 
+[0, 1806, 1080, 2005] View tap |  | 
+[63, 1853, 464, 1915] TextView | Wi‑Fi data usage | 
+[63, 1920, 283, 1963] TextView | No data used | 
+[0, 2005, 1080, 2204] View tap |  | 
+[63, 2052, 352, 2114] TextView | Screen time | 
+[63, 2119, 328, 2162] TextView | 0 minutes today | 
+[0, 2204, 1080, 2400] View tap |  | 
+[63, 2251, 503, 2313] TextView | App battery usage | 
+[63, 2318, 655, 2361] TextView | No battery use since last full charge | 
+[12, 147, 138, 273] View tap |  | 
+[43, 178, 106, 241] View |  | Navigate up
+[944, 147, 1070, 273] View tap |  | 
+[975, 178, 1038, 241] View |  | Open
+[64, 434, 416, 550] TextView | App info | 

@@ -1,0 +1,40 @@
+[40, 72, 2520, 191] LinearLayout tap |  | Choose a GIF. Select an image from Android’s file picker
+[74, 80, 2474, 123] TextView | Choose a GIF | 
+[74, 123, 2474, 167] TextView | Select an image from Android’s file picker | 
+[2474, 88, 2490, 158] TextView | › | 
+[40, 191, 2520, 292] TextView | ANDROID DEVICE SETTINGS | 
+[40, 292, 2520, 427] LinearLayout tap |  | All Android settings. Open the real device settings
+[74, 316, 2474, 359] TextView | All Android settings | 
+[74, 359, 2474, 403] TextView | Open the real device settings | 
+[2474, 324, 2490, 394] TextView | › | 
+[40, 429, 2520, 564] LinearLayout tap |  | Device security. Android lock screen and device protection
+[74, 453, 2474, 496] TextView | Device security | 
+[74, 496, 2474, 540] TextView | Android lock screen and device protection | 
+[2474, 461, 2490, 531] TextView | › | 
+[40, 566, 2520, 701] LinearLayout tap |  | Network & VPN. Android VPN and always-on options
+[74, 590, 2474, 633] TextView | Network & VPN | 
+[74, 633, 2474, 677] TextView | Android VPN and always-on options | 
+[2474, 598, 2490, 668] TextView | › | 
+[40, 703, 2520, 838] LinearLayout tap |  | Private DNS. Open Android network settings
+[74, 727, 2474, 770] TextView | Private DNS | 
+[74, 770, 2474, 814] TextView | Open Android network settings | 
+[2474, 735, 2490, 805] TextView | › | 
+[40, 840, 2520, 975] LinearLayout tap |  | System updates. Android security and platform updates
+[74, 864, 2474, 907] TextView | System updates | 
+[74, 907, 2474, 951] TextView | Android security and platform updates | 
+[2474, 872, 2490, 942] TextView | › | 
+[40, 975, 2520, 1076] TextView | PROTECTION PROVIDER | 
+[40, 1076, 2520, 1211] LinearLayout tap |  | Protection app. Choose your installed protection app
+[74, 1100, 2474, 1143] TextView | Protection app | 
+[74, 1143, 2474, 1187] TextView | Choose your installed protection app | 
+[2474, 1108, 2490, 1178] TextView | › | 
+[40, 1213, 2520, 1348] LinearLayout tap |  | Open protection app. Open your selected installed app
+[74, 1237, 2474, 1280] TextView | Open protection app | 
+[74, 1280, 2474, 1324] TextView | Open your selected installed app | 
+[2474, 1245, 2490, 1315] TextView | › | 
+[40, 1350, 2520, 1485] LinearLayout tap |  | Android VPN status. No VPN reported on active network
+[74, 1374, 2474, 1417] TextView | Android VPN status | 
+[74, 1417, 2474, 1461] TextView | No VPN reported on active network | 
+[2474, 1382, 2490, 1452] TextView | › | 
+[40, 1487, 2520, 1512] LinearLayout tap |  | Protection evidence. PQC and firewall coverage not independently verified
+[74, 1511, 2474, 1512] TextView | Protection evidence | 

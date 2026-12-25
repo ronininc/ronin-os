@@ -1,0 +1,37 @@
+[0, 1196, 1080, 2337] LinearLayout tap |  | 
+[147, 1196, 933, 1340] EditText tap hold | Phone Number | 
+[933, 1196, 1080, 1340] ImageButton tap hold |  | backspace
+[32, 1375, 355, 1543] FrameLayout tap hold |  | 1,
+[181, 1395, 205, 1464] TextView | 1 | 
+[377, 1375, 701, 1543] FrameLayout tap |  | 2,ABC
+[517, 1395, 559, 1465] TextView | 2 | 
+[507, 1485, 570, 1510] TextView | ABC | 
+[723, 1375, 1047, 1543] FrameLayout tap |  | 3,DEF
+[863, 1395, 906, 1467] TextView | 3 | 
+[857, 1487, 913, 1510] TextView | DEF | 
+[32, 1565, 355, 1733] FrameLayout tap |  | 4,GHI
+[170, 1585, 217, 1654] TextView | 4 | 
+[168, 1674, 219, 1699] TextView | GHI | 
+[377, 1565, 701, 1733] FrameLayout tap |  | 5,JKL
+[516, 1585, 561, 1656] TextView | 5 | 
+[512, 1676, 566, 1700] TextView | JKL | 
+[723, 1565, 1047, 1733] FrameLayout tap |  | 6,MNO
+[862, 1585, 908, 1656] TextView | 6 | 
+[849, 1675, 921, 1700] TextView | MNO | 
+[32, 1755, 355, 1923] FrameLayout tap |  | 7,PQRS
+[172, 1775, 214, 1844] TextView | 7 | 
+[154, 1864, 233, 1890] TextView | PQRS | 
+[377, 1755, 701, 1923] FrameLayout tap |  | 8,TUV
+[517, 1775, 561, 1847] TextView | 8 | 
+[509, 1866, 569, 1890] TextView | TUV | 
+[723, 1755, 1047, 1923] FrameLayout tap |  | 9,WXYZ
+[862, 1775, 908, 1846] TextView | 9 | 
+[843, 1866, 927, 1889] TextView | WXYZ | 
+[32, 1945, 355, 2113] FrameLayout tap |  | *
+[175, 1994, 211, 2029] TextView | * | 
+[377, 1945, 701, 2113] FrameLayout tap hold |  | 0
+[512, 1965, 566, 2037] TextView | 0 | 
+[531, 2061, 546, 2076] TextView | + | 
+[723, 1945, 1047, 2113] FrameLayout tap |  | #
+[866, 1990, 903, 2033] TextView | # | 
+[413, 2158, 667, 2305] Button tap | Call | dial

@@ -1,0 +1,4 @@
+[278, 1110, 802, 1188] TextView | Welcome to Chrome | 
+[63, 1272, 1017, 1443] TextView | By using Chrome, you agree to the Google Terms of Service, and the Google Chrome and Chrome OS Additional Terms of Service. | 
+[63, 1485, 1017, 1599] CheckBox tap | Help make Chrome better by sending usage statistics and crash reports to Google. | 
+[359, 2085, 720, 2211] Button tap | Accept & continue | 

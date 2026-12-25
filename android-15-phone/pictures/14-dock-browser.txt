@@ -1,0 +1,5 @@
+[0, 968, 1080, 1053] TextView | Welcome to Chrome | 
+[0, 1053, 1080, 1125] TextView | Sign in to browse easier across devices | 
+[63, 1904, 1017, 2030] Button tap | Add account to device | 
+[63, 2030, 1017, 2156] Button tap | Use without an account | 
+[63, 2188, 1017, 2274] TextView hold | By continuing, you agree to the Terms of Service. To help improve the app, Chrome sends usage and crash data to Google. Manage | 

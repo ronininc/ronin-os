@@ -1,0 +1,3 @@
+[1120, 1248, 1440, 1344] Button tap | Sign In | 
+[804, 1344, 1756, 1440] Button tap | Use Messages without an account | 
+[177, 80, 2381, 1032] ImageView |  | Illustration of the media sharing feature

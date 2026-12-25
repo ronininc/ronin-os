@@ -1,0 +1,5 @@
+[640, 625, 1920, 689] TextView | Welcome to Chrome | 
+[640, 689, 1920, 743] TextView | Sign in to browse easier across devices | 
+[688, 1154, 1872, 1250] Button tap | Add account to device | 
+[688, 1250, 1872, 1346] Button tap | Use without an account | 
+[688, 1370, 1872, 1435] TextView hold | By continuing, you agree to the Terms of Service. To help improve the app, Chrome sends usage and crash data to Google. Manage | 

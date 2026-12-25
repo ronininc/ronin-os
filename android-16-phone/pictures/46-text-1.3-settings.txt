@@ -1,0 +1,36 @@
+[53, 168, 1027, 298] TextView tap | ‹  Home | 
+[53, 298, 1027, 359] TextView | R O N I N | 
+[53, 359, 1027, 493] TextView | Settings | 
+[53, 493, 1027, 638] TextView | HOME & APPEARANCE | 
+[53, 638, 1027, 899] LinearLayout tap |  | Favorites home. Choose up to six large tiles, or use most launched
+[98, 670, 966, 742] TextView | Favorites home | 
+[98, 742, 966, 867] TextView | Choose up to six large tiles, or use most launched | 
+[966, 720, 988, 817] TextView | › | 
+[53, 902, 1027, 1110] LinearLayout tap |  | App grid. 4 columns
+[98, 934, 966, 1006] TextView | App grid | 
+[98, 1006, 966, 1078] TextView | 4 columns | 
+[966, 957, 988, 1054] TextView | › | 
+[53, 1113, 1027, 1321] LinearLayout tap |  | Icon size. 56 dp
+[98, 1145, 966, 1217] TextView | Icon size | 
+[98, 1217, 966, 1289] TextView | 56 dp | 
+[966, 1168, 988, 1265] TextView | › | 
+[53, 1324, 1027, 1532] LinearLayout tap |  | App labels. Visible
+[98, 1356, 966, 1428] TextView | App labels | 
+[98, 1428, 966, 1500] TextView | Visible | 
+[966, 1379, 988, 1476] TextView | › | 
+[53, 1535, 1027, 1743] LinearLayout tap |  | Turn sideways. On · Home turns with the phone
+[98, 1567, 966, 1639] TextView | Turn sideways | 
+[98, 1639, 966, 1711] TextView | On · Home turns with the phone | 
+[966, 1590, 988, 1687] TextView | › | 
+[53, 1746, 1027, 1954] LinearLayout tap |  | Keyboard colors. Obsidian keys · silver text
+[98, 1778, 966, 1850] TextView | Keyboard colors | 
+[98, 1850, 966, 1922] TextView | Obsidian keys · silver text | 
+[966, 1801, 988, 1898] TextView | › | 
+[53, 1957, 1027, 2165] LinearLayout tap |  | Default Home. Ronin Home is active
+[98, 1989, 966, 2061] TextView | Default Home | 
+[98, 2061, 966, 2133] TextView | Ronin Home is active | 
+[966, 2012, 988, 2109] TextView | › | 
+[53, 2168, 1027, 2305] LinearLayout tap |  | Home background. Choose a photo from your phone
+[98, 2200, 966, 2272] TextView | Home background | 
+[98, 2272, 966, 2305] TextView | Choose a photo from your phone | 
+[966, 2223, 988, 2305] TextView | › | 

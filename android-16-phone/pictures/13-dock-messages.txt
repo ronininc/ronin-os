@@ -1,0 +1,10 @@
+[330, 2022, 750, 2148] Button tap | Sign In | 
+[42, 2148, 1038, 2274] Button tap | Use Messages without an account | 
+[331, 210, 748, 275] ViewGroup |  | Google Messages
+[519, 210, 748, 273] TextView | Messages | 
+[278, 359, 802, 507] TextView | Welcome! | 
+[70, 512, 1010, 660] TextView | Sign into your Google account to get the very best of Messages | 
+[316, 891, 922, 997] TextView | Chat with Gemini in Messages (Available in select regions) | 
+[316, 1123, 832, 1176] TextView | Sync chats across your devices | 
+[316, 1302, 922, 1408] TextView | Securely back up and restore messages | 
+[53, 1590, 1027, 1674] TextView | Google and your carrier will periodically verify your device info to enable Google services. Carrier rates apply. | 

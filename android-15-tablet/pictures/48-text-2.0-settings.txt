@@ -1,0 +1,24 @@
+[40, 72, 2520, 192] TextView tap | ‹  Home | 
+[40, 192, 2520, 259] TextView | R O N I N | 
+[40, 259, 2520, 380] TextView | Settings | 
+[40, 380, 2520, 513] TextView | HOME & APPEARANCE | 
+[40, 513, 2520, 712] LinearLayout tap |  | Favorites home. Choose up to six large tiles, or use most launched
+[74, 537, 2468, 613] TextView | Favorites home | 
+[74, 613, 2468, 688] TextView | Choose up to six large tiles, or use most launched | 
+[2468, 563, 2490, 661] TextView | › | 
+[40, 714, 2520, 913] LinearLayout tap |  | App grid. 4 columns
+[74, 738, 2468, 814] TextView | App grid | 
+[74, 814, 2468, 889] TextView | 4 columns | 
+[2468, 764, 2490, 862] TextView | › | 
+[40, 915, 2520, 1114] LinearLayout tap |  | Icon size. 56 dp
+[74, 939, 2468, 1015] TextView | Icon size | 
+[74, 1015, 2468, 1090] TextView | 56 dp | 
+[2468, 965, 2490, 1063] TextView | › | 
+[40, 1116, 2520, 1315] LinearLayout tap |  | App labels. Visible
+[74, 1140, 2468, 1216] TextView | App labels | 
+[74, 1216, 2468, 1291] TextView | Visible | 
+[2468, 1166, 2490, 1264] TextView | › | 
+[40, 1317, 2520, 1512] LinearLayout tap |  | Keyboard colors. Obsidian keys · silver text
+[74, 1341, 2468, 1417] TextView | Keyboard colors | 
+[74, 1417, 2468, 1492] TextView | Obsidian keys · silver text | 
+[2468, 1367, 2490, 1465] TextView | › | 

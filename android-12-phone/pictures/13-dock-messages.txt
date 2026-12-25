@@ -1,0 +1,11 @@
+[42, 84, 1038, 210] EditText tap | Search conversations | 
+[53, 84, 179, 210] ImageButton tap |  | Navigate up
+[179, 121, 587, 173] TextView | Search conversations | 
+[912, 84, 1038, 210] ImageView tap hold |  | More options
+[0, 0, 1080, 2274] RecyclerView |  | Conversation list
+[158, 1484, 922, 1578] TextView | Once you start a new conversation, you’ll see it listed here | Once you start a new conversation, you’ll see it listed here
+[189, 1801, 518, 1875] TextView | Spam protection | 
+[189, 1875, 1038, 2085] TextView | Messages uses on-device intelligence to detect spam, and sends some data about these messages to Google without including your phone number or message content. Learn more | 
+[415, 2106, 796, 2232] Button tap | Manage in Settings | 
+[817, 2106, 1048, 2232] Button tap | OK | 
+[662, 2190, 1017, 2274] Button tap | Start chat | Start chat

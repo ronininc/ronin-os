@@ -1,0 +1,13 @@
+[267, 210, 812, 295] TextView | Select a Clock Face | 
+[63, 453, 1017, 1103] LinearLayout tap |  | Clock face with the day of the week and month
+[84, 495, 996, 926] View |  | 16:52
+[84, 495, 996, 926] View |  | 16:52
+[84, 495, 465, 546] TextView | Friday, Dec 25, 4:52 PM | Friday, Dec 25, 4:52 PM
+[479, 968, 600, 1019] TextView | Scallop | 
+[63, 1103, 1017, 1753] LinearLayout tap |  | Clock face with large numbers
+[84, 1145, 996, 1576] View |  | 16:52
+[470, 1618, 610, 1669] TextView | Numeral | 
+[63, 1753, 1017, 2295] LinearLayout tap |  | Clock face with the day of the month
+[84, 1795, 996, 2226] View |  | 16:52
+[641, 1978, 736, 2043] TextView | 25 | 25
+[509, 2268, 571, 2295] TextView | Day | 

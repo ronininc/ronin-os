@@ -1,0 +1,17 @@
+[294, 93, 1162, 301] ViewPager hold |  | At a glance
+[294, 93, 1162, 301] ViewGroup tap |  | 
+[294, 169, 480, 216] TextView tap | Fri, Dec 25 | Fri, Dec 25
+[240, 338, 848, 804] LauncherAppWidgetHostView |  | Analog
+[240, 338, 848, 804] FrameLayout tap |  | 
+[240, 338, 848, 804] View |  | 16:48
+[240, 338, 848, 804] View |  | 16:48
+[240, 338, 530, 376] TextView | Friday, Dec 25, 4:48 PM | Friday, Dec 25, 4:48 PM
+[608, 1085, 848, 1302] FrameLayout tap |  | Folder: Google, 4 or more items
+[608, 1248, 848, 1302] TextView | Google | 
+[1712, 836, 2320, 1302] LauncherAppWidgetHostView |  | Calendar schedule
+[1712, 836, 2320, 1302] RelativeLayout tap |  | 
+[1712, 836, 2320, 980] TextView tap | Calendar | 
+[1712, 980, 2320, 1302] FrameLayout tap |  | 
+[1793, 1051, 2239, 1110] TextView | Sign in to view your schedule | 
+[1928, 1110, 2104, 1206] Button tap | Sign in | 
+[0, 48, 2560, 1600] View |  | Home
