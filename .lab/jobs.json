@@ -1,0 +1,6 @@
+[
+ {"name":"others-12","os":"ubuntu-24.04","minutes":45,"script":"phone.sh","what":"31 google_apis pixel_6 others"},
+ {"name":"others-15","os":"ubuntu-24.04","minutes":45,"script":"phone.sh","what":"35 google_apis_playstore pixel_8 others"},
+ {"name":"others-16","os":"ubuntu-24.04","minutes":45,"script":"phone.sh","what":"36 google_apis_playstore pixel_9 others"},
+ {"name":"recents-12","os":"ubuntu-24.04","minutes":30,"script":"phone.sh","what":"31 google_apis pixel_6 recents"}
+]
