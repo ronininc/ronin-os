@@ -45,7 +45,7 @@ public final class SettingsActivity extends Activity {
    group("HOME & APPEARANCE");
    android.content.SharedPreferences appearance=getSharedPreferences("appearance",0);
    row("Favorites home","Choose up to six large tiles, or use most launched",()->Favorites.edit(this,ShortcutSlots.inventory(this),this::safeRender));
-   row("App grid",appearance.getInt("columns",4)+" columns",()->choose("App grid","columns",new String[]{"3 columns","4 columns","5 columns"},new int[]{3,4,5},4));
+   row("App grid",appearance.contains("columns")?appearance.getInt("columns",4)+" columns":"Fits the screen",()->choose("App grid","columns",new String[]{"3 columns","4 columns","5 columns"},new int[]{3,4,5},4));
    row("Icon size",appearance.getInt("iconSize",56)+" dp",()->choose("Icon size","iconSize",new String[]{"Compact","Balanced","Large"},new int[]{46,56,64},56));
    row("App labels",appearance.getBoolean("labels",true)?"Visible":"Hidden",()->{appearance.edit().putBoolean("labels",!appearance.getBoolean("labels",true)).apply();render();});
    if(getResources().getConfiguration().smallestScreenWidthDp<600)row("Turn sideways",appearance.getBoolean("turn",false)?"On · Home turns with the phone":"Off · Home stays upright",()->{appearance.edit().putBoolean("turn",!appearance.getBoolean("turn",false)).apply();render();});
