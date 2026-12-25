@@ -1,4 +1,3 @@
 [
- {"name":"mac-14","os":"macos-14","minutes":25,"script":"mac.sh"},
  {"name":"mac-15","os":"macos-15","minutes":25,"script":"mac.sh"}
 ]

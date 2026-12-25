@@ -23,12 +23,12 @@ on run argv
           repeat with p in (every process whose name is "osascript")
             repeat with w in (every window of p)
               if exists (button (what as text) of w) then
-                set words to ""
+                set said to ""
                 try
-                  set words to value of every static text of w
+                  set said to value of every static text of w
                 end try
                 do shell script "sleep 1; /usr/sbin/screencapture -x " & quoted form of ((system attribute "OUT") & "/window-" & (what as text) & ".png")
-                log words
+                log said
                 click button (what as text) of w
                 set pressed to true
                 exit repeat
@@ -38,7 +38,7 @@ on run argv
           end repeat
         end tell
       on error m number n
-        if n is -1719 or n is -25211 then log m
+        log (n as text) & " " & m
       end try
       if pressed then exit repeat
       delay 0.5
@@ -50,4 +50,4 @@ S
 osascript /tmp/press.applescript "Sign it" "Put it online" "OK" > "$OUT/presser.txt" 2>&1 & p=$!
 ( sleep 400; echo "too long: taking a picture and ending the windows"; screencapture -x "$OUT/late.png"; pkill -x osascript ) & w=$!
 /bin/bash tests/release/real.sh || code=1
-kill $p $w 2>/dev/null; cat "$OUT/presser.txt" | tail -30; exit $code
+kill $p $w 2>/dev/null; sort "$OUT/presser.txt" | uniq -c | sort -rn | head -30; exit $code
