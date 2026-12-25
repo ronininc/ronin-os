@@ -15,7 +15,8 @@ final class AppLooks {
  private AppLooks(){}
  private static final ConcurrentHashMap<String,String> names=new ConcurrentHashMap<>();
  private static final ConcurrentHashMap<String,Drawable.ConstantState> icons=new ConcurrentHashMap<>();
- private static final ExecutorService reader=Executors.newSingleThreadExecutor(r->{Thread t=new Thread(r,"RoninIcons");t.setDaemon(true);return t;});
+ /** Reads whatever Home shows but must not wait for. */
+ static final ExecutorService reader=Executors.newSingleThreadExecutor(r->{Thread t=new Thread(r,"RoninIcons");t.setDaemon(true);return t;});
  private static final Handler ui=new Handler(Looper.getMainLooper());
  /** An update moves an app to a new folder, so its place on disk is its version. */
  static String version(ResolveInfo a){return ShortcutSlots.id(a)+"|"+a.activityInfo.applicationInfo.sourceDir+"|";}

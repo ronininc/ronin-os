@@ -53,9 +53,9 @@ final class QuickDock {
   ImageView icon=new ImageView(a);icon.setImageResource(iconResource);
   icon.setScaleType(ImageView.ScaleType.FIT_CENTER);icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
   tile.addView(icon,new LinearLayout.LayoutParams(dp(a,26),dp(a,26)));
-  TextView label=new TextView(a);label.setText(name);label.setTextColor(0xffefefef);label.setTextSize(10);
+  TextView label=new FitText(a,name,10,8);label.setTextColor(0xffefefef);
   label.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));label.setGravity(Gravity.CENTER);
-  label.setMaxLines(1);label.setEllipsize(android.text.TextUtils.TruncateAt.END);label.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+  label.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
   tile.addView(label,new LinearLayout.LayoutParams(-1,-2));
   tile.setOnClickListener(v->{Haptics.tap(v,false);action.run();});
   boolean standing=bar.getOrientation()==LinearLayout.VERTICAL;LinearLayout.LayoutParams p=standing?new LinearLayout.LayoutParams(-1,0,1):new LinearLayout.LayoutParams(0,-1,1);

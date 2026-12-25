@@ -2,6 +2,7 @@ package org.ronininc.home;
 import android.app.Activity;
 import android.appwidget.*;
 import android.app.AlertDialog;
+import android.app.WallpaperManager;
 import android.content.*;
 import android.content.pm.ActivityInfo;
 import android.content.pm.ResolveInfo;
@@ -34,6 +35,10 @@ public final class MainActivity extends Activity {
  private int dp(float n){return Math.round(n*getResources().getDisplayMetrics().density);}
  /** The height n lines of text need at the text size set in Android. */
  private int lines(float sp,int n){TextPaint p=new TextPaint();p.setTextSize(android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP,sp,getResources().getDisplayMetrics()));android.graphics.Paint.FontMetricsInt f=p.getFontMetricsInt();return n*(f.descent-f.ascent);}
+ /** What lies over the wallpaper so that white names stay readable: nothing over a dark one, more the paler it is. */
+ private int ground(){int veil=getSharedPreferences("appearance",0).getBoolean("veil",true)?Veil.last(this):0;return searching&&veil>>>24<0x38?0x38000000:veil;}
+ private void look(){Veil.look(this,homeWallpaper,()->{if(root!=null)root.setBackgroundColor(ground());});}
+ private final WallpaperManager.OnColorsChangedListener wallpaperChanged=(colors,which)->{if(homeWallpaper==null)look();};
  /** A phone stays upright unless the owner chose otherwise in Settings. A tablet always turns. */
  private void turn(){
    boolean may=getResources().getConfiguration().smallestScreenWidthDp>=600||getSharedPreferences("appearance",0).getBoolean("turn",false);
@@ -47,6 +52,7 @@ public final class MainActivity extends Activity {
    if(b!=null&&b.getBoolean("searching")){search();searchField.setText(b.getString("query",""));searchField.setSelection(searchField.length());}
    IntentFilter changes=new IntentFilter();for(String s:new String[]{Intent.ACTION_PACKAGE_ADDED,Intent.ACTION_PACKAGE_REMOVED,Intent.ACTION_PACKAGE_CHANGED,Intent.ACTION_PACKAGE_REPLACED})changes.addAction(s);
    changes.addDataScheme("package");registerReceiver(packages,changes);
+   WallpaperManager.getInstance(this).addOnColorsChangedListener(wallpaperChanged,ui);
  }
  private boolean stale,resumed,dragging;private String shown="";private long wallpaperStamp=-1;private AlertDialog appMenu;
  /** Apps installed, removed or updated. Bursts are joined, and a rearrange in progress is never pulled from under the finger. */
@@ -65,9 +71,9 @@ public final class MainActivity extends Activity {
    refresh();stale=false;if(state().equals(shown))return;
    if(searching)filter();else home(false,0);
  }
- @Override public void onResume(){super.onResume();resumed=true;turn();if(root!=null)sync();}
+ @Override public void onResume(){super.onResume();resumed=true;turn();if(root!=null)sync();look();}
  @Override protected void onPause(){resumed=false;super.onPause();}
- @Override protected void onDestroy(){ui.removeCallbacksAndMessages(null);unregisterReceiver(packages);if(appMenu!=null)appMenu.dismiss();super.onDestroy();}
+ @Override protected void onDestroy(){ui.removeCallbacksAndMessages(null);unregisterReceiver(packages);WallpaperManager.getInstance(this).removeOnColorsChangedListener(wallpaperChanged);if(appMenu!=null)appMenu.dismiss();super.onDestroy();}
  /** The Home button: always the first page. */
  @Override protected void onNewIntent(Intent i){
    super.onNewIntent(i);setIntent(i);if(appMenu!=null)appMenu.dismiss();closeTray(false);
@@ -94,12 +100,13 @@ public final class MainActivity extends Activity {
  }
  private Drawable satin(){return MotionFX.glassButton(this,16);}
  private TextView text(String s,float size,int color){TextView t=new TextView(this);t.setText(s);t.setTextSize(size);t.setTextColor(color);t.setGravity(Gravity.CENTER);return t;}
+ private TextView fit(String s,float size,float least,int color){TextView t=new FitText(this,s,size,least);t.setTextColor(color);t.setGravity(Gravity.CENTER);return t;}
  private TextView button(String s,Runnable r){TextView t=text(s,15,SILVER);t.setTypeface(Typeface.create("sans-serif-medium",0));t.setPadding(dp(14),0,dp(14),0);t.setMinHeight(dp(48));t.setBackground(satin());t.setElevation(dp(2));MotionFX.press(t,false);t.setOnClickListener(v->{Haptics.tap(v,false);r.run();});return t;}
  private LinearLayout vertical(){LinearLayout l=new LinearLayout(this);l.setOrientation(1);return l;}
  private LinearLayout horizontal(){LinearLayout l=new LinearLayout(this);l.setGravity(Gravity.CENTER_VERTICAL);return l;}
  private void base(boolean dark){
    root=vertical();root.setPadding(dp(17),dp(20),dp(17),dp(14));root.setBackgroundColor(dark?0xff080808:0x00000000);
-   root.setOnApplyWindowInsetsListener((v,in)->{android.graphics.Insets i=in.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout()|(searching?WindowInsets.Type.ime():0));v.setPadding(dp(17)+i.left,dp(12)+i.top,dp(17)+i.right,dp(12)+i.bottom);return in;});
+   root.setOnApplyWindowInsetsListener((v,in)->{android.graphics.Insets i=in.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout()|(searching?WindowInsets.Type.ime():0));v.setPadding(dp(17)+i.left,dp(12)+i.top,dp(17)+i.right,dp(12)+i.bottom);atEdges(edges(in));return in;});
    long photoStamp=WallpaperStore.stamp(this);if(photoStamp!=wallpaperStamp){wallpaperStamp=photoStamp;homeWallpaper=WallpaperStore.read(this);}
    dragging=false;dragUi.clear();ui.removeCallbacks(flip);
    outer=new FrameLayout(this);
@@ -118,7 +125,7 @@ public final class MainActivity extends Activity {
    android.view.WindowMetrics wm=getWindowManager().getCurrentWindowMetrics();
    android.graphics.Insets wi=wm.getWindowInsets().getInsetsIgnoringVisibility(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());
    float den=getResources().getDisplayMetrics().density;int w=Math.round((wm.getBounds().width()-wi.left-wi.right)/den),h=Math.round((wm.getBounds().height()-wi.top-wi.bottom)/den);
-   side=GridFit.side(w,h);cols=GridFit.columns(prefs.getInt("columns",4),w-34-(side?68:0));
+   side=GridFit.side(w,h);cols=GridFit.columns(prefs.getInt("columns",4),w-34-(side?85:0));
    rows=GridFit.rows(h,side?77:145,65+Math.round(nameHeight/den));int per=rows*cols;
    homeApps.clear();homeApps.addAll(apps);
    if(getSharedPreferences("shortcut_slots",0).getBoolean("hidePinned",false)){
@@ -127,9 +134,9 @@ public final class MainActivity extends Activity {
    }
    int pages=Math.max(1,(homeApps.size()+per-1)/per);
    page=Math.max(0,Math.min(pages+1,page));base(false);
-   root.setBackgroundColor(0x00000000);
+   root.setBackgroundColor(ground());
    // On its side: the pages on the left, the dock standing on the right.
-   LinearLayout place=root;if(side){root.setOrientation(LinearLayout.HORIZONTAL);place=vertical();root.addView(place,new LinearLayout.LayoutParams(0,-1,1));}
+   LinearLayout place=root;if(side){root.setOrientation(LinearLayout.HORIZONTAL);place=vertical();place.setPadding(0,0,dp(17),0);root.addView(place,new LinearLayout.LayoutParams(0,-1,1));}
    ArrayList<View> deck=new ArrayList<>();ArrayList<Runnable> later=new ArrayList<>();
    deck.add(favoritesPage());
    for(int pg=0;pg<=pages;pg++){
@@ -207,10 +214,10 @@ public final class MainActivity extends Activity {
  private View favoritesPage(){
    LinearLayout screen=vertical();screen.setPadding(dp(10),dp(12),dp(10),dp(8));
    LinearLayout header=horizontal();
-   TextView title=text("Mission Command",25,SILVER);title.setTypeface(Typeface.create("sans-serif-light",0));title.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);title.setMaxLines(1);title.setEllipsize(android.text.TextUtils.TruncateAt.END);title.setShadowLayer(dp(3),0,1,Color.BLACK);
+   TextView title=fit("Mission Command",25,14,SILVER);title.setTypeface(Typeface.create("sans-serif-light",0));title.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);title.setShadowLayer(dp(3),0,1,Color.BLACK);
    header.addView(title,new LinearLayout.LayoutParams(0,dp(48),1));
    TextView edit=button("Edit",()->editFavorites());edit.setContentDescription("Edit favorites");
-   header.addView(edit,new LinearLayout.LayoutParams(dp(74),dp(44)));screen.addView(header);
+   edit.setMinWidth(dp(74));edit.setMaxLines(1);header.addView(edit,new LinearLayout.LayoutParams(-2,dp(44)));screen.addView(header);
    LinearLayout place=screen;
    if(side){LinearLayout both=horizontal();screen.addView(both,new LinearLayout.LayoutParams(-1,0,1));LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(0,-1,1);sp.setMargins(dp(5),dp(6),dp(5),dp(6));both.addView(missionStatus(),sp);place=vertical();both.addView(place,new LinearLayout.LayoutParams(0,-1,1.5f));}
    else{LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(-1,0,1.8f);sp.setMargins(dp(5),dp(5),dp(5),dp(5));screen.addView(missionStatus(),sp);}
@@ -238,7 +245,7 @@ public final class MainActivity extends Activity {
      TextView plus=text("+",32,MUTED);plus.setTypeface(Typeface.create("sans-serif-light",0));iconFrame.addView(plus,new FrameLayout.LayoutParams(-1,-1));
    }
    card.addView(iconFrame,new LinearLayout.LayoutParams(-1,0,1));
-   TextView name=text(a==null?"Add app":label(a),14,SILVER);name.setTypeface(Typeface.create("sans-serif-medium",0));name.setMaxLines(1);name.setEllipsize(android.text.TextUtils.TruncateAt.END);
+   TextView name=fit(a==null?"Add app":label(a),14,11,SILVER);name.setTypeface(Typeface.create("sans-serif-medium",0));
    card.addView(name,new LinearLayout.LayoutParams(-1,Math.max(dp(27),lines(14,1)+dp(6))));
    card.setContentDescription(a==null?"Add favorite app":"Favorite: "+label(a));
    card.setOnClickListener(v->{Haptics.tap(v,false);if(a==null)editFavorites();else launch(a);});
@@ -295,12 +302,16 @@ public final class MainActivity extends Activity {
        int k=e.getAction();if(k==DragEvent.ACTION_DRAG_ENTERED){flipBy=by;ui.removeCallbacks(flip);ui.postDelayed(flip,350);}
        else if(k==DragEvent.ACTION_DRAG_EXITED||k==DragEvent.ACTION_DROP)ui.removeCallbacks(flip);
        else if(k==DragEvent.ACTION_DRAG_ENDED)ui.post(this::endDrag);return true;});
-     outer.addView(edge,new FrameLayout.LayoutParams(dp(30),-1,by<0?Gravity.LEFT:Gravity.RIGHT));dragUi.add(edge);
+     FrameLayout.LayoutParams strip=new FrameLayout.LayoutParams(dp(30),-1,by<0?Gravity.LEFT:Gravity.RIGHT);if(side&&by>0)strip.rightMargin=dp(68)+root.getPaddingRight();
+     outer.addView(edge,strip);dragUi.add(edge);
    }
-   LinearLayout bar=horizontal();
+   // In the dock's place, never over the apps: a held app would otherwise land on Delete when it is let go in the first row.
+   View dock=root.getChildAt(root.getChildCount()-1);dock.setVisibility(View.INVISIBLE);
+   LinearLayout bar=side?vertical():horizontal();
    if(AppActions.canDelete(this,a))dropTarget(bar,"Delete app",()->AppActions.delete(this,a));
    dropTarget(bar,"App info",()->AppActions.info(this,a));
-   FrameLayout.LayoutParams p=new FrameLayout.LayoutParams(-1,dp(56),Gravity.TOP);p.setMargins(dp(34),root.getPaddingTop(),dp(34),0);outer.addView(bar,p);dragUi.add(bar);
+   FrameLayout.LayoutParams p=side?new FrameLayout.LayoutParams(dp(68),-1,Gravity.RIGHT):new FrameLayout.LayoutParams(-1,dp(68),Gravity.BOTTOM);
+   p.setMargins(side?0:root.getPaddingLeft(),side?root.getPaddingTop():0,root.getPaddingRight(),root.getPaddingBottom());outer.addView(bar,p);dragUi.add(bar);
  }
  private void dropTarget(LinearLayout bar,String name,Runnable action){
    TextView t=text(name,15,SILVER);t.setTypeface(Typeface.create("sans-serif-medium",0));t.setBackground(shape(0xf0303030,0xf0121212,0xff8a8a8a,18));
@@ -308,20 +319,20 @@ public final class MainActivity extends Activity {
      int k=e.getAction();if(k==DragEvent.ACTION_DRAG_ENTERED){t.setBackground(shape(0xffe9e9e9,0xffc4c4c4,0xffffffff,18));t.setTextColor(0xff080808);Haptics.tap(v,false);}
      else if(k==DragEvent.ACTION_DRAG_EXITED){t.setBackground(shape(0xf0303030,0xf0121212,0xff8a8a8a,18));t.setTextColor(SILVER);}
      else if(k==DragEvent.ACTION_DROP)ui.post(()->{endDrag();action.run();});return true;});
-   LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-1,1);p.setMargins(dp(4),0,dp(4),0);bar.addView(t,p);
+   LinearLayout.LayoutParams p=side?new LinearLayout.LayoutParams(-1,0,1):new LinearLayout.LayoutParams(0,-1,1);int gap=dp(4);p.setMargins(side?0:gap,side?gap:0,side?0:gap,side?gap:0);bar.addView(t,p);
  }
  private void endDrag(){
    if(!dragging)return;dragging=false;ui.removeCallbacks(flip);for(View v:dragUi)if(v.getParent() instanceof ViewGroup)((ViewGroup)v.getParent()).removeView(v);dragUi.clear();
-   if(leftHandle!=null)leftHandle.setVisibility(View.VISIBLE);if(rightHandle!=null)rightHandle.setVisibility(View.VISIBLE);
+   if(leftHandle!=null)leftHandle.setVisibility(View.VISIBLE);if(rightHandle!=null)rightHandle.setVisibility(View.VISIBLE);root.getChildAt(root.getChildCount()-1).setVisibility(View.VISIBLE);
    if(stale&&resumed)ui.post(this::sync);
  }
  private void launch(ResolveInfo a){if(a.activityInfo.packageName.equals(getPackageName())&&a.activityInfo.name.equals(SettingsActivity.class.getName())){settings();return;}Intent i=new Intent(Intent.ACTION_MAIN);i.addCategory(Intent.CATEGORY_LAUNCHER);i.setComponent(new ComponentName(a.activityInfo.packageName,a.activityInfo.name));i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);try{startActivity(i);Favorites.record(this,id(a));}catch(ActivityNotFoundException|SecurityException e){Toast.makeText(this,"Not available on this phone",Toast.LENGTH_SHORT).show();}}
  private void open(Intent i){try{startActivity(i);}catch(ActivityNotFoundException|SecurityException e){Toast.makeText(this,"Not available on this phone",Toast.LENGTH_SHORT).show();}}
  private void search(){
-   closeTray(false);searching=true;openingSearch=false;base(false);root.setBackgroundColor(0x38000000);LinearLayout bar=horizontal();TextView back=text("‹",32,SILVER);back.setContentDescription("Back to Home");MotionFX.press(back,false);back.setOnClickListener(v->{Haptics.tap(v,false);home(false,0);});bar.addView(back,new LinearLayout.LayoutParams(dp(44),dp(50)));if(!side){TextView title=text("Search",24,SILVER);title.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);bar.addView(title,new LinearLayout.LayoutParams(0,dp(50),1));}root.addView(bar);
+   closeTray(false);searching=true;openingSearch=false;base(false);root.setBackgroundColor(ground());LinearLayout bar=horizontal();TextView back=text("‹",32,SILVER);back.setContentDescription("Back to Home");MotionFX.press(back,false);back.setOnClickListener(v->{Haptics.tap(v,false);home(false,0);});bar.addView(back,new LinearLayout.LayoutParams(dp(44),dp(50)));if(!side){TextView title=text("Search",24,SILVER);title.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);bar.addView(title,new LinearLayout.LayoutParams(0,dp(50),1));}root.addView(bar);
    searchField=new EditText(this);searchField.setSingleLine(true);searchField.setTextColor(SILVER);searchField.setHintTextColor(0xff999999);searchField.setHint("Search apps");searchField.setContentDescription("Search installed apps");
    searchField.setBackground(MotionFX.glass(this,23,false));searchField.setPadding(dp(16),0,dp(16),0);searchField.setInputType(InputType.TYPE_CLASS_TEXT);searchField.setImeOptions(EditorInfo.IME_ACTION_SEARCH|EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);searchField.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);searchField.setSaveEnabled(false);searchField.setFilters(new InputFilter[]{new InputFilter.LengthFilter(96)});if(side)bar.addView(searchField,new LinearLayout.LayoutParams(0,dp(50),1));else root.addView(searchField,new LinearLayout.LayoutParams(-1,dp(53)));
-   resultScroll=new ScrollView(this);results=vertical();resultScroll.addView(results);root.addView(resultScroll,new LinearLayout.LayoutParams(-1,0,1));
+   resultScroll=new ScrollView(this);resultScroll.setDefaultFocusHighlightEnabled(false);results=vertical();resultScroll.addView(results);root.addView(resultScroll,new LinearLayout.LayoutParams(-1,0,1));
    suggestions=horizontal();root.addView(suggestions,new LinearLayout.LayoutParams(-1,dp(46)));
    searchField.addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence s,int a,int c,int f){} public void onTextChanged(CharSequence s,int a,int b,int c){} public void afterTextChanged(Editable e){filter();}});
    searchField.setOnEditorActionListener((v,action,event)->{if(event==null||event.getAction()==KeyEvent.ACTION_DOWN)if(firstResult!=null)launch(firstResult);return true;});
@@ -329,22 +340,27 @@ public final class MainActivity extends Activity {
  }
  private ResolveInfo firstResult;
  private void filter(){firstResult=null;if(searchField==null)return;results.removeAllViews();suggestions.removeAllViews();String q=searchField.getText().toString().trim();if(q.isEmpty())return;
-   List<ResolveInfo> found=new ArrayList<>();for(ResolveInfo a:apps)if(label(a).toLowerCase(Locale.ROOT).contains(q.toLowerCase(Locale.ROOT)))found.add(a);
+   List<ResolveInfo> found=new ArrayList<>();for(ResolveInfo a:apps)if(AppSearch.plain(label(a)).contains(AppSearch.plain(q)))found.add(a);
    // Names that start with what was typed come first: Enter opens the first one.
-   found.sort(Comparator.comparingInt((ResolveInfo a)->label(a).toLowerCase(Locale.ROOT).startsWith(q.toLowerCase(Locale.ROOT))?0:1));if(!found.isEmpty())firstResult=found.get(0);
-   for(int j=0;j<Math.min(3,found.size());j++){ResolveInfo a=found.get(j);TextView b=text(label(a),14,SILVER);MotionFX.press(b,false);b.setOnClickListener(v->{Haptics.tap(v,false);launch(a);});b.setBackground(new RippleDrawable(android.content.res.ColorStateList.valueOf(0x33ffffff),new ColorDrawable(Color.TRANSPARENT),new ColorDrawable(Color.WHITE)));b.setSingleLine();b.setEllipsize(android.text.TextUtils.TruncateAt.END);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,dp(44),1);p.setMargins(dp(3),0,dp(3),0);suggestions.addView(b,p);}
+   found.sort(Comparator.comparingInt((ResolveInfo a)->AppSearch.plain(label(a)).startsWith(AppSearch.plain(q))?0:1));if(!found.isEmpty())firstResult=found.get(0);
+   for(int j=0;j<Math.min(3,found.size());j++){ResolveInfo a=found.get(j);TextView b=fit(label(a),14,11,SILVER);MotionFX.press(b,false);b.setOnClickListener(v->{Haptics.tap(v,false);launch(a);});b.setBackground(new RippleDrawable(android.content.res.ColorStateList.valueOf(0x33ffffff),new ColorDrawable(Color.TRANSPARENT),new ColorDrawable(Color.WHITE)));LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,dp(44),1);p.setMargins(dp(3),0,dp(3),0);suggestions.addView(b,p);}
    for(int j=0;j<found.size();j+=cols){LinearLayout row=horizontal();results.addView(row,new LinearLayout.LayoutParams(-1,dp(80)+nameHeight));for(int c=0;c<cols;c++)if(j+c<found.size())row.addView(tile(found.get(j+c)),new LinearLayout.LayoutParams(0,-1,1));else row.addView(new View(this),new LinearLayout.LayoutParams(0,-1,1));}
  }
  private void settings(){closeTray(false);open(new Intent(this,SettingsActivity.class));}
  private void editTray(String edge){closeTray(false);open(new Intent(this,SettingsActivity.class).putExtra(SettingsActivity.EDIT_TRAY,edge));}
  private void addHandles(){
    leftHandle=edgeHandle("left");rightHandle=edgeHandle("right");
-   outer.addView(leftHandle,handleParams(true));outer.addView(rightHandle,handleParams(false));
+   outer.addView(leftHandle,new FrameLayout.LayoutParams(dp(28),dp(85),Gravity.CENTER_VERTICAL|Gravity.LEFT));outer.addView(rightHandle,new FrameLayout.LayoutParams(dp(28),dp(85),Gravity.CENTER_VERTICAL|Gravity.RIGHT));
+   atEdges(edges(getWindowManager().getCurrentWindowMetrics().getWindowInsets()));
  }
- private FrameLayout.LayoutParams handleParams(boolean left){
-   FrameLayout.LayoutParams p=new FrameLayout.LayoutParams(dp(28),dp(85),Gravity.CENTER_VERTICAL|(left?Gravity.LEFT:Gravity.RIGHT));
-   android.graphics.Insets in=getWindowManager().getCurrentWindowMetrics().getWindowInsets().getInsetsIgnoringVisibility(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());
-   p.leftMargin=left?dp(3)+in.left:0;p.rightMargin=left?0:dp(side?88:3)+in.right;return p;
+ private static android.graphics.Insets edges(WindowInsets in){return in.getInsetsIgnoringVisibility(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());}
+ /** The handles and an open tray keep clear of the camera and the system buttons, also when these change sides as the phone is turned over. */
+ private void atEdges(android.graphics.Insets in){
+   margins(leftHandle,dp(3)+in.left,0);margins(rightHandle,0,dp(side?88:3)+in.right);
+   if(tray!=null&&tray.getTag()!=null){View panel=(View)tray.getTag();boolean left=(((FrameLayout.LayoutParams)panel.getLayoutParams()).gravity&Gravity.RIGHT)!=Gravity.RIGHT;margins(panel,left?dp(8)+in.left:0,left?0:dp(8)+in.right);}
+ }
+ private static void margins(View v,int left,int right){
+   if(v==null)return;FrameLayout.LayoutParams p=(FrameLayout.LayoutParams)v.getLayoutParams();if(p.leftMargin==left&&p.rightMargin==right)return;p.leftMargin=left;p.rightMargin=right;v.setLayoutParams(p);
  }
  private View edgeHandle(String edge){
    boolean left=edge.equals("left");TextView v=text(left?"›":"‹",23,SILVER);v.setContentDescription("Unfold "+edge+" app shortcuts");v.setBackground(MotionFX.glassButton(this,15));v.setFocusable(true);v.setClickable(true);MotionFX.press(v,false);
@@ -370,13 +386,12 @@ public final class MainActivity extends Activity {
    for(String id:ShortcutSlots.get(this,edge,apps)){ResolveInfo a=ShortcutSlots.resolve(id,apps);if(a==null)continue;
      LinearLayout line=horizontal();line.setPadding(dp(8),dp(4),dp(8),dp(4));line.setBackground(satin());line.setFocusable(true);line.setFocusableInTouchMode(true);line.setClickable(true);MotionFX.press(line,false);trayControls.add(line);line.setOnFocusChangeListener((v,focus)->v.setBackground(focus?shape(0xff393939,0xff161616,0xffededed,14):satin()));
      ImageView icon=new ImageView(this);AppLooks.icon(icon,a);line.addView(icon,new LinearLayout.LayoutParams(dp(36),dp(36)));
-     TextView label=text(label(a),14,SILVER);label.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);label.setSingleLine(true);label.setEllipsize(android.text.TextUtils.TruncateAt.END);label.setPadding(dp(8),0,0,0);line.addView(label,new LinearLayout.LayoutParams(0,dp(48),1));
+     TextView label=fit(label(a),14,11,SILVER);label.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);label.setPadding(dp(8),0,0,0);line.addView(label,new LinearLayout.LayoutParams(0,dp(48),1));
      LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,dp(side?46:56));lp.bottomMargin=dp(side?4:7);panel.addView(line,lp);line.setOnClickListener(v->{Haptics.tap(v,false);closeTray(false);launch(a);});line.setOnLongClickListener(v->{Haptics.tap(v,false);appMenu(a,"Change shortcuts",()->editTray(edge));return true;});
    }
    TextView edit=button("Edit shortcuts",()->editTray(edge));edit.setFocusable(true);edit.setFocusableInTouchMode(true);edit.setOnFocusChangeListener((v,focus)->v.setBackground(focus?shape(0xff393939,0xff161616,0xffededed,14):satin()));trayControls.add(edit);panel.addView(edit,new LinearLayout.LayoutParams(-1,dp(48)));
    FrameLayout.LayoutParams p=new FrameLayout.LayoutParams(Math.min(dp(216),Math.max(dp(152),outer.getWidth()*2/3)),FrameLayout.LayoutParams.WRAP_CONTENT,Gravity.CENTER_VERTICAL|(left?Gravity.LEFT:Gravity.RIGHT));
-   if(left)p.leftMargin=dp(8);else p.rightMargin=dp(8);
-   tray.addView(panel,p);outer.addView(tray,new FrameLayout.LayoutParams(-1,-1));tray.setTag(panel);
+   tray.addView(panel,p);outer.addView(tray,new FrameLayout.LayoutParams(-1,-1));tray.setTag(panel);atEdges(edges(getWindowManager().getCurrentWindowMetrics().getWindowInsets()));
    if(leftHandle!=null)leftHandle.setVisibility(View.GONE);if(rightHandle!=null)rightHandle.setVisibility(View.GONE);
    if(MotionFX.enabled(this)){panel.setPivotX(left?0:dp(216));panel.setTranslationX(left?-dp(175):dp(175));panel.setScaleX(.88f);panel.setAlpha(.25f);
    panel.animate().translationX(0).scaleX(1f).alpha(1f).setDuration(265).setInterpolator(MotionFX.ease()).start();}
@@ -419,10 +434,19 @@ public final class MainActivity extends Activity {
    }
    return super.dispatchKeyEvent(event);
  }
+ private boolean onList;
+ /** Is the finger on something that can scroll further by itself, such as a list in a widget? */
+ private static boolean scrolls(View v,float x,float y){
+   if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;
+     for(int i=g.getChildCount()-1;i>=0;i--){View c=g.getChildAt(i);float cx=x+g.getScrollX()-c.getLeft(),cy=y+g.getScrollY()-c.getTop();
+       if(c.getVisibility()==View.VISIBLE&&cx>=0&&cy>=0&&cx<c.getWidth()&&cy<c.getHeight()&&scrolls(c,cx,cy))return true;}
+   }
+   return v.canScrollVertically(1);
+ }
  @Override public boolean dispatchTouchEvent(MotionEvent e){
    if(tray!=null||dragging)return super.dispatchTouchEvent(e);
    int a=e.getActionMasked();
-   if(a==MotionEvent.ACTION_DOWN){sx=e.getX();sy=e.getY();gestureConsumed=false;returning=false;openingSearch=false;}
+   if(a==MotionEvent.ACTION_DOWN){sx=e.getX();sy=e.getY();gestureConsumed=false;returning=false;openingSearch=false;onList=!searching&&scrolls(getWindow().getDecorView(),sx,sy);}
    float dx=e.getX()-sx,dy=e.getY()-sy;
    if(searching){
      if(a==MotionEvent.ACTION_MOVE&&!gestureConsumed&&dy>dp(14)&&dy>Math.abs(dx)*1.4f&&(resultScroll==null||!resultScroll.canScrollVertically(-1))){
@@ -435,7 +459,7 @@ public final class MainActivity extends Activity {
      }
      return super.dispatchTouchEvent(e);
    }
-   if(a==MotionEvent.ACTION_MOVE&&!gestureConsumed&&dy<-dp(24)&&Math.abs(dy)>1.4*Math.abs(dx)){
+   if(a==MotionEvent.ACTION_MOVE&&!gestureConsumed&&!onList&&dy<-dp(24)&&Math.abs(dy)>1.4*Math.abs(dx)){
      MotionEvent cancel=MotionEvent.obtain(e);cancel.setAction(MotionEvent.ACTION_CANCEL);super.dispatchTouchEvent(cancel);cancel.recycle();
      gestureConsumed=true;openingSearch=true;
    }

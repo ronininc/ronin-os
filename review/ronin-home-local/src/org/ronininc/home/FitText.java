@@ -1,0 +1,23 @@
+package org.ronininc.home;
+import android.content.Context;
+import android.text.TextUtils;
+import android.util.TypedValue;
+import android.view.View;
+import android.widget.TextView;
+/** One line of text that gets smaller where the text set in Android is too large for its place. Dots only when even the smallest does not fit. */
+final class FitText extends TextView {
+ private final float size,least;private int fitted;
+ FitText(Context c,String s,float sp,float leastDp){
+  super(c);setText(s);setTextSize(sp);size=getTextSize();least=leastDp*getResources().getDisplayMetrics().density;setMaxLines(1);setEllipsize(TextUtils.TruncateAt.END);
+ }
+ @Override protected void onMeasure(int widthSpec,int heightSpec){
+  int room=View.MeasureSpec.getMode(widthSpec)==View.MeasureSpec.UNSPECIFIED?0:View.MeasureSpec.getSize(widthSpec)-getPaddingLeft()-getPaddingRight();
+  if(room>0&&room!=fitted){
+   fitted=room;setTextSize(TypedValue.COMPLEX_UNIT_PX,size);
+   String s=getText().toString();setTextSize(TypedValue.COMPLEX_UNIT_PX,GridFit.name(size,getPaint().measureText(s),room-1,least));
+   // Letters are not exactly half as wide at half the size: take the last bit off by measuring again.
+   for(int i=0;i<20&&getTextSize()>least&&getPaint().measureText(s)>room-1;i++)setTextSize(TypedValue.COMPLEX_UNIT_PX,Math.max(least,getTextSize()*.98f));
+  }
+  super.onMeasure(widthSpec,heightSpec);
+ }
+}

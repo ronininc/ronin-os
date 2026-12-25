@@ -37,7 +37,7 @@ public final class SettingsActivity extends Activity {
    int keep=scroll==null?0:scroll.getScrollY();
    LinearLayout root=new LinearLayout(this);root.setOrientation(1);root.setBackgroundColor(0x99000000);
    root.setOnApplyWindowInsetsListener((v,in)->{android.graphics.Insets i=in.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());v.setPadding(dp(20)+i.left,dp(12)+i.top,dp(20)+i.right,dp(12)+i.bottom);return in;});
-   scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.setVerticalScrollBarEnabled(false);body=new LinearLayout(this);body.setOrientation(1);scroll.addView(body);root.addView(scroll,new LinearLayout.LayoutParams(-1,-1));
+   scroll=new ScrollView(this);scroll.setDefaultFocusHighlightEnabled(false);scroll.setFillViewport(true);scroll.setVerticalScrollBarEnabled(false);body=new LinearLayout(this);body.setOrientation(1);scroll.addView(body);root.addView(scroll,new LinearLayout.LayoutParams(-1,-1));
    FrameLayout canvas=new FrameLayout(this);if(backdrop!=null){ImageView photo=new ImageView(this);photo.setImageBitmap(backdrop);photo.setScaleType(ImageView.ScaleType.CENTER_CROP);photo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);canvas.addView(photo,new FrameLayout.LayoutParams(-1,-1));}canvas.addView(root,new FrameLayout.LayoutParams(-1,-1));setContentView(canvas);root.requestApplyInsets();
    TextView back=text("‹  Home",16,MUTED);back.setPadding(0,dp(10),0,dp(12));MotionFX.press(back,false);back.setOnClickListener(v->{Haptics.tap(v,false);finish();});body.addView(back);
    TextView brand=text("R O N I N",13,MUTED);body.addView(brand);
@@ -53,6 +53,7 @@ public final class SettingsActivity extends Activity {
    row("Default Home",HomeRole.held(this)?"Ronin Home is active":"Choose Ronin as your Android launcher",()->HomeRole.request(this));
    row("Home background",WallpaperStore.exists(this)?"Custom photo · tap to replace":"Choose a photo from your phone",this::pickBackground);
    if(WallpaperStore.exists(this))row("Remove custom background","Return to Android’s current wallpaper",()->{if(!importing){WallpaperStore.clear(this);backdrop=null;safeRender();}});
+   row("Pale wallpaper",appearance.getBoolean("veil",true)?"Darkened a little so white names stay readable":"Shown as it is",()->{appearance.edit().putBoolean("veil",!appearance.getBoolean("veil",true)).apply();render();});
    row("Android wallpaper","Use Android’s system wallpaper picker",()->open(new Intent(Intent.ACTION_SET_WALLPAPER)));
    row("App arrangement","Reset only the Ronin app layout",()->new AlertDialog.Builder(this).setTitle("Reset app arrangement?").setNegativeButton("Cancel",null).setPositiveButton("Reset",(d,w)->{getSharedPreferences("MainActivity",0).edit().remove("order").apply();Toast.makeText(this,"Arrangement reset",Toast.LENGTH_SHORT).show();}).show());
    group("SIDE SHORTCUTS");
@@ -92,6 +93,7 @@ public final class SettingsActivity extends Activity {
  }
  @Override protected void onActivityResult(int request,int result,Intent data){
    super.onActivityResult(request,result,data);
+   if(request==HomeRole.ASK){if(result!=RESULT_OK)HomeRole.answered(this);return;}
    if(request!=PHOTO_PICK||result!=RESULT_OK||data==null||data.getData()==null||importing)return;
    importing=true;
    android.net.Uri photo=data.getData();Context app=getApplicationContext();

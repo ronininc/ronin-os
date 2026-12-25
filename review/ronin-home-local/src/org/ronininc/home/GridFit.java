@@ -1,5 +1,16 @@
 package org.ronininc.home;
+import java.text.BreakIterator;
+import java.util.ArrayList;
+import java.util.List;
 final class GridFit {
+ /** The parts of a name that stay in one piece: Android may start a new line between them, never inside one. */
+ static List<String> pieces(String name){
+  ArrayList<String> all=new ArrayList<>();BreakIterator b=BreakIterator.getLineInstance();b.setText(name);
+  for(int from=b.first(),to=b.next();to!=BreakIterator.DONE;from=to,to=b.next()){String s=name.substring(from,to).trim();if(!s.isEmpty())all.add(s);}
+  return all;
+ }
+ /** The text size at which the widest piece still fits its line, so large text gets smaller before it cuts a word in two. */
+ static float name(float size,float widest,float room,float least){return widest<=room||widest<=0?size:Math.max(Math.min(size,least),size*room/widest);}
  /** A phone lying on its side: too low for the dock to sit under the apps, so it stands beside them. */
  static boolean side(int widthDp,int heightDp){return widthDp>heightDp&&heightDp<480;}
  /** The columns the owner chose, and more where the screen is wide enough for them. */
