@@ -1,0 +1,4 @@
+[
+ {"name":"press-15","os":"macos-15","minutes":8,"script":"press.sh"},
+ {"name":"press-26","os":"macos-26","minutes":8,"script":"press.sh"}
+]
