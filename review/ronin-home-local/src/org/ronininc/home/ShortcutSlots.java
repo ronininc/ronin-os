@@ -6,13 +6,34 @@ import java.util.*;
 /** Locally selected normal Android launch targets, never commands or background actions. */
 final class ShortcutSlots {
  static final int LIMIT=4;
- static String id(ResolveInfo a){return a.activityInfo.packageName+"/"+a.activityInfo.name;}
+ /** Apps of a work profile or a second copy of an app carry the number of their profile; the owner's own keep the id they always had. */
+ static String id(ResolveInfo a){String id=a.activityInfo.packageName+"/"+a.activityInfo.name;return own(a)?id:id+"@"+user(a).hashCode();}
+ static android.os.UserHandle user(ResolveInfo a){return android.os.UserHandle.getUserHandleForUid(a.activityInfo.applicationInfo.uid);}
+ static boolean own(ResolveInfo a){return a.activityInfo.applicationInfo.uid<100000||user(a).equals(android.os.Process.myUserHandle());}
+ /** What Android's own list of apps leaves out: work apps and copied apps. No permission is needed for them. */
+ static List<ResolveInfo> others(Context c){
+  ArrayList<ResolveInfo> out=new ArrayList<>();android.content.pm.LauncherApps la=c.getSystemService(android.content.pm.LauncherApps.class);
+  for(android.os.UserHandle u:la.getProfiles())if(!u.equals(android.os.Process.myUserHandle()))try{
+   for(android.content.pm.LauncherActivityInfo i:la.getActivityList(null,u)){ResolveInfo r=new ResolveInfo();r.activityInfo=i.getActivityInfo();r.nonLocalizedLabel=i.getLabel();out.add(r);}
+  }catch(RuntimeException asleep){/* a paused profile */}
+  return out;
+ }
  static boolean eligible(ResolveInfo a,String own){return a!=null&&a.activityInfo!=null&&(!own.equals(a.activityInfo.packageName)||SettingsActivity.class.getName().equals(a.activityInfo.name));}
  static List<ResolveInfo> inventory(Context c){
   Intent q=new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER);
   ArrayList<ResolveInfo> result=new ArrayList<>();
   for(ResolveInfo a:c.getPackageManager().queryIntentActivities(q,0))if(eligible(a,c.getPackageName()))result.add(a);
-  result.sort(Comparator.comparing(a->AppLooks.label(c,a),String.CASE_INSENSITIVE_ORDER));return result;
+  result.addAll(others(c));
+  result.sort(Comparator.comparing(a->AppLooks.label(c,a),java.text.Collator.getInstance()));return result;
+ }
+ /** The names for a list with ticks. Where two apps have the same name, each shows its icon. */
+ static CharSequence[] names(Context c,List<ResolveInfo> all){
+  HashMap<String,Integer> times=new HashMap<>();for(ResolveInfo a:all)times.merge(AppLooks.label(c,a),1,Integer::sum);
+  CharSequence[] names=new CharSequence[all.size()];int size=Math.round(28*c.getResources().getDisplayMetrics().density);
+  for(int i=0;i<names.length;i++){String name=AppLooks.label(c,all.get(i));names[i]=name;if(times.get(name)<2)continue;
+   android.graphics.drawable.Drawable d=all.get(i).loadIcon(c.getPackageManager());d.setBounds(0,0,size,size);
+   android.text.SpannableString s=new android.text.SpannableString("\u25cf  "+name);s.setSpan(new android.text.style.ImageSpan(d,android.text.style.ImageSpan.ALIGN_CENTER),0,1,0);names[i]=s;}
+  return names;
  }
  static List<String> defaults(Context c,String side,List<ResolveInfo> available){
   List<String> targets=side.equals("left")?List.of("Kingmaker","Hermes","Solomon","OpenBot"):List.of("ChatGPT","Claude","Grok","Muse");

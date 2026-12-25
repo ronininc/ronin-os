@@ -12,5 +12,11 @@ final class FavoritePolicy {
   copy.sort(Comparator.comparingInt((String a)->Math.max(0,counts.getOrDefault(a,0))).reversed());
   return selected(copy,ordered);
  }
+ /** Whoever stays among the six keeps the place it had; a new one takes the place of the one that left. */
+ static List<String> inPlace(List<String> before,List<String> best){
+  ArrayList<String> fresh=new ArrayList<>(best);fresh.removeAll(before);ArrayList<String> out=new ArrayList<>();
+  for(String s:before)if(best.contains(s))out.add(s);else if(!fresh.isEmpty()&&!s.isEmpty())out.add(fresh.remove(0));
+  out.addAll(fresh);return out;
+ }
  static int increment(int n){return n<0?1:n>=1000000?1000000:n+1;}
 }

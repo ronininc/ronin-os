@@ -19,7 +19,9 @@ final class Favorites {
   preferred.addAll(installed);
   HashMap<String,Integer> counts=new HashMap<>();
   for(String id:installed)counts.put(id,p.getInt("count:"+id,0));
-  return FavoritePolicy.ranked(preferred,counts);
+  List<String> before=Arrays.asList(p.getString("places","").split("\n")),now=FavoritePolicy.inPlace(before,FavoritePolicy.ranked(preferred,counts));
+  if(!now.equals(before))p.edit().putString("places",String.join("\n",now)).apply();
+  return now;
  }
  /** What this phone calls, writes, takes pictures, browses and keeps photos with, whatever those apps are called in its language. */
  private static List<String> starters(Context c,List<ResolveInfo> all){
@@ -49,15 +51,15 @@ final class Favorites {
  }
  static void edit(Activity a,List<ResolveInfo> all,Runnable changed){
   android.content.SharedPreferences p=a.getSharedPreferences(PREF,0);
-  List<String> current=get(a,all);List<String> installed=ids(all);
-  String[] names=new String[all.size()];boolean[] checked=new boolean[all.size()];
-  for(int i=0;i<all.size();i++){names[i]=AppLooks.label(a,all.get(i));checked[i]=current.contains(installed.get(i));}
+  List<String> current=get(a,all);all=new ArrayList<>(all);all.sort(Comparator.comparing((ResolveInfo r)->!current.contains(ShortcutSlots.id(r))));List<String> installed=ids(all);
+  CharSequence[] names=ShortcutSlots.names(a,all);boolean[] checked=new boolean[all.size()];
+  for(int i=0;i<all.size();i++){checked[i]=current.contains(installed.get(i));}
   new AlertDialog.Builder(a).setTitle("Choose favorite apps")
    .setMultiChoiceItems(names,checked,(d,i,on)->{
     checked[i]=on;int count=0;for(boolean b:checked)if(b)count++;
-    if(count>FavoritePolicy.LIMIT){checked[i]=false;((AlertDialog)d).getListView().setItemChecked(i,false);Toast.makeText(a,"Up to six favorites",Toast.LENGTH_SHORT).show();}
+    if(count>FavoritePolicy.LIMIT){checked[i]=false;((AlertDialog)d).getListView().setItemChecked(i,false);Toast.makeText(a,"Six are chosen. Untick one first.",Toast.LENGTH_LONG).show();}
    }).setNegativeButton("Cancel",null)
-   .setNeutralButton("Most launched",(d,w)->{p.edit().remove("pinned").apply();changed.run();})
+   .setNeutralButton("Most launched",(d,w)->{Runnable go=()->{p.edit().remove("pinned").apply();changed.run();};if(!p.contains("pinned"))go.run();else new AlertDialog.Builder(a).setTitle("Give up the six you chose?").setMessage("Home then shows the apps you open most. Ronin counts from now on.").setNegativeButton("Keep mine",null).setPositiveButton("Give up",(e,v)->go.run()).show();})
    .setPositiveButton("Save",(d,w)->{
     ArrayList<String> chosen=new ArrayList<>();
     for(String id:current){int i=installed.indexOf(id);if(i>=0&&checked[i])chosen.add(id);}

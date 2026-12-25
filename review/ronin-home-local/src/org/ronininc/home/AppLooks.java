@@ -39,7 +39,7 @@ final class AppLooks {
   v.setTag(key);
   if(known!=null){v.setImageDrawable(known.newDrawable(c.getResources()));return;}
   reader.execute(()->{
-   Drawable d;try{d=a.loadIcon(c.getPackageManager());}catch(RuntimeException unreadable){return;}
+   final Drawable d;try{Drawable plain=a.loadIcon(c.getPackageManager());d=ShortcutSlots.own(a)?plain:c.getPackageManager().getUserBadgedIcon(plain,ShortcutSlots.user(a));}catch(RuntimeException unreadable){return;}
    if(d.getConstantState()!=null)icons.put(key,d.getConstantState());
    ui.post(()->{if(key.equals(v.getTag()))v.setImageDrawable(d.getConstantState()==null?d:d.getConstantState().newDrawable(c.getResources()));});
   });
