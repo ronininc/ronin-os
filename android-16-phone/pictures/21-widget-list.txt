@@ -1,0 +1,25 @@
+[191, 230, 888, 301] TextView | Choose a widget | 
+[128, 322, 951, 446] TextView | No home node widget is installed yet. Any other widget fits here too. | 
+[338, 473, 888, 530] TextView | Calendar month view | 
+[338, 530, 888, 577] TextView | Calendar | 
+[338, 631, 888, 688] TextView | Calendar schedule | 
+[338, 688, 888, 735] TextView | Calendar | 
+[338, 789, 888, 846] TextView | Chrome bookmarks | 
+[338, 846, 888, 893] TextView | Chrome | 
+[338, 947, 888, 1004] TextView | Chrome Dino | 
+[338, 1004, 888, 1051] TextView | Chrome | 
+[338, 1105, 888, 1162] TextView | Chrome search | 
+[338, 1162, 888, 1209] TextView | Chrome | 
+[338, 1263, 888, 1320] TextView | Chrome Shortcuts | 
+[338, 1320, 888, 1367] TextView | Chrome | 
+[338, 1421, 888, 1478] TextView | Analog | 
+[338, 1478, 888, 1525] TextView | Clock | 
+[338, 1579, 888, 1636] TextView | Digital | 
+[338, 1636, 888, 1683] TextView | Clock | 
+[338, 1737, 888, 1794] TextView | Stacked | 
+[338, 1794, 888, 1841] TextView | Clock | 
+[338, 1895, 888, 1952] TextView | Stopwatch | 
+[338, 1952, 888, 1999] TextView | Clock | 
+[338, 2053, 888, 2110] TextView | World | 
+[338, 2110, 888, 2126] TextView | Clock | 
+[718, 2137, 919, 2279] Button tap | CANCEL | 

@@ -1,0 +1,32 @@
+[40, 72, 2520, 170] TextView tap | ‹  Home | 
+[40, 170, 2520, 217] TextView | R O N I N | 
+[40, 217, 2520, 319] TextView | Settings | 
+[40, 319, 2520, 429] TextView | HOME & APPEARANCE | 
+[40, 429, 2520, 586] LinearLayout tap |  | Favorites home. Choose up to six large tiles, or use most launched
+[74, 453, 2473, 507] TextView | Favorites home | 
+[74, 507, 2473, 562] TextView | Choose up to six large tiles, or use most launched | 
+[2473, 470, 2490, 544] TextView | › | 
+[40, 588, 2520, 745] LinearLayout tap |  | App grid. 4 columns
+[74, 612, 2473, 666] TextView | App grid | 
+[74, 666, 2473, 721] TextView | 4 columns | 
+[2473, 629, 2490, 703] TextView | › | 
+[40, 747, 2520, 904] LinearLayout tap |  | Icon size. 56 dp
+[74, 771, 2473, 825] TextView | Icon size | 
+[74, 825, 2473, 880] TextView | 56 dp | 
+[2473, 788, 2490, 862] TextView | › | 
+[40, 906, 2520, 1063] LinearLayout tap |  | App labels. Visible
+[74, 930, 2473, 984] TextView | App labels | 
+[74, 984, 2473, 1039] TextView | Visible | 
+[2473, 947, 2490, 1021] TextView | › | 
+[40, 1065, 2520, 1222] LinearLayout tap |  | Keyboard colors. Obsidian keys · silver text
+[74, 1089, 2473, 1143] TextView | Keyboard colors | 
+[74, 1143, 2473, 1198] TextView | Obsidian keys · silver text | 
+[2473, 1106, 2490, 1180] TextView | › | 
+[40, 1224, 2520, 1381] LinearLayout tap |  | Default Home. Ronin Home is active
+[74, 1248, 2473, 1302] TextView | Default Home | 
+[74, 1302, 2473, 1357] TextView | Ronin Home is active | 
+[2473, 1265, 2490, 1339] TextView | › | 
+[40, 1383, 2520, 1512] LinearLayout tap |  | Home background. Choose a photo from your phone
+[74, 1407, 2473, 1461] TextView | Home background | 
+[74, 1461, 2473, 1512] TextView | Choose a photo from your phone | 
+[2473, 1424, 2490, 1498] TextView | › | 

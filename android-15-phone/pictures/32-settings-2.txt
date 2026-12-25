@@ -1,0 +1,46 @@
+[53, 168, 1027, 289] LinearLayout tap |  | Turn sideways. Off · Home stays upright
+[98, 168, 968, 199] TextView | Turn sideways | 
+[98, 199, 968, 257] TextView | Off · Home stays upright | 
+[968, 168, 988, 245] TextView | › | 
+[53, 292, 1027, 471] LinearLayout tap |  | Keyboard colors. Obsidian keys · silver text
+[98, 324, 968, 381] TextView | Keyboard colors | 
+[98, 381, 968, 439] TextView | Obsidian keys · silver text | 
+[968, 335, 988, 427] TextView | › | 
+[53, 474, 1027, 653] LinearLayout tap |  | Default Home. Ronin Home is active
+[98, 506, 968, 563] TextView | Default Home | 
+[98, 563, 968, 621] TextView | Ronin Home is active | 
+[968, 517, 988, 609] TextView | › | 
+[53, 656, 1027, 835] LinearLayout tap |  | Home background. Choose a photo from your phone
+[98, 688, 968, 745] TextView | Home background | 
+[98, 745, 968, 803] TextView | Choose a photo from your phone | 
+[968, 699, 988, 791] TextView | › | 
+[53, 838, 1027, 1017] LinearLayout tap |  | Pale wallpaper. Darkened a little so white names stay readable
+[98, 870, 968, 927] TextView | Pale wallpaper | 
+[98, 927, 968, 985] TextView | Darkened a little so white names stay readable | 
+[968, 881, 988, 973] TextView | › | 
+[53, 1020, 1027, 1199] LinearLayout tap |  | Android wallpaper. Use Android’s system wallpaper picker
+[98, 1052, 968, 1109] TextView | Android wallpaper | 
+[98, 1109, 968, 1167] TextView | Use Android’s system wallpaper picker | 
+[968, 1063, 988, 1155] TextView | › | 
+[53, 1202, 1027, 1381] LinearLayout tap |  | App arrangement. Reset only the Ronin app layout
+[98, 1234, 968, 1291] TextView | App arrangement | 
+[98, 1291, 968, 1349] TextView | Reset only the Ronin app layout | 
+[968, 1245, 988, 1337] TextView | › | 
+[53, 1381, 1027, 1513] TextView | SIDE SHORTCUTS | 
+[53, 1513, 1027, 1692] LinearLayout tap |  | Left tray. Choose up to four apps
+[98, 1545, 968, 1602] TextView | Left tray | 
+[98, 1602, 968, 1660] TextView | Choose up to four apps | 
+[968, 1556, 988, 1648] TextView | › | 
+[53, 1695, 1027, 1874] LinearLayout tap |  | Right tray. Choose up to four apps
+[98, 1727, 968, 1784] TextView | Right tray | 
+[98, 1784, 968, 1842] TextView | Choose up to four apps | 
+[968, 1738, 988, 1830] TextView | › | 
+[53, 1877, 1027, 2056] LinearLayout tap |  | Hide pinned icons. Pinned apps also shown on Home
+[98, 1909, 968, 1966] TextView | Hide pinned icons | 
+[98, 1966, 968, 2024] TextView | Pinned apps also shown on Home | 
+[968, 1920, 988, 2012] TextView | › | 
+[53, 2056, 1027, 2188] TextView | TOUCH & HAPTICS | 
+[53, 2188, 1027, 2305] LinearLayout tap |  | Motion effects. On · responsive glass and transitions
+[98, 2220, 968, 2277] TextView | Motion effects | 
+[98, 2277, 968, 2305] TextView | On · responsive glass and transitions | 
+[968, 2231, 988, 2305] TextView | › | 

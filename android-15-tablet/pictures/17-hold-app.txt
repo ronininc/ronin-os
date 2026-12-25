@@ -1,0 +1,3 @@
+[344, 665, 2215, 719] TextView | Ronin Settings (test) | 
+[296, 735, 2263, 831] TextView | App info | 
+[2086, 839, 2239, 947] Button tap | CANCEL | 

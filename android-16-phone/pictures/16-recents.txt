@@ -1,0 +1,4 @@
+[0, 211, 131, 2010] FrameLayout tap |  | 
+[0, 379, 131, 2010] View |  | Camera
+[212, 2073, 534, 2199] Button tap | Screenshot | 
+[629, 2073, 867, 2199] Button tap | Select | 

@@ -1,0 +1,10 @@
+[101, 166, 1021, 437] LinearLayout tap |  | 
+[101, 207, 1021, 269] TextView | Fri, Dec 25 | Fri, Dec 25
+[310, 1417, 520, 1689] TextView tap hold | Gmail | Gmail
+[561, 1417, 771, 1689] TextView tap hold | Photos | Photos
+[812, 1417, 1021, 1689] TextView tap hold | YouTube | YouTube
+[0, 63, 1080, 2274] View |  | Home
+[310, 1791, 520, 1986] TextView tap hold | Messages | Messages
+[561, 1791, 771, 1986] TextView tap hold | Chrome | Chrome
+[82, 2070, 997, 2235] FrameLayout tap hold |  | Search
+[855, 2070, 997, 2235] ImageView tap |  | Voice search

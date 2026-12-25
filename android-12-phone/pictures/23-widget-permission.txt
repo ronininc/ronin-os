@@ -1,0 +1,5 @@
+[133, 947, 947, 1010] TextView | Create widget and allow access? | 
+[70, 1010, 1010, 1116] TextView | After you create the widget, Ronin Home (test) can access all data it displays. | 
+[107, 1136, 971, 1272] CheckBox tap | Always allow Ronin Home (test) to create widgets and access their data | 
+[633, 1283, 807, 1425] Button tap | Cancel | 
+[807, 1283, 978, 1425] Button tap | Create | 

@@ -1,0 +1,9 @@
+[34, 72, 122, 172] TextView tap | ‹ | Back to Home
+[122, 72, 2526, 172] TextView | Search | 
+[34, 172, 2526, 278] EditText tap hold focus | set | Search installed apps
+[34, 278, 345, 498] LinearLayout tap hold |  | Settings
+[40, 414, 339, 474] TextView | Settings | 
+[345, 278, 656, 498] LinearLayout tap hold |  | Ronin Settings (test)
+[351, 414, 650, 474] TextView | Ronin Settings (test) | 
+[40, 932, 1274, 1020] TextView tap | Settings | 
+[1286, 932, 2520, 1020] TextView tap | Ronin Settings (test) | 

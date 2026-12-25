@@ -1,0 +1,23 @@
+[2416, 160, 2512, 256] ImageView tap |  | Profile picture, double tap to open Google Account
+[48, 256, 312, 353] TextView | Settings | 
+[32, 401, 2528, 505] ViewGroup tap |  | 
+[152, 426, 421, 480] TextView | Search settings | 
+[0, 537, 2560, 713] LinearLayout tap |  | 
+[144, 579, 475, 633] TextView | Network & internet | 
+[144, 633, 412, 671] TextView | Mobile, Wi‑Fi, hotspot | 
+[0, 713, 2560, 889] LinearLayout tap |  | 
+[144, 755, 482, 809] TextView | Connected devices | 
+[144, 809, 361, 847] TextView | Bluetooth, pairing | 
+[0, 889, 2560, 1065] LinearLayout tap |  | 
+[144, 931, 235, 985] TextView | Apps | 
+[144, 985, 586, 1023] TextView | Assistant, recent apps, default apps | 
+[0, 1065, 2560, 1241] LinearLayout tap |  | 
+[144, 1107, 373, 1161] TextView | Notifications | 
+[144, 1161, 565, 1199] TextView | Notification history, conversations | 
+[0, 1241, 2560, 1417] LinearLayout tap |  | 
+[144, 1283, 272, 1337] TextView | Battery | 
+[144, 1337, 213, 1375] TextView | 100% | 
+[0, 1417, 2560, 1536] LinearLayout tap |  | 
+[144, 1459, 282, 1513] TextView | Storage | 
+[144, 1513, 440, 1536] TextView | 56% used - 7.05 GB free | 
+[0, 1593, 2560, 1536] LinearLayout tap |  | 
