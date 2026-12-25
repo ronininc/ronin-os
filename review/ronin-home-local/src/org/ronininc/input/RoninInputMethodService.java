@@ -108,8 +108,8 @@ public final class RoninInputMethodService extends InputMethodService {
  }
  private void commit(String s){InputConnection c=getCurrentInputConnection();if(c!=null)c.commitText(s,1);}
  private void key(LinearLayout row,String label,String description,float weight,Runnable action,boolean active){
-   TextView key=new TextView(this);key.setText(label);key.setContentDescription(description);key.setTextSize(label.length()==1?20:13);key.setTypeface(Typeface.create("sans-serif-medium",0));
-   key.setGravity(Gravity.CENTER);key.setSingleLine();key.setEllipsize(android.text.TextUtils.TruncateAt.END);key.setClickable(true);key.setFocusable(true);key.setActivated(active);
+   TextView key=new org.ronininc.home.FitText(this,label,label.length()==1?20:13,9);key.setContentDescription(description);key.setTypeface(Typeface.create("sans-serif-medium",0));
+   key.setGravity(Gravity.CENTER);key.setClickable(true);key.setFocusable(true);key.setActivated(active);
    int[][] states={{android.R.attr.state_pressed},{android.R.attr.state_activated},{android.R.attr.state_focused},{}};
    StateListDrawable d=new StateListDrawable();
    GradientDrawable dark=org.ronininc.home.MotionFX.glass(this,9,false),light=org.ronininc.home.MotionFX.glass(this,9,true);

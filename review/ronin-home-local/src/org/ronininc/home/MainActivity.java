@@ -101,7 +101,7 @@ public final class MainActivity extends Activity {
  private Drawable satin(){return MotionFX.glassButton(this,16);}
  private TextView text(String s,float size,int color){TextView t=new TextView(this);t.setText(s);t.setTextSize(size);t.setTextColor(color);t.setGravity(Gravity.CENTER);return t;}
  private TextView fit(String s,float size,float least,int color){TextView t=new FitText(this,s,size,least);t.setTextColor(color);t.setGravity(Gravity.CENTER);return t;}
- private TextView button(String s,Runnable r){TextView t=text(s,15,SILVER);t.setTypeface(Typeface.create("sans-serif-medium",0));t.setPadding(dp(14),0,dp(14),0);t.setMinHeight(dp(48));t.setBackground(satin());t.setElevation(dp(2));MotionFX.press(t,false);t.setOnClickListener(v->{Haptics.tap(v,false);r.run();});return t;}
+ private TextView button(String s,Runnable r){TextView t=fit(s,15,9,SILVER);t.setTypeface(Typeface.create("sans-serif-medium",0));t.setPadding(dp(14),0,dp(14),0);t.setMinHeight(dp(48));t.setBackground(satin());t.setElevation(dp(2));MotionFX.press(t,false);t.setOnClickListener(v->{Haptics.tap(v,false);r.run();});return t;}
  private LinearLayout vertical(){LinearLayout l=new LinearLayout(this);l.setOrientation(1);return l;}
  private LinearLayout horizontal(){LinearLayout l=new LinearLayout(this);l.setGravity(Gravity.CENTER_VERTICAL);return l;}
  private View shade;
@@ -158,7 +158,7 @@ public final class MainActivity extends Activity {
      }
      deck.add(screen);
    }
-   pager=new HomePager(this,deck,page,p->{page=p;},this::updateIndicators);place.addView(pager,new LinearLayout.LayoutParams(-1,0,1));
+   pager=new HomePager(this,deck,page,p->{page=p;if(pager!=null&&indicators!=null&&p<indicators.getChildCount())pager.setAccessibilityPaneTitle(indicators.getChildAt(p).getContentDescription());},this::updateIndicators);place.addView(pager,new LinearLayout.LayoutParams(-1,0,1));
    // The way into search for everybody who does not know the swipe up, and beside it one dot for each page.
    LinearLayout below=horizontal();below.setGravity(Gravity.CENTER);ImageView find=new ImageView(this);find.setImageResource(R.drawable.home_search);find.setScaleType(ImageView.ScaleType.CENTER);find.setContentDescription("Search apps");find.setFocusable(true);find.setClickable(true);MotionFX.press(find,false);find.setOnClickListener(v->{Haptics.tap(v,false);search();});
    below.addView(find,new LinearLayout.LayoutParams(dp(44),-1));indicators=horizontal();below.addView(indicators,new LinearLayout.LayoutParams(-2,-1));place.addView(below,new LinearLayout.LayoutParams(-1,dp(32)));drawIndicators(deck.size(),dp(w-34-(side?85:0)-44));if(wasSearching)MotionFX.enter(pager,-dp(12));
@@ -218,7 +218,7 @@ public final class MainActivity extends Activity {
  }
  private View missionStatus(){
    LinearLayout panel=vertical();panel.setPadding(dp(14),dp(8),dp(14),dp(8));panel.setBackground(favoriteSurface(false));
-   LinearLayout top=horizontal();TextView title=fit("HOME NODE",11,9,MUTED);title.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);title.setLetterSpacing(.12f);title.setPadding(0,0,dp(8),0);top.addView(title,new LinearLayout.LayoutParams(0,dp(32),1));
+   LinearLayout top=horizontal();TextView title=fit("HOME NODE",11,9,MUTED);title.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);title.setLetterSpacing(.12f);top.addView(title,new LinearLayout.LayoutParams(0,dp(32),1));
    TextView edit=text(activeWidget()<0||widgetManager.getAppWidgetInfo(activeWidget())==null?"+ Add widget":"Edit widget",12,SILVER);edit.setMinimumHeight(dp(40));edit.setMaxLines(1);edit.setContentDescription("Choose a widget for your home node");edit.setOnClickListener(v->{Haptics.tap(v,false);widgetOptions();});top.addView(edit,new LinearLayout.LayoutParams(-2,dp(40)));panel.addView(top);
    int id=activeWidget();AppWidgetProviderInfo info=id>=0?widgetManager.getAppWidgetInfo(id):null;
    if(info!=null&&widgetHost!=null){
@@ -287,7 +287,7 @@ public final class MainActivity extends Activity {
  }
  private void updateIndicators(float position){
    if(indicators==null)return;
-   for(int i=0;i<indicators.getChildCount();i++){View marker=(View)indicators.getChildAt(i).getTag();if(marker!=null){float delta=i-position;marker.setScaleX(Math.min(MotionPolicy.indicator(delta),.85f*indicators.getChildAt(i).getLayoutParams().width/dp(7)));marker.setAlpha(MotionPolicy.indicatorAlpha(delta));}}
+   for(int i=0;i<indicators.getChildCount();i++){indicators.getChildAt(i).setSelected(i==Math.round(position));View marker=(View)indicators.getChildAt(i).getTag();if(marker!=null){float delta=i-position;marker.setScaleX(Math.min(MotionPolicy.indicator(delta),.85f*indicators.getChildAt(i).getLayoutParams().width/dp(7)));marker.setAlpha(MotionPolicy.indicatorAlpha(delta));}}
  }
  private View tile(ResolveInfo a){
    FitTile tile=new FitTile(this);tile.setOrientation(LinearLayout.VERTICAL);tile.setGravity(Gravity.CENTER);tile.setPadding(dp(3),dp(4),dp(3),dp(4));tile.setContentDescription(label(a));tile.setFocusable(true);tile.setClickable(true);MotionFX.press(tile,false);tile.setOnFocusChangeListener((v,focus)->v.setBackground(focus?shape(0x33333333,0x22222222,0x99eeeeee,14):null));
@@ -337,7 +337,7 @@ public final class MainActivity extends Activity {
    p.setMargins(side?0:root.getPaddingLeft(),side?root.getPaddingTop():0,root.getPaddingRight(),root.getPaddingBottom());outer.addView(bar,p);dragUi.add(bar);
  }
  private void dropTarget(LinearLayout bar,String name,Runnable action){
-   TextView t=text(name,15,SILVER);t.setTypeface(Typeface.create("sans-serif-medium",0));t.setBackground(shape(0xf0303030,0xf0121212,0xff8a8a8a,18));
+   TextView t=side?text(name,15,SILVER):fit(name,15,9,SILVER);if(side)t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX,Math.min(t.getTextSize(),dp(16)));t.setTypeface(Typeface.create("sans-serif-medium",0));t.setBackground(shape(0xf0303030,0xf0121212,0xff8a8a8a,18));
    t.setOnDragListener((v,e)->{if(!(e.getLocalState() instanceof LocalDrag))return false;
      int k=e.getAction();if(k==DragEvent.ACTION_DRAG_ENTERED){t.setBackground(shape(0xffe9e9e9,0xffc4c4c4,0xffffffff,18));t.setTextColor(0xff080808);Haptics.tap(v,false);}
      else if(k==DragEvent.ACTION_DRAG_EXITED){t.setBackground(shape(0xf0303030,0xf0121212,0xff8a8a8a,18));t.setTextColor(SILVER);}
@@ -352,8 +352,8 @@ public final class MainActivity extends Activity {
  private void launch(ResolveInfo a){if(a.activityInfo.packageName.equals(getPackageName())&&a.activityInfo.name.equals(SettingsActivity.class.getName())){settings();return;}Intent i=new Intent(Intent.ACTION_MAIN);i.addCategory(Intent.CATEGORY_LAUNCHER);i.setComponent(new ComponentName(a.activityInfo.packageName,a.activityInfo.name));i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);try{startActivity(i);Favorites.record(this,id(a));}catch(ActivityNotFoundException|SecurityException e){Toast.makeText(this,"Not available on this phone",Toast.LENGTH_SHORT).show();}}
  private void open(Intent i){try{startActivity(i);}catch(ActivityNotFoundException|SecurityException e){Toast.makeText(this,"Not available on this phone",Toast.LENGTH_SHORT).show();}}
  private void search(){
-   closeTray(false);searching=true;openingSearch=false;base(false);root.setBackgroundColor(ground());LinearLayout bar=horizontal();TextView back=text("‹",32,SILVER);back.setContentDescription("Back to Home");MotionFX.press(back,false);back.setOnClickListener(v->{Haptics.tap(v,false);home(false,0);});bar.addView(back,new LinearLayout.LayoutParams(dp(44),dp(50)));if(!side){TextView title=text("Search",24,SILVER);title.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);bar.addView(title,new LinearLayout.LayoutParams(0,dp(50),1));}root.addView(bar);
-   searchField=new EditText(this);searchField.setSingleLine(true);searchField.setTextColor(SILVER);searchField.setHintTextColor(0xff999999);searchField.setHint("Search apps");searchField.setContentDescription("Search installed apps");
+   closeTray(false);searching=true;openingSearch=false;base(false);root.setBackgroundColor(ground());LinearLayout bar=horizontal();TextView back=fit("‹",32,9,SILVER);back.setContentDescription("Back to Home");MotionFX.press(back,false);back.setOnClickListener(v->{Haptics.tap(v,false);home(false,0);});bar.addView(back,new LinearLayout.LayoutParams(dp(44),dp(50)));if(!side){TextView title=fit("Search",24,9,SILVER);title.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);bar.addView(title,new LinearLayout.LayoutParams(0,dp(50),1));}root.addView(bar);
+   searchField=new EditText(this);searchField.setSingleLine(true);searchField.setTextColor(SILVER);searchField.setHintTextColor(0xff999999);searchField.setHint("Search apps");
    searchField.setBackground(MotionFX.glass(this,23,false));searchField.setPadding(dp(16),0,dp(16),0);searchField.setInputType(InputType.TYPE_CLASS_TEXT);searchField.setImeOptions(EditorInfo.IME_ACTION_SEARCH|EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);searchField.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);searchField.setSaveEnabled(false);searchField.setFilters(new InputFilter[]{new InputFilter.LengthFilter(96)});if(side)bar.addView(searchField,new LinearLayout.LayoutParams(0,dp(50),1));else root.addView(searchField,new LinearLayout.LayoutParams(-1,dp(53)));
    resultScroll=new ScrollView(this);resultScroll.setDefaultFocusHighlightEnabled(false);results=vertical();resultScroll.addView(results);root.addView(resultScroll,new LinearLayout.LayoutParams(-1,0,1));
    suggestions=horizontal();root.addView(suggestions,new LinearLayout.LayoutParams(-1,dp(46)));
@@ -365,8 +365,8 @@ public final class MainActivity extends Activity {
  private void filter(){firstResult=null;if(searchField==null)return;results.removeAllViews();suggestions.removeAllViews();String q=searchField.getText().toString().trim();if(q.isEmpty())return;
    List<ResolveInfo> found=new ArrayList<>();for(ResolveInfo a:apps)if(AppSearch.plain(label(a)).contains(AppSearch.plain(q)))found.add(a);
    // Names that start with what was typed come first: Enter opens the first one.
-   found.sort(Comparator.comparingInt((ResolveInfo a)->AppSearch.plain(label(a)).startsWith(AppSearch.plain(q))?0:1));if(!found.isEmpty())firstResult=found.get(0);
-   for(int j=0;j<Math.min(3,found.size());j++){ResolveInfo a=found.get(j);TextView b=fit(label(a),14,11,SILVER);MotionFX.press(b,false);b.setOnClickListener(v->{Haptics.tap(v,false);launch(a);});b.setBackground(new RippleDrawable(android.content.res.ColorStateList.valueOf(0x33ffffff),new ColorDrawable(Color.TRANSPARENT),new ColorDrawable(Color.WHITE)));LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,dp(44),1);p.setMargins(dp(3),0,dp(3),0);suggestions.addView(b,p);}
+   found.sort(Comparator.comparingInt((ResolveInfo a)->AppSearch.plain(label(a)).startsWith(AppSearch.plain(q))?0:1));if(!found.isEmpty())firstResult=found.get(0);else results.addView(text("No app has this name.",15,SILVER),new LinearLayout.LayoutParams(-1,dp(80)));
+   for(int j=0;j<Math.min(3,found.size());j++){ResolveInfo a=found.get(j);TextView b=fit(label(a),14,11,SILVER);b.setShadowLayer(dp(3),0,1,Color.BLACK);MotionFX.press(b,false);b.setOnClickListener(v->{Haptics.tap(v,false);launch(a);});b.setBackground(new RippleDrawable(android.content.res.ColorStateList.valueOf(0x33ffffff),new ColorDrawable(Color.TRANSPARENT),new ColorDrawable(Color.WHITE)));LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,dp(44),1);p.setMargins(dp(3),0,dp(3),0);suggestions.addView(b,p);}
    for(int j=0;j<found.size();j+=cols){LinearLayout row=horizontal();results.addView(row,new LinearLayout.LayoutParams(-1,dp(80)+nameHeight));for(int c=0;c<cols;c++)if(j+c<found.size())row.addView(tile(found.get(j+c)),new LinearLayout.LayoutParams(0,-1,1));else row.addView(new View(this),new LinearLayout.LayoutParams(0,-1,1));}
  }
  private void settings(){closeTray(false);open(new Intent(this,SettingsActivity.class));}
@@ -405,7 +405,7 @@ public final class MainActivity extends Activity {
    if(previousFocus!=null)previousFocus.clearFocus();
    tray.setOnClickListener(v->closeTray(true));
    LinearLayout panel=vertical();panel.setGravity(Gravity.CENTER_VERTICAL);panel.setPadding(dp(12),dp(side?8:16),dp(12),dp(side?8:16));panel.setBackground(shape(0xf2232323,0xf2080808,0xff777777,25));panel.setElevation(dp(14));panel.setClickable(true);
-   TextView title=text(left?"L E F T":"R I G H T",12,MUTED);panel.addView(title,new LinearLayout.LayoutParams(-1,dp(24)));
+   TextView title=fit(left?"L E F T":"R I G H T",12,8,MUTED);title.setContentDescription(left?"Left shortcuts":"Right shortcuts");panel.addView(title,new LinearLayout.LayoutParams(-1,dp(24)));
    for(String id:ShortcutSlots.get(this,edge,apps)){ResolveInfo a=ShortcutSlots.resolve(id,apps);if(a==null)continue;
      LinearLayout line=horizontal();line.setPadding(dp(8),dp(4),dp(8),dp(4));line.setBackground(satin());line.setFocusable(true);line.setFocusableInTouchMode(true);line.setClickable(true);MotionFX.press(line,false);trayControls.add(line);line.setOnFocusChangeListener((v,focus)->v.setBackground(focus?shape(0xff393939,0xff161616,0xffededed,14):satin()));
      ImageView icon=new ImageView(this);AppLooks.icon(icon,a);line.addView(icon,new LinearLayout.LayoutParams(dp(36),dp(36)));

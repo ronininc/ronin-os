@@ -6,9 +6,9 @@ import android.util.TypedValue;
 import android.view.View;
 import android.widget.TextView;
 /** One line of text that gets smaller where the text set in Android is too wide or too high for its place. Dots only when even the smallest does not fit. */
-final class FitText extends TextView {
+public final class FitText extends TextView {
  private final float size,least;private int fitted,fittedHeight;
- FitText(Context c,String s,float sp,float leastDp){
+ public FitText(Context c,String s,float sp,float leastDp){
   super(c);setText(s);setTextSize(sp);size=getTextSize();least=leastDp*getResources().getDisplayMetrics().density;setMaxLines(1);setEllipsize(TextUtils.TruncateAt.END);
  }
  @Override protected void onMeasure(int widthSpec,int heightSpec){
