@@ -22,6 +22,8 @@ public final class GridFitTest{
   near(GridFit.name(24,80,90,11),24);near(GridFit.name(24,120,90,11),18);near(GridFit.name(24,300,90,11),11);near(GridFit.name(24,0,90,11),24);near(GridFit.name(9,300,90,11),9);
   // where a line may break: at spaces and after a hyphen, and between any two signs of Chinese or Japanese
   same(GridFit.pieces("Ronin Settings"),"Ronin","Settings");same(GridFit.pieces("Wi-Fi Calling"),"Wi-","Fi","Calling");same(GridFit.pieces("Calendar"),"Calendar");same(GridFit.pieces("\u8a2d\u5b9a"),"\u8a2d","\u5b9a");same(GridFit.pieces("  Maps  "),"Maps");same(GridFit.pieces(""));
+  // page dots: as wide as wished while there is room, then all of them share it, never none
+  eq(GridFit.dot(48,564,7),48);eq(GridFit.dot(48,564,18),31);eq(GridFit.dot(48,564,0),48);eq(GridFit.dot(48,10,40),1);
   is(GridFit.side(830,360));is(!GridFit.side(411,830));is(!GridFit.side(1280,750));is(!GridFit.side(360,360));
   System.out.println(n+"/"+n+" viewport fit checks passed");
  }

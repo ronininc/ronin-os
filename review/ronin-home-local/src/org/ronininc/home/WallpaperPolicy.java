@@ -20,6 +20,14 @@ final class WallpaperPolicy {
    if(picture.length==0)return 0;float[] all=new float[picture.length];for(int i=0;i<all.length;i++)all[i]=brightness(picture[i]);
    java.util.Arrays.sort(all);return all[Math.min(all.length-1,all.length*4/5)];
  }
+ /** The same for a list of colors and how much of the picture each one covers. */
+ static float brightness(int[] colors,int[] shares){
+   long all=0;for(int share:shares)all+=share;if(all<=0)return 0;
+   Integer[] order=new Integer[colors.length];for(int i=0;i<order.length;i++)order[i]=i;
+   java.util.Arrays.sort(order,(a,b)->Float.compare(brightness(colors[b]),brightness(colors[a])));
+   long seen=0;for(int i:order)if((seen+=shares[i])*5>=all)return brightness(colors[i]);
+   return 0;
+ }
  /** The black between a pale wallpaper and the white names on it. None on a dark one, never more than half. */
  static int veil(float brightness){
    if(!(brightness>.2f))return 0;

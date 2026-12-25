@@ -13,6 +13,8 @@ final class GridFit {
  static float name(float size,float widest,float room,float least){return widest<=room||widest<=0?size:Math.max(Math.min(size,least),size*room/widest);}
  /** A phone lying on its side: too low for the dock to sit under the apps, so it stands beside them. */
  static boolean side(int widthDp,int heightDp){return widthDp>heightDp&&heightDp<480;}
+ /** The room for one page dot: what a finger likes, and less when many pages share the row. */
+ static int dot(int wanted,int room,int count){return Math.max(1,Math.min(wanted,room/Math.max(1,count)));}
  /** The columns the owner chose, and more where the screen is wide enough for them. */
  static int columns(int chosen,int widthDp){return Math.max(Math.max(3,Math.min(5,chosen)),Math.min(8,widthDp/125));}
  /** around: what shares the height with the apps (dock, page dots, margins). tile: one app with its name, taller with large text. */

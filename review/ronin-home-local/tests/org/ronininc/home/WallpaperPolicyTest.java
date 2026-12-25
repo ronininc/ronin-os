@@ -22,6 +22,10 @@ public final class WallpaperPolicyTest {
   int[] sky=new int[100];java.util.Arrays.fill(sky,0xff101010);java.util.Arrays.fill(sky,0,28,0xffdfe4f0);if(WallpaperPolicy.brightness(sky)<.7f)throw new AssertionError("pale sky missed");
   java.util.Arrays.fill(sky,0xff101010);java.util.Arrays.fill(sky,0,9,0xffffffff);if(WallpaperPolicy.brightness(sky)>.1f)throw new AssertionError("a few lights darken a whole picture");
   near(WallpaperPolicy.brightness(new int[0]),0);
-  System.out.println("22/22 wallpaper checks passed");
+  // a list of colors and how much of the picture each covers gives the same answer as the picture itself
+  near(WallpaperPolicy.brightness(new int[]{0xffdfe4f0,0xff101010},new int[]{28,72}),WallpaperPolicy.brightness(0xffdfe4f0));near(WallpaperPolicy.brightness(new int[]{0xffffffff,0xff101010},new int[]{9,91}),WallpaperPolicy.brightness(0xff101010));
+  near(WallpaperPolicy.brightness(new int[]{0xff101010,0xff808080,0xffffffff},new int[]{50,31,19}),.216);near(WallpaperPolicy.brightness(new int[]{0xff808080},new int[]{1}),.216);
+  near(WallpaperPolicy.brightness(new int[0],new int[0]),0);near(WallpaperPolicy.brightness(new int[]{0xffffffff},new int[]{0}),0);near(WallpaperPolicy.brightness(new int[]{0xffffffff,0xff000000},new int[]{Integer.MAX_VALUE,Integer.MAX_VALUE}),1);
+  System.out.println("29/29 wallpaper checks passed");
  }
 }

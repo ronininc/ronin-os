@@ -159,7 +159,9 @@ public final class MainActivity extends Activity {
      deck.add(screen);
    }
    pager=new HomePager(this,deck,page,p->{page=p;},this::updateIndicators);place.addView(pager,new LinearLayout.LayoutParams(-1,0,1));
-   indicators=horizontal();indicators.setGravity(Gravity.CENTER);place.addView(indicators,new LinearLayout.LayoutParams(-1,dp(32)));drawIndicators(deck.size());if(wasSearching)MotionFX.enter(pager,-dp(12));
+   // The way into search for everybody who does not know the swipe up, and beside it one dot for each page.
+   LinearLayout below=horizontal();below.setGravity(Gravity.CENTER);ImageView find=new ImageView(this);find.setImageResource(R.drawable.home_search);find.setScaleType(ImageView.ScaleType.CENTER);find.setContentDescription("Search apps");find.setFocusable(true);find.setClickable(true);MotionFX.press(find,false);find.setOnClickListener(v->{Haptics.tap(v,false);search();});
+   below.addView(find,new LinearLayout.LayoutParams(dp(44),-1));indicators=horizontal();below.addView(indicators,new LinearLayout.LayoutParams(-2,-1));place.addView(below,new LinearLayout.LayoutParams(-1,dp(32)));drawIndicators(deck.size(),dp(w-34-(side?85:0)-44));if(wasSearching)MotionFX.enter(pager,-dp(12));
    root.addView(QuickDock.create(this,side),side?new LinearLayout.LayoutParams(dp(68),-1):new LinearLayout.LayoutParams(-1,dp(68)));addHandles();
    shown=state();
    // The page in view and its neighbors are there at once. The rest follow one by one, so many apps never hold up Home.
@@ -277,15 +279,15 @@ public final class MainActivity extends Activity {
    return new RippleDrawable(android.content.res.ColorStateList.valueOf(0x48ffffff),focused?shape(0xdd3e3e3e,0xf0181818,0xffe9e9e9,23):MotionFX.glass(this,23,false),null);
  }
  private void editFavorites(){closeTray(false);Favorites.edit(this,apps,()->{page=0;refresh();home(false,0);});}
- private void drawIndicators(int count){
-   if(indicators==null)return;indicators.removeAllViews();
+ private void drawIndicators(int count,int room){
+   if(indicators==null)return;indicators.removeAllViews();int each=GridFit.dot(dp(24),room,count);
    for(int i=0;i<count;i++){final int j=i;FrameLayout hit=new FrameLayout(this);View marker=new View(this);GradientDrawable dot=new GradientDrawable();dot.setColor(0xfff5f5f5);dot.setCornerRadius(dp(5));marker.setBackground(dot);
-     hit.addView(marker,new FrameLayout.LayoutParams(dp(7),dp(6),Gravity.CENTER));hit.setTag(marker);hit.setContentDescription(i==0?"Favorites home page":i==count-1?"Customize page":"App page "+i);hit.setOnClickListener(v->{Haptics.tap(v,false);if(pager!=null)pager.page(j,true);});indicators.addView(hit,new LinearLayout.LayoutParams(dp(24),-1));}
+     hit.addView(marker,new FrameLayout.LayoutParams(dp(7),dp(6),Gravity.CENTER));hit.setTag(marker);hit.setContentDescription(i==0?"Favorites home page":i==count-1?"Customize page":"App page "+i);hit.setOnClickListener(v->{Haptics.tap(v,false);if(pager!=null)pager.page(j,true);});indicators.addView(hit,new LinearLayout.LayoutParams(each,-1));}
    updateIndicators(page);
  }
  private void updateIndicators(float position){
    if(indicators==null)return;
-   for(int i=0;i<indicators.getChildCount();i++){View marker=(View)indicators.getChildAt(i).getTag();if(marker!=null){float delta=i-position;marker.setScaleX(MotionPolicy.indicator(delta));marker.setAlpha(MotionPolicy.indicatorAlpha(delta));}}
+   for(int i=0;i<indicators.getChildCount();i++){View marker=(View)indicators.getChildAt(i).getTag();if(marker!=null){float delta=i-position;marker.setScaleX(Math.min(MotionPolicy.indicator(delta),.85f*indicators.getChildAt(i).getLayoutParams().width/dp(7)));marker.setAlpha(MotionPolicy.indicatorAlpha(delta));}}
  }
  private View tile(ResolveInfo a){
    FitTile tile=new FitTile(this);tile.setOrientation(LinearLayout.VERTICAL);tile.setGravity(Gravity.CENTER);tile.setPadding(dp(3),dp(4),dp(3),dp(4));tile.setContentDescription(label(a));tile.setFocusable(true);tile.setClickable(true);MotionFX.press(tile,false);tile.setOnFocusChangeListener((v,focus)->v.setBackground(focus?shape(0x33333333,0x22222222,0x99eeeeee,14):null));

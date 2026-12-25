@@ -55,7 +55,7 @@ final class QuickDock {
   tile.addView(icon,new LinearLayout.LayoutParams(dp(a,26),dp(a,26)));
   TextView label=new FitText(a,name,10,8);label.setTextColor(0xffefefef);
   label.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));label.setGravity(Gravity.CENTER);
-  label.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+  label.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);label.setPadding(dp(a,3),0,dp(a,3),0);
   tile.addView(label,new LinearLayout.LayoutParams(-1,-2));
   tile.setOnClickListener(v->{Haptics.tap(v,false);action.run();});
   boolean standing=bar.getOrientation()==LinearLayout.VERTICAL;LinearLayout.LayoutParams p=standing?new LinearLayout.LayoutParams(-1,0,1):new LinearLayout.LayoutParams(0,-1,1);
