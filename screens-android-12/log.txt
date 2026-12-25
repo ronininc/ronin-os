@@ -1,0 +1,20 @@
+yes: standard output: Broken pipe
+4
+Mem:              15           0          13           0           0          14
+took 61 s, exit 1
+  EverydayTest: 10 of 10 passed in 22 s
+  TileSizeTest: 1 of 1 passed in 15 s
+  HomeScreensTest: 13 of 14 passed in 40 s
+    FAILED aWidget_canBeAdded_alsoWhereAndroidsOwnListCloses: java.lang.NoSuchMethodError: 'java.lang.Object android.content.Intent.getParcelableExtra(java.lang.String, java.lang.Class)'
+      at org.ronininc.home.HomeScreensTest.aWidget_canBeAdded_alsoWhereAndroidsOwnListCloses(HomeScreensTest.java:82)
+  LooksTest: 12 of 14 passed in 45 s
+    FAILED onAndroidsOwnWallpapers_namesCanBeReadEverywhere: java.lang.AssertionError: wallpaper 2: white has less than 3.5 to 1 on 81705 of 7372800 dots with 78 of 255 black
+      at org.ronininc.home.LooksTest.onAndroidsOwnWallpapers_namesCanBeReadEverywhere(LooksTest.java:81)
+    FAILED largeText_onItsSide: java.lang.AssertionError: lying text 2.0 home: "Mission Command" needs 175 and has 126 in height
+      at org.ronininc.home.LooksTest.words(LooksTest.java:31)
+      at org.ronininc.home.LooksTest.largeText_onItsSide(LooksTest.java:34)
+[Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+[Robolectric] WARN: Android SDK 37 requires Java 21 (have Java 17). Tests won't be run on SDK 37 unless explicitly requested.
+  WidgetListTest: 8 of 8 passed in 10 s
+FAILED: 44 of 47 screen checks passed on Android 12.
+332M	/home/runner/.cache/ronin-home-screens
