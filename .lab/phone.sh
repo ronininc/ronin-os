@@ -7,10 +7,12 @@ yes | sdkmanager --licenses > /dev/null 2>&1; sdkmanager --list 2>/dev/null | gr
 IMG="system-images;android-$API;$TAG;x86_64"; echo "image $IMG"
 yes | sdkmanager emulator platform-tools 'platforms;android-35' 'build-tools;35.0.0' "$IMG" > "$OUT/sdk.txt" 2>&1 || { tail -5 "$OUT/sdk.txt"; exit 1; }
 avdmanager list device -c > "$OUT/devices.txt" 2>/dev/null; grep -qx "$DEVICE" "$OUT/devices.txt" || { echo "no device $DEVICE, taking pixel_7"; DEVICE=pixel_7; }
-echo no | avdmanager create avd -f -n t -k "$IMG" -d "$DEVICE" > /dev/null 2>&1; sed -i 's/^hw.keyboard=.*/hw.keyboard=no/; s/^hw.ramSize=.*/hw.ramSize=4096M/' ~/.android/avd/t.avd/config.ini; echo "hw.keyboard=no" >> ~/.android/avd/t.avd/config.ini
+export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
+echo no | avdmanager create avd -f -n t -k "$IMG" -d "$DEVICE" > "$OUT/avd.txt" 2>&1; [ -f "$ANDROID_AVD_HOME/t.avd/config.ini" ] || { echo "the phone was not made"; cat "$OUT/avd.txt"; exit 1; }
+sed -i 's/^hw.keyboard=.*/hw.keyboard=no/; s/^hw.ramSize=.*/hw.ramSize=4096M/' ~/.android/avd/t.avd/config.ini; echo "hw.keyboard=no" >> ~/.android/avd/t.avd/config.ini
 (cd review/ronin-home-local && ./build.sh try) || exit 1
 nohup emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none > "$OUT/emulator.txt" 2>&1 &
-t0=$(date +%s); for i in $(seq 1 120); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done; echo "started after $(( $(date +%s) - t0 )) s: Android $(adb shell getprop ro.build.version.release), $(adb shell getprop ro.product.model), $(adb shell wm size), $(adb shell wm density)"
+E=$!; t0=$(date +%s); for i in $(seq 1 120); do kill -0 $E 2>/dev/null || { echo "the phone ended by itself"; tail -20 "$OUT/emulator.txt"; exit 1; }; [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done; echo "started after $(( $(date +%s) - t0 )) s: Android $(adb shell getprop ro.build.version.release), $(adb shell getprop ro.product.model), $(adb shell wm size), $(adb shell wm density)"
 sleep 8; adb install -r review/ronin-home-local/build/*-test-copy.apk || exit 1
 timeout 1500 python3 .lab/walk.py; code=$?
 adb logcat -d > "$OUT/logcat.txt"; grep -nE "FATAL EXCEPTION|ANR in|Process: org.ronininc|StrictMode" "$OUT/logcat.txt" | head -20
