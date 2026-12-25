@@ -5,11 +5,13 @@ import android.app.AlertDialog;
 import android.app.WallpaperManager;
 import android.content.*;
 import android.content.pm.ActivityInfo;
+import android.content.pm.LauncherApps;
 import android.content.pm.ResolveInfo;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.*;
 import android.os.Bundle;
+import android.os.UserHandle;
 import android.provider.Settings;
 import android.view.*;
 import android.widget.*;
@@ -52,13 +54,23 @@ public final class MainActivity extends Activity {
    if(b!=null&&b.getBoolean("searching")){search();searchField.setText(b.getString("query",""));searchField.setSelection(searchField.length());}
    IntentFilter changes=new IntentFilter();for(String s:new String[]{Intent.ACTION_PACKAGE_ADDED,Intent.ACTION_PACKAGE_REMOVED,Intent.ACTION_PACKAGE_CHANGED,Intent.ACTION_PACKAGE_REPLACED})changes.addAction(s);
    changes.addDataScheme("package");registerReceiver(packages,changes);
+   getSystemService(LauncherApps.class).registerCallback(others,ui);
    WallpaperManager.getInstance(this).addOnColorsChangedListener(wallpaperChanged,ui);
  }
  private boolean stale,resumed,dragging,lastPage;private String shown="";private long wallpaperStamp=-1;private AlertDialog appMenu;
  /** Apps installed, removed or updated. Bursts are joined, and a rearrange in progress is never pulled from under the finger. */
  private final android.os.Handler ui=new android.os.Handler(android.os.Looper.getMainLooper());
  private final Runnable appsChanged=()->{stale=true;if(resumed&&!dragging&&tray==null)sync();};
- private final BroadcastReceiver packages=new BroadcastReceiver(){@Override public void onReceive(Context c,Intent i){ui.removeCallbacks(appsChanged);ui.postDelayed(appsChanged,250);}};
+ private final BroadcastReceiver packages=new BroadcastReceiver(){@Override public void onReceive(Context c,Intent i){soon();}};
+ /** About apps of a work profile and second copies Android tells only this listener. */
+ private final LauncherApps.Callback others=new LauncherApps.Callback(){
+   @Override public void onPackageAdded(String app,UserHandle whose){soon();}
+   @Override public void onPackageRemoved(String app,UserHandle whose){soon();}
+   @Override public void onPackageChanged(String app,UserHandle whose){soon();}
+   @Override public void onPackagesAvailable(String[] apps,UserHandle whose,boolean replacing){soon();}
+   @Override public void onPackagesUnavailable(String[] apps,UserHandle whose,boolean replacing){soon();}
+ };
+ private void soon(){ui.removeCallbacks(appsChanged);ui.postDelayed(appsChanged,250);}
  private String state(){
    StringBuilder b=new StringBuilder();for(ResolveInfo a:apps)b.append(AppLooks.version(a)).append(label(a)).append('\n');
    b.append(getWindowManager().getCurrentWindowMetrics().getBounds()).append(WallpaperStore.stamp(this));
@@ -73,18 +85,14 @@ public final class MainActivity extends Activity {
  }
  @Override public void onResume(){super.onResume();resumed=true;turn();if(root!=null)sync();look();}
  @Override protected void onPause(){resumed=false;super.onPause();}
- @Override protected void onDestroy(){ui.removeCallbacksAndMessages(null);unregisterReceiver(packages);WallpaperManager.getInstance(this).removeOnColorsChangedListener(wallpaperChanged);if(appMenu!=null)appMenu.dismiss();super.onDestroy();}
+ @Override protected void onDestroy(){ui.removeCallbacksAndMessages(null);unregisterReceiver(packages);getSystemService(LauncherApps.class).unregisterCallback(others);WallpaperManager.getInstance(this).removeOnColorsChangedListener(wallpaperChanged);if(appMenu!=null)appMenu.dismiss();super.onDestroy();}
  /** The Home button: always the first page. */
  @Override protected void onNewIntent(Intent i){
    super.onNewIntent(i);setIntent(i);if(appMenu!=null)appMenu.dismiss();closeTray(false);
    if(searching||pager==null){page=0;home(false,0);}else pager.page(0,hasWindowFocus());
  }
  private void refresh(){
-   apps.clear(); Intent q=new Intent(Intent.ACTION_MAIN);q.addCategory(Intent.CATEGORY_LAUNCHER);
-   for(ResolveInfo a:getPackageManager().queryIntentActivities(q,0))
-     if(!a.activityInfo.packageName.equals(getPackageName())||a.activityInfo.name.equals(SettingsActivity.class.getName()))apps.add(a);
-   apps.addAll(ShortcutSlots.others(this));
-   apps.sort(Comparator.comparing(this::label,java.text.Collator.getInstance()).thenComparing(this::id));
+   apps.clear();apps.addAll(ShortcutSlots.inventory(this));
    HashMap<String,ResolveInfo> here=new HashMap<>();for(ResolveInfo a:apps)here.putIfAbsent(id(a),a);
    LinkedHashSet<String> sorted=new LinkedHashSet<>();
    for(String v:getSharedPreferences("MainActivity",0).getString("order","").split("\\n"))if(here.containsKey(v))sorted.add(v);
@@ -217,9 +225,7 @@ public final class MainActivity extends Activity {
    AppWidgetProviderInfo info=widgetManager.getAppWidgetInfo(pendingWidget);
    if(info==null){dropWidget("Android did not add this widget. Try another one.");return;}
    if(!ready&&WidgetOrder.mustAsk(info.configure!=null,info.widgetFeatures)){
-     // From Android 14 on, an app says itself that a page it opens for another app may come to the front.
-     Bundle front=android.os.Build.VERSION.SDK_INT<34?null:android.app.ActivityOptions.makeBasic().setPendingIntentBackgroundActivityStartMode(android.app.ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED).toBundle();
-     try{widgetHost.startAppWidgetConfigureActivityForResult(this,pendingWidget,0,WIDGET_CONFIG,front);}
+     try{widgetHost.startAppWidgetConfigureActivityForResult(this,pendingWidget,0,WIDGET_CONFIG,front());}
      catch(RuntimeException failure){dropWidget("This widget could not open its settings. Try another one.");}
      return;
    }
@@ -229,7 +235,7 @@ public final class MainActivity extends Activity {
  }
  private View missionStatus(){
    LinearLayout panel=vertical();panel.setPadding(dp(14),dp(8),dp(14),dp(8));panel.setBackground(favoriteSurface(false));
-   LinearLayout top=horizontal();TextView title=fit("HOME NODE",11,9,MUTED);title.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);title.setLetterSpacing(.12f);top.addView(title,new LinearLayout.LayoutParams(0,dp(32),1));
+   LinearLayout top=horizontal();TextView title=fit("HOME NODE",11,9,MUTED);title.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);title.setLetterSpacing(.12f);title.setPadding(0,0,dp(8),0);top.addView(title,new LinearLayout.LayoutParams(0,dp(32),1));
    TextView edit=text(activeWidget()<0||widgetManager.getAppWidgetInfo(activeWidget())==null?"+ Add widget":"Edit widget",12,SILVER);edit.setMinimumHeight(dp(40));edit.setMaxLines(1);edit.setContentDescription("Choose a widget for your home node");edit.setOnClickListener(v->{Haptics.tap(v,false);widgetOptions();});top.addView(edit,new LinearLayout.LayoutParams(-2,dp(40)));panel.addView(top);
    int id=activeWidget();AppWidgetProviderInfo info=id>=0?widgetManager.getAppWidgetInfo(id):null;
    if(info!=null&&widgetHost!=null){
@@ -281,7 +287,7 @@ public final class MainActivity extends Activity {
    card.addView(iconFrame,new LinearLayout.LayoutParams(-1,0,1));
    TextView name=fit(a==null?"Add app":label(a),14,11,SILVER);name.setTypeface(Typeface.create("sans-serif-medium",0));
    card.addView(name,new LinearLayout.LayoutParams(-1,Math.max(dp(27),lines(14,1)+dp(6))));
-   card.setContentDescription(a==null?"Add favorite app":"Favorite: "+label(a));
+   card.setContentDescription(a==null?"Add favorite app":"Favorite: "+AppLooks.full(this,a));
    card.setOnClickListener(v->{Haptics.tap(v,false);if(a==null)editFavorites();else launch(a);});
    card.setOnLongClickListener(v->{Haptics.tap(v,false);if(a==null)editFavorites();else appMenu(a,"Change favorites",this::editFavorites);return true;});
    return card;
@@ -301,7 +307,7 @@ public final class MainActivity extends Activity {
    for(int i=0;i<indicators.getChildCount();i++){indicators.getChildAt(i).setSelected(i==Math.round(position));View marker=(View)indicators.getChildAt(i).getTag();if(marker!=null){float delta=i-position;marker.setScaleX(Math.min(MotionPolicy.indicator(delta),.85f*indicators.getChildAt(i).getLayoutParams().width/dp(7)));marker.setAlpha(MotionPolicy.indicatorAlpha(delta));}}
  }
  private View tile(ResolveInfo a){
-   FitTile tile=new FitTile(this);tile.setOrientation(LinearLayout.VERTICAL);tile.setGravity(Gravity.CENTER);tile.setPadding(dp(3),dp(4),dp(3),dp(4));tile.setContentDescription(label(a));tile.setFocusable(true);tile.setClickable(true);MotionFX.press(tile,false);tile.setOnFocusChangeListener((v,focus)->v.setBackground(focus?shape(0x33333333,0x22222222,0x99eeeeee,14):null));
+   FitTile tile=new FitTile(this);tile.setOrientation(LinearLayout.VERTICAL);tile.setGravity(Gravity.CENTER);tile.setPadding(dp(3),dp(4),dp(3),dp(4));tile.setContentDescription(AppLooks.full(this,a));tile.setFocusable(true);tile.setClickable(true);MotionFX.press(tile,false);tile.setOnFocusChangeListener((v,focus)->v.setBackground(focus?shape(0x33333333,0x22222222,0x99eeeeee,14):null));
    FrameLayout frame=new FrameLayout(this);frame.setElevation(dp(4));ImageView icon=new ImageView(this);AppLooks.icon(icon,a);icon.setScaleType(ImageView.ScaleType.FIT_CENTER);FrameLayout.LayoutParams ip=new FrameLayout.LayoutParams(dp(iconSize),dp(iconSize),Gravity.CENTER);frame.addView(icon,ip);tile.addView(frame,new LinearLayout.LayoutParams(dp(iconSize+4),dp(iconSize+4)));
    TextView name=text(label(a),12,SILVER);name.setVisibility(labels||searching?View.VISIBLE:View.GONE);name.setMaxLines(2);name.setIncludeFontPadding(false);name.setFallbackLineSpacing(false);name.setElegantTextHeight(false);name.setEllipsize(android.text.TextUtils.TruncateAt.END);name.setShadowLayer(dp(3),0,1,Color.BLACK);tile.addView(name,new LinearLayout.LayoutParams(-1,nameHeight));tile.bind(frame,icon,name,dp(iconSize));
    tile.setOnClickListener(v->{Haptics.tap(v,false);launch(a);});
@@ -360,7 +366,10 @@ public final class MainActivity extends Activity {
    if(leftHandle!=null)leftHandle.setVisibility(View.VISIBLE);if(rightHandle!=null)rightHandle.setVisibility(View.VISIBLE);root.getChildAt(root.getChildCount()-1).setVisibility(View.VISIBLE);
    if(stale&&resumed)ui.post(this::sync);
  }
- private void launch(ResolveInfo a){if(a.activityInfo.packageName.equals(getPackageName())&&a.activityInfo.name.equals(SettingsActivity.class.getName())){settings();return;}if(!ShortcutSlots.own(a)){try{getSystemService(android.content.pm.LauncherApps.class).startMainActivity(new ComponentName(a.activityInfo.packageName,a.activityInfo.name),ShortcutSlots.user(a),null,null);Favorites.record(this,id(a));}catch(RuntimeException e){Toast.makeText(this,"Not available right now",Toast.LENGTH_SHORT).show();}return;}Intent i=new Intent(Intent.ACTION_MAIN);i.addCategory(Intent.CATEGORY_LAUNCHER);i.setComponent(new ComponentName(a.activityInfo.packageName,a.activityInfo.name));i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);try{startActivity(i);Favorites.record(this,id(a));}catch(ActivityNotFoundException|SecurityException e){Toast.makeText(this,"Not available on this phone",Toast.LENGTH_SHORT).show();}}
+ private void launch(ResolveInfo a){
+   if(ShortcutSlots.own(a)&&a.activityInfo.packageName.equals(getPackageName())){settings();return;}
+   if(AppActions.open(this,a))Favorites.record(this,id(a));
+ }
  private void open(Intent i){try{startActivity(i);}catch(ActivityNotFoundException|SecurityException e){Toast.makeText(this,"Not available on this phone",Toast.LENGTH_SHORT).show();}}
  private void search(){
    closeTray(false);searching=true;openingSearch=false;base(false);root.setBackgroundColor(ground());LinearLayout bar=horizontal();TextView back=fit("‹",32,9,SILVER);back.setContentDescription("Back to Home");MotionFX.press(back,false);back.setOnClickListener(v->{Haptics.tap(v,false);home(false,0);});bar.addView(back,new LinearLayout.LayoutParams(dp(44),dp(50)));if(!side){TextView title=fit("Search",24,9,SILVER);title.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);bar.addView(title,new LinearLayout.LayoutParams(0,dp(50),1));}root.addView(bar);
@@ -378,7 +387,7 @@ public final class MainActivity extends Activity {
    // Names that start with what was typed come first: Enter opens the first one.
    found.sort(Comparator.comparingInt((ResolveInfo a)->AppSearch.plain(label(a)).startsWith(AppSearch.plain(q))?0:1));if(!found.isEmpty())firstResult=found.get(0);
    else results.addView(text("No app with that name.",15,SILVER),new LinearLayout.LayoutParams(-1,dp(80)));
-   for(int j=0;j<Math.min(3,found.size());j++){ResolveInfo a=found.get(j);TextView b=fit(label(a),14,11,SILVER);b.setShadowLayer(dp(3),0,1,Color.BLACK);MotionFX.press(b,false);b.setOnClickListener(v->{Haptics.tap(v,false);launch(a);});b.setBackground(new RippleDrawable(android.content.res.ColorStateList.valueOf(0x33ffffff),new ColorDrawable(Color.TRANSPARENT),new ColorDrawable(Color.WHITE)));LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,dp(44),1);p.setMargins(dp(3),0,dp(3),0);suggestions.addView(b,p);}
+   for(int j=0;j<Math.min(3,found.size());j++){ResolveInfo a=found.get(j);TextView b=fit(AppLooks.full(this,a),14,11,SILVER);b.setShadowLayer(dp(3),0,1,Color.BLACK);MotionFX.press(b,false);b.setOnClickListener(v->{Haptics.tap(v,false);launch(a);});b.setBackground(new RippleDrawable(android.content.res.ColorStateList.valueOf(0x33ffffff),new ColorDrawable(Color.TRANSPARENT),new ColorDrawable(Color.WHITE)));LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,dp(44),1);p.setMargins(dp(3),0,dp(3),0);suggestions.addView(b,p);}
    for(int j=0;j<found.size();j+=cols){LinearLayout row=horizontal();results.addView(row,new LinearLayout.LayoutParams(-1,dp(80)+nameHeight));for(int c=0;c<cols;c++)if(j+c<found.size())row.addView(tile(found.get(j+c)),new LinearLayout.LayoutParams(0,-1,1));else row.addView(new View(this),new LinearLayout.LayoutParams(0,-1,1));}
  }
  private void settings(){closeTray(false);open(new Intent(this,SettingsActivity.class));}
@@ -419,7 +428,7 @@ public final class MainActivity extends Activity {
    LinearLayout panel=vertical();panel.setGravity(Gravity.CENTER_VERTICAL);panel.setPadding(dp(12),dp(side?8:16),dp(12),dp(side?8:16));panel.setBackground(shape(0xf2232323,0xf2080808,0xff777777,25));panel.setElevation(dp(14));panel.setClickable(true);
    TextView title=fit(left?"L E F T":"R I G H T",12,8,MUTED);title.setContentDescription(left?"Left shortcuts":"Right shortcuts");panel.addView(title,new LinearLayout.LayoutParams(-1,dp(24)));
    for(String id:ShortcutSlots.get(this,edge,apps)){ResolveInfo a=ShortcutSlots.resolve(id,apps);if(a==null)continue;
-     LinearLayout line=horizontal();line.setPadding(dp(8),dp(4),dp(8),dp(4));line.setBackground(satin());line.setFocusable(true);line.setFocusableInTouchMode(true);line.setClickable(true);MotionFX.press(line,false);trayControls.add(line);line.setOnFocusChangeListener((v,focus)->v.setBackground(focus?shape(0xff393939,0xff161616,0xffededed,14):satin()));
+     LinearLayout line=horizontal();line.setContentDescription(AppLooks.full(this,a));line.setPadding(dp(8),dp(4),dp(8),dp(4));line.setBackground(satin());line.setFocusable(true);line.setFocusableInTouchMode(true);line.setClickable(true);MotionFX.press(line,false);trayControls.add(line);line.setOnFocusChangeListener((v,focus)->v.setBackground(focus?shape(0xff393939,0xff161616,0xffededed,14):satin()));
      ImageView icon=new ImageView(this);AppLooks.icon(icon,a);line.addView(icon,new LinearLayout.LayoutParams(dp(36),dp(36)));
      TextView label=fit(label(a),14,11,SILVER);label.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);label.setPadding(dp(8),0,0,0);line.addView(label,new LinearLayout.LayoutParams(0,dp(48),1));
      LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,dp(side?46:56));lp.bottomMargin=dp(side?4:7);panel.addView(line,lp);line.setOnClickListener(v->{Haptics.tap(v,false);closeTray(false);launch(a);});line.setOnLongClickListener(v->{Haptics.tap(v,false);appMenu(a,"Change shortcuts",()->editTray(edge));return true;});
