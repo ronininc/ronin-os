@@ -1,0 +1,33 @@
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+GNU bash, version 3.2.57(1)-release (arm64-apple-darwin25)
+/Users/runner/Library/Android/sdk/build-tools: 35.0.0 35.0.1 36.0.0 36.1.0 37.0.0  /Users/runner/Library/Android/sdk/platforms: android-35 android-35-ext14 android-35-ext15 android-36 android-36-ext18 android-36-ext19 android-36.1 android-37.0 android-37.1 android-37.2 android-37.2-beta1 android-37.2-beta2 android-37.2-beta3 android-37.2-ext25 android-38.0-beta1 
+Everything is there: two presses, and it is on GitHub
+Once more: the first branch stays as it is
+Not now, both times
+The password is nowhere: pick the key, mistype once
+Only a different key is there
+No key at all: the file window opens
+This Mac may not upload
+What cannot go on says why
+21/21 release checks passed.
+== as a Mac without JAVA_HOME finds its own Java
+All 224 checks passed.
+== the Mac's own windows
+Everything is there: two presses, and it is on GitHub
+9/9 with real windows
+Taking the newest source from GitHub, then checking and building it. A window opens when that is done.
+open https://github.com/ronininc/ronin-os/compare/main...release/ronin-home-1.15?expand=1&title=Ronin%20Home%201.15
+   2 
+   1 Sign it: true
+   1 Sign it with your key?, Ronin Home
+   1 Ronin Home 1.15 is signed. The file also lies in the folder "build", in case you want to try it on your phone first.
+   1 Ronin Home 1.15 is built from the source on GitHub.
+   1 Put it online: true
+   1 Put it online now? GitHub opens in your browser, and the last press is there., Ronin Home
+   1 OK: true
+   1 GitHub is open in your browser. Press "Create pull request" there, then merge it like the ones before. From then on people download Ronin Home 1.15., Ronin Home
+   1 All 39 checks passed.
+   1 -1719 System Events got an error: Can’t get item 2 of every process whose name = "osascript". Invalid index.
+.lab/mac.sh: line 53:  3886 Terminated: 15          ( sleep 400; echo "too long: taking a picture and ending the windows"; screencapture -x "$OUT/late.png"; pkill -x osascript )
