@@ -1,6 +1,7 @@
-  EverydayTest: 10 of 10 passed in 31 s
-  HomeScreensTest: 14 of 14 passed in 53 s
-  TileSizeTest: 1 of 1 passed in 20 s
-  LooksTest: 14 of 14 passed in 61 s
+  EverydayTest: 10 of 10 passed in 23 s
+  OtherAppsTest: 8 of 8 passed in 13 s
+  HomeScreensTest: 14 of 14 passed in 38 s
+  LooksTest: 14 of 14 passed in 46 s
+  TileSizeTest: 1 of 1 passed in 13 s
   WidgetListTest: 8 of 8 passed in 14 s
-All 47 screen checks passed on Android 12.
+All 55 screen checks passed on Android 12.

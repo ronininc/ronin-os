@@ -1,11 +1,12 @@
 yes: standard output: Broken pipe
 4
-Mem:              15           0          14           0           0          14
-took 86 s, exit 0
-  EverydayTest: 10 of 10 passed in 35 s
-  HomeScreensTest: 14 of 14 passed in 52 s
-  TileSizeTest: 1 of 1 passed in 19 s
-  LooksTest: 14 of 14 passed in 61 s
+Mem:              15           0          13           0           0          14
+took 66 s, exit 0
+  EverydayTest: 10 of 10 passed in 24 s
+  HomeScreensTest: 14 of 14 passed in 39 s
+  OtherAppsTest: 8 of 8 passed in 15 s
+  LooksTest: 14 of 14 passed in 45 s
+  TileSizeTest: 1 of 1 passed in 12 s
   WidgetListTest: 8 of 8 passed in 14 s
-All 47 screen checks passed on Android 15.
+All 55 screen checks passed on Android 15.
 393M	/home/runner/.cache/ronin-home-screens
