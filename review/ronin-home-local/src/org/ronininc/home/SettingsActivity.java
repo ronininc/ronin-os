@@ -16,8 +16,8 @@ public final class SettingsActivity extends Activity {
  private LinearLayout body,section;
  private android.graphics.Bitmap backdrop;
  private static final int PHOTO_PICK=741;
- private boolean importing;
- private static final int SILVER=0xffe5e5e5, MUTED=0xffa9a9a9;
+ private boolean importing;private String pressed;
+ private static final int SILVER=0xffe5e5e5, MUTED=0xffd4d4d4;
  private int dp(float n){return Math.round(n*getResources().getDisplayMetrics().density);}
  @Override public void onCreate(Bundle b){super.onCreate(b);getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER);getWindow().setDecorFitsSystemWindows(false);getWindow().setNavigationBarContrastEnforced(false);editTray(b==null?getIntent():null);}
  @Override protected void onNewIntent(Intent i){super.onNewIntent(i);editTray(i);}
@@ -35,7 +35,7 @@ public final class SettingsActivity extends Activity {
  }
  private void render(){
    int keep=scroll==null?0:scroll.getScrollY();
-   LinearLayout root=new LinearLayout(this);root.setOrientation(1);root.setBackgroundColor(0x99000000);
+   LinearLayout root=new LinearLayout(this);root.setOrientation(1);root.setBackgroundColor(0xc2000000);
    root.setOnApplyWindowInsetsListener((v,in)->{android.graphics.Insets i=in.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());v.setPadding(dp(20)+i.left,dp(12)+i.top,dp(20)+i.right,dp(12)+i.bottom);return in;});
    scroll=new ScrollView(this);scroll.setDefaultFocusHighlightEnabled(false);scroll.setFillViewport(true);scroll.setVerticalScrollBarEnabled(false);body=new LinearLayout(this);body.setOrientation(1);scroll.addView(body);root.addView(scroll,new LinearLayout.LayoutParams(-1,-1));
    FrameLayout canvas=new FrameLayout(this);if(backdrop!=null){ImageView photo=new ImageView(this);photo.setImageBitmap(backdrop);photo.setScaleType(ImageView.ScaleType.CENTER_CROP);photo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);canvas.addView(photo,new FrameLayout.LayoutParams(-1,-1));}canvas.addView(root,new FrameLayout.LayoutParams(-1,-1));setContentView(canvas);root.requestApplyInsets();
@@ -83,6 +83,7 @@ public final class SettingsActivity extends Activity {
    String version=version();
    group("ABOUT");row("Ronin Home",version+" · native Android launcher",()->new AlertDialog.Builder(this).setTitle("Ronin Home "+version).setMessage("Runs locally. Custom background is stored privately. Home-node status requires an installed Android widget provider. Selected emoji art: Microsoft Fluent Emoji (MIT); Unicode fallback for other emoji.").setPositiveButton("Close",null).show());
    // Changing one setting redraws the list; stay where the owner was reading.
+   View again=pressed==null?null:body.findViewWithTag(pressed);if(again!=null){again.requestFocus();again.performAccessibilityAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS,null);}
    if(keep>0){ScrollView now=scroll;now.addOnLayoutChangeListener(new View.OnLayoutChangeListener(){@Override public void onLayoutChange(View v,int l,int t,int r,int b,int ol,int ot,int or,int ob){v.removeOnLayoutChangeListener(this);now.scrollTo(0,keep);}});}
  }
  private String version(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName.replace("-local","");}catch(android.content.pm.PackageManager.NameNotFoundException|RuntimeException unknown){return "";}}
@@ -118,14 +119,14 @@ public final class SettingsActivity extends Activity {
       ShortcutSlots.set(this,side,chosen,all);safeRender();
     }).show();
  }
- private void group(String label){TextView t=text(label,12,MUTED);t.setTypeface(Typeface.create("sans-serif-medium",0));t.setPadding(dp(10),dp(24),0,dp(10));body.addView(t);section=new LinearLayout(this);section.setOrientation(1);section.setBackground(MotionFX.glass(this,24,false));section.setClipToOutline(true);body.addView(section);}
+ private void group(String label){TextView t=text(label,12,MUTED);t.setTypeface(Typeface.create("sans-serif-medium",0));t.setPadding(dp(10),dp(24),0,dp(10));t.setAccessibilityHeading(true);body.addView(t);section=new LinearLayout(this);section.setOrientation(1);section.setBackground(MotionFX.glass(this,24,false));section.setClipToOutline(true);body.addView(section);}
  private void choose(String title,String key,String[] options,int[] values,int fallback){
   android.content.SharedPreferences p=getSharedPreferences("appearance",0);int selected=0;for(int i=0;i<values.length;i++)if(values[i]==p.getInt(key,fallback))selected=i;
   new AlertDialog.Builder(this).setTitle(title).setSingleChoiceItems(options,selected,(d,i)->{p.edit().putInt(key,values[i]).apply();d.dismiss();render();}).setNegativeButton("Cancel",null).show();
  }
  private void row(String title,String detail,Runnable click){
    LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(dp(17),dp(12),dp(15),dp(12));row.setMinimumHeight(dp(62));row.setBackground(new RippleDrawable(ColorStateList.valueOf(0x28ffffff),new ColorDrawable(Color.TRANSPARENT),new ColorDrawable(Color.WHITE)));
-   LinearLayout labels=new LinearLayout(this);labels.setOrientation(1);TextView name=text(title,16,SILVER);name.setTypeface(Typeface.create("sans-serif-medium",0));labels.addView(name);TextView hint=text(detail,13,MUTED);hint.setPadding(0,dp(4),0,0);labels.addView(hint);row.addView(labels,new LinearLayout.LayoutParams(0,-2,1));TextView arrow=text("›",26,MUTED);row.addView(arrow);row.setFocusable(true);MotionFX.press(row,false);row.setOnClickListener(v->{Haptics.tap(v,false);click.run();});row.setContentDescription(title+". "+detail);
+   LinearLayout labels=new LinearLayout(this);labels.setOrientation(1);TextView name=text(title,16,SILVER);name.setTypeface(Typeface.create("sans-serif-medium",0));labels.addView(name);TextView hint=text(detail,13,MUTED);hint.setPadding(0,dp(4),0,0);labels.addView(hint);row.addView(labels,new LinearLayout.LayoutParams(0,-2,1));TextView arrow=text("›",26,MUTED);row.addView(arrow);row.setFocusable(true);MotionFX.press(row,false);row.setTag(title);row.setOnClickListener(v->{Haptics.tap(v,false);pressed=title;click.run();});row.setContentDescription(title+". "+detail);
    if(section.getChildCount()>0){View hairline=new View(this);hairline.setBackgroundColor(0xff303030);LinearLayout.LayoutParams line=new LinearLayout.LayoutParams(-1,dp(1));line.setMarginStart(dp(16));line.setMarginEnd(dp(16));section.addView(hairline,line);}section.addView(row,new LinearLayout.LayoutParams(-1,-2));
  }
  private void open(Intent i){try{startActivity(i);}catch(ActivityNotFoundException|SecurityException e){Toast.makeText(this,"Unavailable on this phone",Toast.LENGTH_SHORT).show();}}

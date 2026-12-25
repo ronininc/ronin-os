@@ -42,8 +42,11 @@ final class HomePager extends ViewGroup {
  @Override public void requestChildFocus(View child,View focused){
    super.requestChildFocus(child,focused);int i=indexOfChild(child);if(i>=0&&i!=selected&&getWidth()>0&&!isInTouchMode())page(i,true);
  }
+ /** Keys begin on the page in sight, not on the first one. */
+ @Override protected boolean onRequestFocusInDescendants(int direction,android.graphics.Rect from){View shown=getChildAt(selected);return shown!=null&&shown.requestFocus(direction,from);}
  void page(int next,boolean animate){
    selected=clamp(next);listener.accept(selected);int target=selected*getWidth();
+   View shown=getChildAt(selected);if(shown!=null&&hasFocus()&&!shown.hasFocus())shown.requestFocus();
    if(animation!=null)animation.cancel();
    if(!animate||getWidth()==0||!MotionFX.enabled(getContext())){scrollTo(target,0);return;}
    animation=ValueAnimator.ofInt(getScrollX(),target);animation.setDuration(MotionPolicy.settleMillis((float)Math.abs(target-getScrollX())/getWidth()));animation.setInterpolator(MotionFX.ease());
