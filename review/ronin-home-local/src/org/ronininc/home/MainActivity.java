@@ -25,7 +25,7 @@ public final class MainActivity extends Activity {
  private final ArrayList<ResolveInfo> apps=new ArrayList<>();
  private final ArrayList<String> order=new ArrayList<>();
  private AppWidgetHost widgetHost; private AppWidgetManager widgetManager; private int pendingWidget=-1;
- private static final int WIDGET_PICK=701,WIDGET_CONFIG=702;
+ private static final int WIDGET_BIND=701,WIDGET_CONFIG=702;
  private int page=0, rows=4, nameHeight, drawn; private boolean side;
  private static final class LocalDrag {final String app; LocalDrag(String a){app=a;}}
  private void moveApp(String app,int target){if(target<0||!order.contains(app))return;order.remove(app);order.add(Math.min(target,order.size()),app);saveOrder();refresh();home(false,0);} private boolean searching=false;
@@ -168,12 +168,18 @@ public final class MainActivity extends Activity {
  private void deleteWidget(int id){if(id>=0&&widgetHost!=null)try{widgetHost.deleteAppWidgetId(id);}catch(RuntimeException ignored){}}
  private void chooseWidget(){
    if(widgetHost==null||pendingWidget>=0)return;
+   if(appMenu!=null)appMenu.dismiss();appMenu=WidgetList.show(this,widgetManager,this::addWidget);
+ }
+ /** The first time, Android asks with a button of its own whether Ronin may show widgets. */
+ private void addWidget(AppWidgetProviderInfo w){
+   if(pendingWidget>=0)return;
    try{
      pendingWidget=widgetHost.allocateAppWidgetId();
-     Intent pick=new Intent(AppWidgetManager.ACTION_APPWIDGET_PICK).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,pendingWidget);
-     startActivityForResult(pick,WIDGET_PICK);
-   }catch(RuntimeException e){deleteWidget(pendingWidget);pendingWidget=-1;Toast.makeText(this,"Android widget picker unavailable",Toast.LENGTH_SHORT).show();}
+     if(widgetManager.bindAppWidgetIdIfAllowed(pendingWidget,w.provider)){placeWidget(false);return;}
+     startActivityForResult(new Intent(AppWidgetManager.ACTION_APPWIDGET_BIND).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,pendingWidget).putExtra(AppWidgetManager.EXTRA_APPWIDGET_PROVIDER,w.provider),WIDGET_BIND);
+   }catch(RuntimeException refused){dropWidget("Android did not add this widget. Try another one.");}
  }
+ private void dropWidget(String why){deleteWidget(pendingWidget);pendingWidget=-1;if(why!=null)Toast.makeText(this,why,Toast.LENGTH_LONG).show();}
  private void clearWidget(){
    deleteWidget(activeWidget());getSharedPreferences("mission_widget",0).edit().remove("id").apply();home(false,0);
  }
@@ -183,15 +189,22 @@ public final class MainActivity extends Activity {
  }
  @Override protected void onActivityResult(int request,int result,Intent data){
    super.onActivityResult(request,result,data);
-   if(request!=WIDGET_PICK&&request!=WIDGET_CONFIG)return;
+   if(request!=WIDGET_BIND&&request!=WIDGET_CONFIG)return;
    if(pendingWidget<0)return;
    // The returned ID must match the exact allocation this host made.
    int returned=data==null?pendingWidget:data.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID,pendingWidget);
+   if(result!=RESULT_OK||returned!=pendingWidget){dropWidget(null);return;}
+   placeWidget(request==WIDGET_CONFIG);
+ }
+ private void placeWidget(boolean ready){
    AppWidgetProviderInfo info=widgetManager.getAppWidgetInfo(pendingWidget);
-   if(result!=RESULT_OK||returned!=pendingWidget||info==null){deleteWidget(pendingWidget);pendingWidget=-1;return;}
-   if(request==WIDGET_PICK&&info.configure!=null){
-     try{widgetHost.startAppWidgetConfigureActivityForResult(this,pendingWidget,0,WIDGET_CONFIG,null);return;}
-     catch(RuntimeException failure){deleteWidget(pendingWidget);pendingWidget=-1;Toast.makeText(this,"Widget configuration unavailable",Toast.LENGTH_SHORT).show();return;}
+   if(info==null){dropWidget("Android did not add this widget. Try another one.");return;}
+   if(!ready&&WidgetOrder.mustAsk(info.configure!=null,info.widgetFeatures)){
+     // From Android 14 on, an app says itself that a page it opens for another app may come to the front.
+     Bundle front=android.os.Build.VERSION.SDK_INT<34?null:android.app.ActivityOptions.makeBasic().setPendingIntentBackgroundActivityStartMode(android.app.ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED).toBundle();
+     try{widgetHost.startAppWidgetConfigureActivityForResult(this,pendingWidget,0,WIDGET_CONFIG,front);}
+     catch(RuntimeException failure){dropWidget("This widget could not open its settings. Try another one.");}
+     return;
    }
    int previous=activeWidget();
    getSharedPreferences("mission_widget",0).edit().putInt("id",pendingWidget).apply();
@@ -200,7 +213,7 @@ public final class MainActivity extends Activity {
  private View missionStatus(){
    LinearLayout panel=vertical();panel.setPadding(dp(14),dp(8),dp(14),dp(8));panel.setBackground(favoriteSurface(false));
    LinearLayout top=horizontal();TextView title=fit("HOME NODE",11,9,MUTED);title.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);title.setLetterSpacing(.12f);top.addView(title,new LinearLayout.LayoutParams(0,dp(32),1));
-   TextView edit=text(activeWidget()<0||widgetManager.getAppWidgetInfo(activeWidget())==null?"+ Add widget":"Edit widget",12,SILVER);edit.setMinimumHeight(dp(40));edit.setMaxLines(1);edit.setContentDescription("Choose a home-node widget provider");edit.setOnClickListener(v->{Haptics.tap(v,false);widgetOptions();});top.addView(edit,new LinearLayout.LayoutParams(-2,dp(40)));panel.addView(top);
+   TextView edit=text(activeWidget()<0||widgetManager.getAppWidgetInfo(activeWidget())==null?"+ Add widget":"Edit widget",12,SILVER);edit.setMinimumHeight(dp(40));edit.setMaxLines(1);edit.setContentDescription("Choose a widget for your home node");edit.setOnClickListener(v->{Haptics.tap(v,false);widgetOptions();});top.addView(edit,new LinearLayout.LayoutParams(-2,dp(40)));panel.addView(top);
    int id=activeWidget();AppWidgetProviderInfo info=id>=0?widgetManager.getAppWidgetInfo(id):null;
    if(info!=null&&widgetHost!=null){
      try{AppWidgetHostView v=widgetHost.createView(this,id,info);panel.addView(v,new LinearLayout.LayoutParams(-1,0,1));v.addOnLayoutChangeListener((w,l,t,r,b,ol,ot,or,ob)->{if(r-l!=or-ol||b-t!=ob-ot){float den=getResources().getDisplayMetrics().density;int width=Math.max(1,Math.round((r-l)/den)),height=Math.max(1,Math.round((b-t)/den));v.updateAppWidgetSize(null,width,height,width,height);}});return panel;}catch(RuntimeException ignored){}

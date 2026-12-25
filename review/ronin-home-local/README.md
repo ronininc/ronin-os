@@ -64,6 +64,7 @@ Introduces shared native glass-style presentation and press/release depth for ap
 - When Android has been told no twice, it stops asking who the Home app is. Ronin then opens Android's own list of Home apps instead of doing nothing.
 - Faster with many apps: names and icons are read once and again only after an app was updated, icons load beside the screen instead of before it, and an update in the background no longer redraws Home when nothing you see has changed.
 - Large text in Android's settings no longer cuts off app names.
+- **+ Add widget opens Ronin's own list.** Android's list ends by itself on Android 15 when one of the system's own icons cannot be read, so nothing opened there. A widget of a Ronin app, for your home computer, stands first. Android still asks, with a button of its own, before Ronin may show one, and a widget that needs no setup is there at once.
 - Keyboard: symbols, capitals and emoji stay up in apps that start their text field again after every letter, and keys are lower when the phone lies on its side.
 
 ### Build, try and release
