@@ -135,7 +135,7 @@ public final class MainActivity extends Activity {
    android.view.WindowMetrics wm=getWindowManager().getCurrentWindowMetrics();
    android.graphics.Insets wi=wm.getWindowInsets().getInsetsIgnoringVisibility(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());
    float den=getResources().getDisplayMetrics().density;int w=Math.round((wm.getBounds().width()-wi.left-wi.right)/den),h=Math.round((wm.getBounds().height()-wi.top-wi.bottom)/den);
-   side=GridFit.side(w,h);cols=GridFit.columns(prefs.getInt("columns",4),w-34-(side?85:0));
+   side=GridFit.side(w,h);cols=prefs.contains("columns")&&!side?Math.max(3,Math.min(5,prefs.getInt("columns",4))):GridFit.columns(prefs.getInt("columns",4),w-34-(side?85:0));
    rows=GridFit.rows(h,side?77:145,65+Math.round(nameHeight/den));int per=rows*cols;
    homeApps.clear();homeApps.addAll(apps);
    if(getSharedPreferences("shortcut_slots",0).getBoolean("hidePinned",false)){
