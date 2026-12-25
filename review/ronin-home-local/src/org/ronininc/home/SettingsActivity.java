@@ -11,13 +11,17 @@ import android.view.*;
 import android.widget.*;
 
 public final class SettingsActivity extends Activity {
+ static final String EDIT_TRAY="org.ronininc.home.EDIT_TRAY";
+ private ScrollView scroll;
  private LinearLayout body,section;
  private android.graphics.Bitmap backdrop;
  private static final int PHOTO_PICK=741;
  private boolean importing;
  private static final int SILVER=0xffe5e5e5, MUTED=0xffa9a9a9;
  private int dp(float n){return Math.round(n*getResources().getDisplayMetrics().density);}
- @Override public void onCreate(Bundle b){super.onCreate(b);getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER);backdrop=WallpaperStore.read(this);safeRender();}
+ @Override public void onCreate(Bundle b){super.onCreate(b);getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER);editTray(b==null?getIntent():null);}
+ @Override protected void onNewIntent(Intent i){super.onNewIntent(i);editTray(i);}
+ private void editTray(Intent i){String side=i==null?null:i.getStringExtra(EDIT_TRAY);if("left".equals(side)||"right".equals(side))editSlots(side);}
  @Override protected void onResume(){super.onResume();backdrop=WallpaperStore.read(this);safeRender();}
  private GradientDrawable shape(int top,int bottom,int edge,int radius){GradientDrawable d=new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{top,bottom});d.setCornerRadius(dp(radius));d.setStroke(dp(1),edge);return d;}
  private TextView text(String s,int size,int color){TextView t=new TextView(this);t.setText(s);t.setTextSize(size);t.setTextColor(color);return t;}
@@ -30,9 +34,10 @@ public final class SettingsActivity extends Activity {
    }
  }
  private void render(){
+   int keep=scroll==null?0:scroll.getScrollY();
    LinearLayout root=new LinearLayout(this);root.setOrientation(1);root.setBackgroundColor(0x99000000);
    root.setOnApplyWindowInsetsListener((v,in)->{android.graphics.Insets i=in.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());v.setPadding(dp(20)+i.left,dp(12)+i.top,dp(20)+i.right,dp(12)+i.bottom);return in;});
-   ScrollView scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.setVerticalScrollBarEnabled(false);body=new LinearLayout(this);body.setOrientation(1);scroll.addView(body);root.addView(scroll,new LinearLayout.LayoutParams(-1,-1));
+   scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.setVerticalScrollBarEnabled(false);body=new LinearLayout(this);body.setOrientation(1);scroll.addView(body);root.addView(scroll,new LinearLayout.LayoutParams(-1,-1));
    FrameLayout canvas=new FrameLayout(this);if(backdrop!=null){ImageView photo=new ImageView(this);photo.setImageBitmap(backdrop);photo.setScaleType(ImageView.ScaleType.CENTER_CROP);photo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);canvas.addView(photo,new FrameLayout.LayoutParams(-1,-1));}canvas.addView(root,new FrameLayout.LayoutParams(-1,-1));setContentView(canvas);root.requestApplyInsets();
    TextView back=text("‹  Home",16,MUTED);back.setPadding(0,dp(10),0,dp(12));MotionFX.press(back,false);back.setOnClickListener(v->{Haptics.tap(v,false);finish();});body.addView(back);
    TextView brand=text("R O N I N",13,MUTED);body.addView(brand);
@@ -73,7 +78,9 @@ public final class SettingsActivity extends Activity {
    row("Open protection app","Open your selected installed app",()->ProtectionProvider.open(this));
    row("Android VPN status",ProtectionProvider.networkState(this),()->open(new Intent(Settings.ACTION_VPN_SETTINGS)));
    row("Protection evidence","PQC and firewall coverage not independently verified",()->new AlertDialog.Builder(this).setTitle("Protection evidence").setMessage("Ronin Home can launch your selected protection provider and read Android’s active network transport. It does not install, configure or run protection commands. Android’s VPN status alone cannot prove firewall coverage, encryption or post-quantum security. Configure the provider and always-on VPN in their own authorized interfaces.").setPositiveButton("Close",null).show());
-   group("ABOUT");row("Ronin Home","1.14 · native Android launcher",()->new AlertDialog.Builder(this).setTitle("Ronin Home 1.14").setMessage("Runs locally. Custom background is stored privately. Home-node status requires an installed Android widget provider. Selected emoji art: Microsoft Fluent Emoji (MIT); Unicode fallback for other emoji.").setPositiveButton("Close",null).show());
+   group("ABOUT");row("Ronin Home","1.15 · native Android launcher",()->new AlertDialog.Builder(this).setTitle("Ronin Home 1.15").setMessage("Runs locally. Custom background is stored privately. Home-node status requires an installed Android widget provider. Selected emoji art: Microsoft Fluent Emoji (MIT); Unicode fallback for other emoji.").setPositiveButton("Close",null).show());
+   // Changing one setting redraws the list; stay where the owner was reading.
+   if(keep>0){ScrollView now=scroll;now.addOnLayoutChangeListener(new View.OnLayoutChangeListener(){@Override public void onLayoutChange(View v,int l,int t,int r,int b,int ol,int ot,int or,int ob){v.removeOnLayoutChangeListener(this);now.scrollTo(0,keep);}});}
  }
  private void pickBackground(){
    if(importing)return;
