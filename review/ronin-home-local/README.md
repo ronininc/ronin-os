@@ -81,3 +81,25 @@ Introduces shared native glass-style presentation and press/release depth for ap
 - Existing Home identity and published APK unchanged. Flagship predictive language models, learned autocorrection, glide/QuickPath, cloud GIF search, and clipboard history are not implemented. Device acceptance and release-signing are separate gates.
 
 Studio emulator viewport/runtime receipt: [EMULATOR-1.16-RECEIPT.md](build-review/EMULATOR-1.16-RECEIPT.md). This is synthetic, isolated QA, not physical-phone or production signer acceptance.
+
+## Home edit mode — 1.17 test-copy candidate
+
+On an app-grid page, hold an icon until all icons on the current page begin
+the small iPhone-inspired jiggle and corner remove controls appear. Without
+lifting, move the held icon onto the left/right half of a target icon (before/
+after), or hold on a side edge to turn pages. Release to reorder; the rest of
+the grid compacts and shifts. You can also use the icon's edit menu and
+accessibility Move earlier/Move later actions. Tap Done or Back to leave
+editing. Motion is disabled when Android or Ronin Home reduces motion.
+The corner button has an independent 48dp target and remains stable during
+the visual icon animation.
+
+The X opens a distinct choice: remove only that component from Home while
+keeping the app installed and in search; or, for an eligible third-party app,
+request Android's own uninstall confirmation. System apps never receive an
+uninstall option and Ronin Settings cannot be hidden. Favorites, shortcuts,
+the keyboard, launcher identity and existing appearance settings are not
+reset. Long-press a hidden app in Search and choose Add back to Home to return
+it to its saved position. This does not change favorite/dock placement.
+The test candidate is package org.ronininc.home.test, code18; the production
+update requires the original release key and remains unpublished.
