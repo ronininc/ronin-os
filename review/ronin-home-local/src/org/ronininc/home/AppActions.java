@@ -21,7 +21,7 @@ final class AppActions {
  /** extra is an optional last choice, such as changing favorites. */
  static AlertDialog menu(Activity c,ResolveInfo a,String extra,Runnable extraAction){
   ArrayList<String> names=new ArrayList<>();ArrayList<Runnable> actions=new ArrayList<>();
-  if(canDelete(c,a)){names.add("Delete app");actions.add(()->delete(c,a));names.add("App info");}
+  if(canDelete(c,a)){names.add("Uninstall app (Android confirmation)");actions.add(()->delete(c,a));names.add("App info");}
   else names.add(a.activityInfo.packageName.equals(c.getPackageName())?"App info":"App info · built in, can only be turned off");
   actions.add(()->info(c,a));
   if(extra!=null){names.add(extra);actions.add(extraAction);}

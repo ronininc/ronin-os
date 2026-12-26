@@ -107,3 +107,19 @@ Ronin Inc charges when you want us to set things up and configure them for you.
 ## License
 
 Ronin Inc.'s launcher code is licensed under [Apache License 2.0](LICENSE). See [NOTICE](NOTICE). Commercial and noncommercial use, modification and redistribution are permitted under the license's terms. Bundled Microsoft Fluent Emoji artwork remains [MIT-licensed](review/ronin-home-local/assets/emoji/LICENSE.txt); [asset provenance](review/ronin-home-local/assets/emoji/SOURCE.json) is included. Other third-party components retain their own licenses. The launcher license does not extend to separately distributed Studio services, Kingmaker or Solomon backends, model weights or private release tooling.
+
+### 1.17 source / separate test-copy QA (not a public release)
+
+Hold an app-grid icon until it jiggles and corner X buttons appear, keep
+holding and drag directly to another icon, then let go to reorder. The other
+icons shift into place. Hold at a screen side to turn to another app page while
+dragging. Tap **Done** or Back to finish. The arrangement persists in Home's
+existing order preference. Tap an X to explicitly choose **Remove from Home
+(keep installed)** or, where Android allows it, **Uninstall app (Android
+confirmation)**. Search can find hidden apps and its long-press menu offers
+**Add back to Home**. Android system apps and Ronin Settings retain their
+appropriate protection. The visual jiggle follows Android's reduced-motion
+setting and Home's own motion preference. The existing production package,
+permissions, keyboard and published download are unchanged.
+
+See [the 1.17 isolated emulator receipt](review/ronin-home-local/build-review/EMULATOR-1.17-RECEIPT.md).
