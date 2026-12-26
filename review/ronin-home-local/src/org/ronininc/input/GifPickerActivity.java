@@ -10,7 +10,7 @@ import java.util.UUID;
 /** User-selected local GIF only. No network search, no filesystem traversal. */
 public final class GifPickerActivity extends Activity {
  static final int MAX=10*1024*1024;
- @Override protected void onCreate(Bundle b){super.onCreate(b);if(b==null){Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.addCategory(Intent.CATEGORY_OPENABLE);i.setType("image/gif");try{startActivityForResult(i,81);}catch(android.content.ActivityNotFoundException e){Toast.makeText(this,"No file picker",Toast.LENGTH_SHORT).show();finish();}}}
+ @Override protected void onCreate(Bundle b){super.onCreate(b);if(b==null){Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.addCategory(Intent.CATEGORY_OPENABLE);i.setType("image/gif");i.putExtra(Intent.EXTRA_LOCAL_ONLY,true);i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);try{startActivityForResult(i,81);}catch(android.content.ActivityNotFoundException e){Toast.makeText(this,"No file picker",Toast.LENGTH_SHORT).show();finish();}}}
  @Override protected void onActivityResult(int request,int result,Intent data){
   super.onActivityResult(request,result,data);
   if(request==81&&result==RESULT_OK&&data!=null&&data.getData()!=null){

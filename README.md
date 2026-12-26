@@ -52,12 +52,14 @@ Third-party app icons in screenshots are supplied by installed Android apps, not
 - Native Android input method, enabled and selected using Android's standard settings.
 - Obsidian keys with silver lettering or the inverse silver-on-black style.
 - Inverted keypress colors and responsive press states, letters, symbols, number and phone layouts, Unicode emoji and included Microsoft Fluent Emoji artwork.
-- Local GIF picker and explicit insertion in editors that support GIF content. No cloud GIF search, input-history collection, clipboard monitoring or text personalization. Predictive typing is not included in this build.
+- Local GIF picker and explicit insertion in editors that support GIF content. No cloud GIF search, input-history collection, clipboard monitoring or text personalization.
+- In the 1.16 **source candidate**, language layouts include English, Spanish, French and German; hold the globe for options and one-handed layout. Local optional completion comes from a small static vocabulary and only the current composed word. No automatic correction, learned dictionary or swipe-to-type is claimed.
+- The candidate utility row has language, edit/clipboard, on-device dictation, offline Read and lower-keyboard actions. The keyboard delegates explicit cut/copy/paste to the active editor, never reads the clipboard or records history. Dictation asks for Android microphone permission only after a Mic tap and uses Android’s on-device recognizer exclusively. Read requires an explicit selection and an installed offline TTS voice; it never sends text to a network voice. Dictation, selection read, rich content and editing tools are withheld in password/private fields.
 
 ### Protection and device settings
 - Opens real Android default Home, keyboard, security, network/VPN, wallpaper, system update and vibration settings.
 - Choose an already installed protection provider and open its own interface. Displays a read-only view of Android's active network VPN transport.
-- **This APK is a launcher, not a replacement for Android firmware or its security model.** It requests only `VIBRATE`, `ACCESS_NETWORK_STATE` and, from 1.15, `REQUEST_DELETE_PACKAGES` (so that holding an app can offer Android's own uninstall question). It has no `INTERNET` permission, and does not activate a device-wide firewall, PQC encryption or private remote network.
+- **This APK is a launcher, not a replacement for Android firmware or its security model.** It requests only `VIBRATE`, `ACCESS_NETWORK_STATE` and, from 1.15, `REQUEST_DELETE_PACKAGES` (so that holding an app can offer Android's own uninstall question). The 1.16 source candidate additionally declares `RECORD_AUDIO` for microphone permission requested after an explicit Mic tap. It has no `INTERNET` permission, and does not activate a device-wide firewall, PQC encryption or private remote network.
 
 ## Get started
 
