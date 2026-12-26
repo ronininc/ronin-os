@@ -31,11 +31,12 @@ public final class KeyboardPolicyTest {
   is(KeyboardPolicy.alternatives("j",en).isEmpty(),"no fake alternate");
   is(KeyboardPolicy.symbolRows(false)[0].equals("1234567890"),"digits");
   is(KeyboardPolicy.symbolRows(true)[1].contains("€"),"alternate currency");
-  is(KeyboardPolicy.bottomSafePx(0,24,3)==27,"zero-inset nav safe floor");
-  is(KeyboardPolicy.bottomSafePx(36,24,3)==39,"actual nav insets honored");
-  is(KeyboardPolicy.bottomSafePx(-1,24,3)==27,"invalid inset clamped");
+  is(KeyboardPolicy.bottomSafePx(0,KeyboardPolicy.navigationFloorDp(800),4)==46,"zero-inset safe floor covers system IME globe/dismiss controls");
+  is(KeyboardPolicy.bottomSafePx(52,KeyboardPolicy.navigationFloorDp(800),4)==56,"larger actual nav insets honored");
+  is(KeyboardPolicy.bottomSafePx(-1,KeyboardPolicy.navigationFloorDp(800),4)==46,"invalid inset clamped");
   is(KeyboardPolicy.keyHeight(800)>=44,"portrait tap height");
   is(KeyboardPolicy.keyHeight(350)<KeyboardPolicy.keyHeight(800),"landscape compact");
+  is(4*KeyboardPolicy.keyHeight(320)+KeyboardPolicy.suggestionHeight(320)+KeyboardPolicy.utilityHeight(320)+KeyboardPolicy.navigationFloorDp(320)+8<=192,"320dp landscape leaves at least 128dp editor");
   is(KeyboardPolicy.handMode(-1)==KeyboardPolicy.FULL,"invalid hand mode");
   is(KeyboardPolicy.handMode(KeyboardPolicy.LEFT)==KeyboardPolicy.LEFT,"one-hand left");
   is(KeyboardPolicy.cursorSteps(41,12)==3,"cursor right");
@@ -43,7 +44,7 @@ public final class KeyboardPolicyTest {
   is(KeyboardPolicy.cursorSteps(1000,12)==8,"cursor bounded");
   is(KeyboardPolicy.cursorSteps(Float.NaN,12)==0,"invalid cursor input");
   is(KeyboardPolicy.cursorSteps(1,0)==0,"invalid cursor unit");
-  is(LocalSuggestions.forPrefix("hel",en).contains("help"),"English completion");
+  is(LocalSuggestions.forPrefix("hel",en).contains("help")&&LocalSuggestions.forPrefix("hel",en).contains("hello"),"English completion");
   is(LocalSuggestions.forPrefix("Hol",es).contains("Hola"),"Spanish case completion");
   is(LocalSuggestions.forPrefix("bon",fr).contains("bonjour"),"French completion");
   is(LocalSuggestions.forPrefix("hal",de).contains("hallo"),"German completion");

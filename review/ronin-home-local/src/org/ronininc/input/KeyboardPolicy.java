@@ -59,9 +59,10 @@ final class KeyboardPolicy {
         }
         return upper?result.toUpperCase(language.locale()):result;
     }
-    static int keyHeight(int displayHeightDp){return displayHeightDp<480?34:48;}
-    static int utilityHeight(int displayHeightDp){return displayHeightDp<480?32:40;}
-    static int suggestionHeight(int displayHeightDp){return displayHeightDp<480?26:32;}
+    static int keyHeight(int displayHeightDp){return displayHeightDp<360?26:displayHeightDp<480?32:48;}
+    static int utilityHeight(int displayHeightDp){return displayHeightDp<360?26:displayHeightDp<480?30:40;}
+    static int navigationFloorDp(int displayHeightDp){return displayHeightDp<480?36:42;}
+    static int suggestionHeight(int displayHeightDp){return displayHeightDp<360?18:displayHeightDp<480?22:32;}
     /** Always leave a real utility row above the OS home gesture area, even when the IME is given zero insets. */
     static int bottomSafePx(int navigationInsetPx,int densityFloorPx,int marginPx){
         return Math.max(Math.max(0,navigationInsetPx),Math.max(0,densityFloorPx))+Math.max(0,marginPx);

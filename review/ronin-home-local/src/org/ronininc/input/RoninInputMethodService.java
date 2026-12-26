@@ -66,7 +66,7 @@ public final class RoninInputMethodService extends InputMethodService {
    }
    // The IME sometimes receives zero nav-bar inset even while Android overlays its gesture pill.
    // Reserve a real navigation-safe floor below the utility row, independent of the symbol keys.
-   pad.setPadding(dp(3)+left,dp(4),dp(3)+right,KeyboardPolicy.bottomSafePx(bottom,dp(24),dp(3)));
+   pad.setPadding(dp(3)+left,dp(4),dp(3)+right,KeyboardPolicy.bottomSafePx(bottom,dp(KeyboardPolicy.navigationFloorDp(heightDp())),dp(4)));
  }
  @Override public boolean onEvaluateFullscreenMode(){return false;}
  @Override public boolean onEvaluateInputViewShown(){return super.onEvaluateInputViewShown();}
@@ -161,7 +161,8 @@ public final class RoninInputMethodService extends InputMethodService {
  private void render(){
    if(pad==null)return;
    silver=getSharedPreferences("appearance",0).getBoolean("silverKeys",false);pad.removeAllViews();
-   pad.setBackground(org.ronininc.home.MotionFX.glass(this,16,false));
+   // An opaque charcoal base keeps silver labels legible on white and colored editors.
+   pad.setBackground(surface(0xff242427,0xff09090b,0xff414145,16));
    LinearLayout widthRow=new LinearLayout(this);widthRow.setOrientation(LinearLayout.HORIZONTAL);
    pad.addView(widthRow,new LinearLayout.LayoutParams(-1,-2));
    keys=new LinearLayout(this);keys.setOrientation(LinearLayout.VERTICAL);
@@ -202,7 +203,7 @@ public final class RoninInputMethodService extends InputMethodService {
    LinearLayout bottom=row();
    if(!numberField&&!phoneField){
      key(bottom,digits?"ABC":"123","Switch letters and symbols",1.2f,()->{commitBoundary();digits=!digits;caps=false;capsLock=false;more=false;render();},false,false);
-     if(rich)key(bottom,"☺","Emoji and GIF",.85f,()->openPanel(Panel.EMOJI),false,false);
+     if(rich)key(bottom,"☺︎","Emoji and GIF",.85f,()->openPanel(Panel.EMOJI),false,false);
      key(bottom,",","Comma",.68f,()->typeSymbol(","),false,false);
      spaceKey=key(bottom,"space "+language.shortName,"Space, hold and drag to move cursor",3.7f,this::space,false,false);
      cursorTrackpad(spaceKey);
@@ -222,7 +223,9 @@ public final class RoninInputMethodService extends InputMethodService {
  }
  private void renderUtility(){
    LinearLayout utility=row();
-   TextView globe=key(utility,"🌐 "+language.shortName,"Language, hold for language and keyboard options",1.32f,()->language(language.next()),false,true);
+   TextView globe=key(utility,language.shortName,"Language, hold for language and keyboard options",1.32f,()->language(language.next()),false,true);
+   GlobeIcon globeIcon=new GlobeIcon(dp(18),silver);globeIcon.setBounds(0,0,dp(18),dp(18));
+   globe.setCompoundDrawables(globeIcon,null,null,null);globe.setCompoundDrawablePadding(dp(4));
    globe.setOnLongClickListener(v->{showLanguageOptions(globe);return true;});
    if(rich){
      key(utility,panel==Panel.EDIT?"ABC":"Edit","Editing, clipboard and cursor controls",1.15f,()->openPanel(panel==Panel.EDIT?Panel.KEYS:Panel.EDIT),panel==Panel.EDIT,true);
@@ -411,7 +414,7 @@ public final class RoninInputMethodService extends InputMethodService {
    suggestions.removeAllViews();
    if(!voiceStatus.isEmpty()){
      TextView state=new TextView(this);state.setText(voiceStatus);state.setGravity(Gravity.CENTER);state.setTextColor(0xffeaeaea);
-     state.setTextSize(12);state.setMaxLines(1);state.setEllipsize(android.text.TextUtils.TruncateAt.END);
+     state.setTextSize(12);state.setIncludeFontPadding(false);state.setMaxLines(1);state.setEllipsize(android.text.TextUtils.TruncateAt.END);
      suggestions.addView(state,new LinearLayout.LayoutParams(-1,dp(KeyboardPolicy.suggestionHeight(heightDp()))));return;
    }
    if(canSuggest&&panel==Panel.KEYS&&!composing.isEmpty()){
@@ -419,7 +422,7 @@ public final class RoninInputMethodService extends InputMethodService {
      for(String word:possibilities)keyFace(suggestions,word,"Complete "+word,1,()->chooseSuggestion(word),false,KeyboardPolicy.suggestionHeight(heightDp()));
      if(!possibilities.isEmpty())return;
    }
-   TextView empty=new TextView(this);empty.setGravity(Gravity.CENTER);empty.setTextColor(0xffa7a7a7);empty.setTextSize(11);
+   TextView empty=new TextView(this);empty.setGravity(Gravity.CENTER);empty.setTextColor(0xffd1d1d5);empty.setTextSize(11);empty.setIncludeFontPadding(false);
    empty.setText(canSuggest?"On-device suggestions · " + language.shortName:"Local keyboard · "+language.shortName);
    suggestions.addView(empty,new LinearLayout.LayoutParams(-1,dp(KeyboardPolicy.suggestionHeight(heightDp()))));
  }
@@ -439,7 +442,7 @@ public final class RoninInputMethodService extends InputMethodService {
    accents=new PopupWindow(options,wide,dp(48),true);accents.setOutsideTouchable(true);
    int[] at=new int[2];anchor.getLocationOnScreen(at);
    int x=Math.max(0,Math.min(at[0],getResources().getDisplayMetrics().widthPixels-wide));
-   try{accents.showAtLocation(pad,Gravity.TOP|Gravity.LEFT,x,Math.max(dp(4),at[1]-dp(49)));}
+   try{accents.showAsDropDown(anchor,x-at[0],-anchor.getHeight()-dp(50),Gravity.LEFT);}
    catch(RuntimeException e){closeAccents();return false;}
    return true;
  }
@@ -451,7 +454,10 @@ public final class RoninInputMethodService extends InputMethodService {
  }
  private TextView keyFace(LinearLayout row,String label,String description,float weight,Runnable action,boolean active,int height){
    TextView key=new TextView(this);key.setText(label);key.setContentDescription(description);
-   key.setTextSize(label.codePointCount(0,label.length())==1?21:label.length()>7?11:13);key.setTypeface(Typeface.create("sans-serif-medium",0));
+   int wanted=label.codePointCount(0,label.length())==1?Math.min(21,height-10):label.length()>7?11:height<=26?12:13;
+   key.setTextSize(wanted);key.setIncludeFontPadding(false);
+   key.setAutoSizeTextTypeUniformWithConfiguration(8,wanted,1,android.util.TypedValue.COMPLEX_UNIT_SP);
+   key.setTypeface(Typeface.create("sans-serif-medium",0));
    key.setGravity(Gravity.CENTER);key.setSingleLine();key.setEllipsize(android.text.TextUtils.TruncateAt.END);
    key.setClickable(true);key.setFocusable(true);key.setActivated(active);key.setPadding(dp(1),0,dp(1),0);
    int[][] states={{android.R.attr.state_pressed},{android.R.attr.state_activated},{android.R.attr.state_focused},{}};
@@ -459,7 +465,7 @@ public final class RoninInputMethodService extends InputMethodService {
    d.addState(states[0],silver?dark:light);d.addState(states[1],silver?dark:light);
    d.addState(states[2],surface(silver?0xfff1f1f1:0xff303030,silver?0xffbfbfbf:0xff111111,0xff969696,8));d.addState(states[3],silver?light:dark);
    // Insets are drawable gutters, not dead touch margins; the whole cell receives taps.
-   key.setBackground(new InsetDrawable(d,dp(2),dp(2),dp(2),dp(3)));
+   key.setBackground(new InsetDrawable(d,dp(2),dp(2),dp(2),dp(3)));key.setPadding(dp(1),0,dp(1),0);
    int fg=silver?0xff080808:0xfff2f2f2,inv=silver?0xffededed:0xff080808;key.setTextColor(new ColorStateList(states,new int[]{inv,inv,fg,fg}));
    row.addView(key,new LinearLayout.LayoutParams(0,dp(height),weight));
    key.setOnClickListener(v->action.run());
