@@ -19,7 +19,7 @@ public final class SettingsActivity extends Activity {
  private boolean importing;
  private static final int SILVER=0xffe5e5e5, MUTED=0xffa9a9a9;
  private int dp(float n){return Math.round(n*getResources().getDisplayMetrics().density);}
- @Override public void onCreate(Bundle b){super.onCreate(b);getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER);editTray(b==null?getIntent():null);}
+ @Override public void onCreate(Bundle b){super.onCreate(b);getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER);getWindow().setDecorFitsSystemWindows(false);getWindow().setNavigationBarContrastEnforced(false);editTray(b==null?getIntent():null);}
  @Override protected void onNewIntent(Intent i){super.onNewIntent(i);editTray(i);}
  private void editTray(Intent i){String side=i==null?null:i.getStringExtra(EDIT_TRAY);if("left".equals(side)||"right".equals(side))editSlots(side);}
  @Override protected void onResume(){super.onResume();backdrop=WallpaperStore.read(this);safeRender();}
@@ -37,7 +37,7 @@ public final class SettingsActivity extends Activity {
    int keep=scroll==null?0:scroll.getScrollY();
    LinearLayout root=new LinearLayout(this);root.setOrientation(1);root.setBackgroundColor(0x99000000);
    root.setOnApplyWindowInsetsListener((v,in)->{android.graphics.Insets i=in.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());v.setPadding(dp(20)+i.left,dp(12)+i.top,dp(20)+i.right,dp(12)+i.bottom);return in;});
-   scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.setVerticalScrollBarEnabled(false);body=new LinearLayout(this);body.setOrientation(1);scroll.addView(body);root.addView(scroll,new LinearLayout.LayoutParams(-1,-1));
+   scroll=new ScrollView(this);scroll.setDefaultFocusHighlightEnabled(false);scroll.setFillViewport(true);scroll.setVerticalScrollBarEnabled(false);body=new LinearLayout(this);body.setOrientation(1);scroll.addView(body);root.addView(scroll,new LinearLayout.LayoutParams(-1,-1));
    FrameLayout canvas=new FrameLayout(this);if(backdrop!=null){ImageView photo=new ImageView(this);photo.setImageBitmap(backdrop);photo.setScaleType(ImageView.ScaleType.CENTER_CROP);photo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);canvas.addView(photo,new FrameLayout.LayoutParams(-1,-1));}canvas.addView(root,new FrameLayout.LayoutParams(-1,-1));setContentView(canvas);root.requestApplyInsets();
    TextView back=text("‹  Home",16,MUTED);back.setPadding(0,dp(10),0,dp(12));MotionFX.press(back,false);back.setOnClickListener(v->{Haptics.tap(v,false);finish();});body.addView(back);
    TextView brand=text("R O N I N",13,MUTED);body.addView(brand);
@@ -48,10 +48,12 @@ public final class SettingsActivity extends Activity {
    row("App grid",appearance.getInt("columns",4)+" columns",()->choose("App grid","columns",new String[]{"3 columns","4 columns","5 columns"},new int[]{3,4,5},4));
    row("Icon size",appearance.getInt("iconSize",56)+" dp",()->choose("Icon size","iconSize",new String[]{"Compact","Balanced","Large"},new int[]{46,56,64},56));
    row("App labels",appearance.getBoolean("labels",true)?"Visible":"Hidden",()->{appearance.edit().putBoolean("labels",!appearance.getBoolean("labels",true)).apply();render();});
+   if(getResources().getConfiguration().smallestScreenWidthDp<600)row("Turn sideways",appearance.getBoolean("turn",false)?"On · Home turns with the phone":"Off · Home stays upright",()->{appearance.edit().putBoolean("turn",!appearance.getBoolean("turn",false)).apply();render();});
    row("Keyboard colors",appearance.getBoolean("silverKeys",false)?"Silver keys · black text":"Obsidian keys · silver text",()->new AlertDialog.Builder(this).setTitle("Keyboard colors").setSingleChoiceItems(new String[]{"Obsidian / silver","Silver / obsidian"},appearance.getBoolean("silverKeys",false)?1:0,(d,i)->{appearance.edit().putBoolean("silverKeys",i==1).apply();d.dismiss();render();}).setNegativeButton("Cancel",null).show());
    row("Default Home",HomeRole.held(this)?"Ronin Home is active":"Choose Ronin as your Android launcher",()->HomeRole.request(this));
    row("Home background",WallpaperStore.exists(this)?"Custom photo · tap to replace":"Choose a photo from your phone",this::pickBackground);
    if(WallpaperStore.exists(this))row("Remove custom background","Return to Android’s current wallpaper",()->{if(!importing){WallpaperStore.clear(this);backdrop=null;safeRender();}});
+   row("Pale wallpaper",appearance.getBoolean("veil",true)?"Darkened a little so white names stay readable":"Shown as it is",()->{appearance.edit().putBoolean("veil",!appearance.getBoolean("veil",true)).apply();render();});
    row("Android wallpaper","Use Android’s system wallpaper picker",()->open(new Intent(Intent.ACTION_SET_WALLPAPER)));
    row("App arrangement","Reset only the Ronin app layout",()->new AlertDialog.Builder(this).setTitle("Reset app arrangement?").setNegativeButton("Cancel",null).setPositiveButton("Reset",(d,w)->{getSharedPreferences("MainActivity",0).edit().remove("order").apply();Toast.makeText(this,"Arrangement reset",Toast.LENGTH_SHORT).show();}).show());
    group("SIDE SHORTCUTS");
@@ -78,10 +80,12 @@ public final class SettingsActivity extends Activity {
    row("Open protection app","Open your selected installed app",()->ProtectionProvider.open(this));
    row("Android VPN status",ProtectionProvider.networkState(this),()->open(new Intent(Settings.ACTION_VPN_SETTINGS)));
    row("Protection evidence","PQC and firewall coverage not independently verified",()->new AlertDialog.Builder(this).setTitle("Protection evidence").setMessage("Ronin Home can launch your selected protection provider and read Android’s active network transport. It does not install, configure or run protection commands. Android’s VPN status alone cannot prove firewall coverage, encryption or post-quantum security. Configure the provider and always-on VPN in their own authorized interfaces.").setPositiveButton("Close",null).show());
-   group("ABOUT");row("Ronin Home","1.15 · native Android launcher",()->new AlertDialog.Builder(this).setTitle("Ronin Home 1.15").setMessage("Runs locally. Custom background is stored privately. Home-node status requires an installed Android widget provider. Selected emoji art: Microsoft Fluent Emoji (MIT); Unicode fallback for other emoji.").setPositiveButton("Close",null).show());
+   String version=version();
+   group("ABOUT");row("Ronin Home",version+" · native Android launcher",()->new AlertDialog.Builder(this).setTitle("Ronin Home "+version).setMessage("Runs locally. Custom background is stored privately. Home-node status requires an installed Android widget provider. Selected emoji art: Microsoft Fluent Emoji (MIT); Unicode fallback for other emoji.").setPositiveButton("Close",null).show());
    // Changing one setting redraws the list; stay where the owner was reading.
    if(keep>0){ScrollView now=scroll;now.addOnLayoutChangeListener(new View.OnLayoutChangeListener(){@Override public void onLayoutChange(View v,int l,int t,int r,int b,int ol,int ot,int or,int ob){v.removeOnLayoutChangeListener(this);now.scrollTo(0,keep);}});}
  }
+ private String version(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName.replace("-local","");}catch(android.content.pm.PackageManager.NameNotFoundException|RuntimeException unknown){return "";}}
  private void pickBackground(){
    if(importing)return;
    Intent pick=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
@@ -89,6 +93,7 @@ public final class SettingsActivity extends Activity {
  }
  @Override protected void onActivityResult(int request,int result,Intent data){
    super.onActivityResult(request,result,data);
+   if(request==HomeRole.ASK){if(result!=RESULT_OK)HomeRole.answered(this);return;}
    if(request!=PHOTO_PICK||result!=RESULT_OK||data==null||data.getData()==null||importing)return;
    importing=true;
    android.net.Uri photo=data.getData();Context app=getApplicationContext();
@@ -103,7 +108,7 @@ public final class SettingsActivity extends Activity {
    java.util.List<android.content.pm.ResolveInfo> all=ShortcutSlots.inventory(this);
    String[] names=new String[all.size()];boolean[] checked=new boolean[all.size()];
    java.util.List<String> selected=ShortcutSlots.get(this,side,all);
-   for(int i=0;i<all.size();i++){names[i]=all.get(i).loadLabel(getPackageManager()).toString();checked[i]=selected.contains(ShortcutSlots.id(all.get(i)));}
+   for(int i=0;i<all.size();i++){names[i]=AppLooks.label(this,all.get(i));checked[i]=selected.contains(ShortcutSlots.id(all.get(i)));}
    new AlertDialog.Builder(this).setTitle(side.equals("left")?"Left shortcuts":"Right shortcuts")
     .setMultiChoiceItems(names,checked,(dialog,index,on)->{
       checked[index]=on;

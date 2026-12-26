@@ -4,11 +4,13 @@
 
 Ronin Home is an open-source native Android launcher and keyboard that puts the apps and information you choose at the center of your phone. Its silver-and-black glass-inspired interface combines horizontal app pages, a fixed quick-access dock, customizable shortcuts and a first-page Mission Command dashboard. The launcher operates locally, without requiring an AI account or cloud connection.
 
+<!-- on offer -->
 ## Download Ronin Home 1.14
 
 [**↓ Download the signed Android APK**](https://github.com/ronininc/ronin-os/raw/refs/heads/main/downloads/Ronin-Home.apk)
 
 Android 12 or newer (API 31+) · Package `org.ronininc.home` · Version code 15 · [SHA-256 checksum](downloads/Ronin-Home.apk.sha256) · [Download details](downloads/README.md) · [Apache License 2.0](LICENSE)
+<!-- end -->
 
 ## In action
 
@@ -33,7 +35,7 @@ Third-party app icons in screenshots are supplied by installed Android apps, not
 
 ### Navigation and quick access
 - Horizontally swipeable app pages that track finger movement and settle using distance-based transitions. The pill indicator tracks the selected page.
-- Long-press and drag app icons to reorder them; a final customization page provides access to settings.
+- Long-press and drag app icons to reorder them; a final customization page provides access to settings. From 1.15, holding an app also offers Delete app and App info, and Home follows a tablet, or a phone if you want it to, when it is turned.
 - Persistent glass dock for the native Phone, Messages, Browser and Camera apps. Tapping opens the corresponding app; Ronin does not automatically call, send messages, capture photos or navigate to a website.
 - Swipe up for local app search and swipe down or use Back to return home. Search initially shows no results until a name is typed.
 - Two unfolding edge shortcut trays, up to four installed apps on each side. Optionally hide pinned apps from the regular app grid.
@@ -50,12 +52,14 @@ Third-party app icons in screenshots are supplied by installed Android apps, not
 - Native Android input method, enabled and selected using Android's standard settings.
 - Obsidian keys with silver lettering or the inverse silver-on-black style.
 - Inverted keypress colors and responsive press states, letters, symbols, number and phone layouts, Unicode emoji and included Microsoft Fluent Emoji artwork.
-- Local GIF picker and explicit insertion in editors that support GIF content. No cloud GIF search, input-history collection, clipboard monitoring or text personalization. Predictive typing is not included in this build.
+- Local GIF picker and explicit insertion in editors that support GIF content. No cloud GIF search, input-history collection, clipboard monitoring or text personalization.
+- In the 1.16 **source candidate**, language layouts include English, Spanish, French and German; hold the globe for options and one-handed layout. Local optional completion comes from a small static vocabulary and only the current composed word. No automatic correction, learned dictionary or swipe-to-type is claimed.
+- The candidate utility row has language, edit/clipboard, on-device dictation, offline Read and lower-keyboard actions. The keyboard delegates explicit cut/copy/paste to the active editor, never reads the clipboard or records history. Dictation asks for Android microphone permission only after a Mic tap and uses Android’s on-device recognizer exclusively. Read requires an explicit selection and an installed offline TTS voice; it never sends text to a network voice. Dictation, selection read, rich content and editing tools are withheld in password/private fields.
 
 ### Protection and device settings
 - Opens real Android default Home, keyboard, security, network/VPN, wallpaper, system update and vibration settings.
 - Choose an already installed protection provider and open its own interface. Displays a read-only view of Android's active network VPN transport.
-- **This APK is a launcher, not a replacement for Android firmware or its security model.** It requests only `VIBRATE` and `ACCESS_NETWORK_STATE`, has no `INTERNET` permission, and does not activate a device-wide firewall, PQC encryption or private remote network.
+- **This APK is a launcher, not a replacement for Android firmware or its security model.** It requests only `VIBRATE`, `ACCESS_NETWORK_STATE` and, from 1.15, `REQUEST_DELETE_PACKAGES` (so that holding an app can offer Android's own uninstall question). The 1.16 source candidate additionally declares `RECORD_AUDIO` for microphone permission requested after an explicit Mic tap. It has no `INTERNET` permission, and does not activate a device-wide firewall, PQC encryption or private remote network.
 
 ## Get started
 
@@ -79,7 +83,7 @@ Not everything is proven on a physical phone. The emulator Battery widget report
 
 - [Ronin Home 1.14 source and revision notes](review/ronin-home-local/README.md)
 - [Android launcher implementation](review/ronin-home-local/src)
-- [Local regression tests](review/ronin-home-local/tests)
+- [Local regression tests](review/ronin-home-local/tests), run on every change together with a build: `review/ronin-home-local/build.sh`
 - [Download details and checksum](downloads/README.md)
 
 The repository separately retains Android assistant and native transport source and design references. Those components are not bundled in this Ronin Home APK; see [native source instructions](native/README.md). No Kingmaker or Solomon compute runtime, model weights, private deployment settings, live enrollment or release signing credentials are distributed in the launcher.

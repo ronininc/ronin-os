@@ -16,11 +16,11 @@ final class ProtectionProvider {
  private static String selected(Context c){return c.getSharedPreferences(PREF,0).getString("component","");}
  static String label(Context c){
   String choice=selected(c);ResolveInfo a=ShortcutSlots.resolve(choice,apps(c));
-  return a==null?"Choose your installed protection app":a.loadLabel(c.getPackageManager())+" · selected, not verified";
+  return a==null?"Choose your installed protection app":AppLooks.label(c,a)+" · selected, not verified";
  }
  static void select(Activity a,Runnable changed){
   List<ResolveInfo> list=apps(a);String[] labels=new String[list.size()+1];labels[0]="None";int checked=0;
-  for(int i=0;i<list.size();i++){ResolveInfo ri=list.get(i);labels[i+1]=ri.loadLabel(a.getPackageManager())+" ("+ri.activityInfo.packageName+")";if(ShortcutSlots.id(ri).equals(selected(a)))checked=i+1;}
+  for(int i=0;i<list.size();i++){ResolveInfo ri=list.get(i);labels[i+1]=AppLooks.label(a,ri)+" ("+ri.activityInfo.packageName+")";if(ShortcutSlots.id(ri).equals(selected(a)))checked=i+1;}
   new AlertDialog.Builder(a).setTitle("Choose protection provider").setSingleChoiceItems(labels,checked,(d,i)->{
    String target=i==0?"":ShortcutSlots.id(list.get(i-1));List<ResolveInfo> current=apps(a);
    List<String> allowed=new ArrayList<>();for(ResolveInfo ri:current)allowed.add(ShortcutSlots.id(ri));
@@ -30,7 +30,7 @@ final class ProtectionProvider {
  }
  static void open(Activity a){
   ResolveInfo ri=ShortcutSlots.resolve(selected(a),apps(a));if(ri==null){Toast.makeText(a,"Choose an installed protection app first",Toast.LENGTH_SHORT).show();return;}
-  Intent launch=new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(new ComponentName(ri.activityInfo.packageName,ri.activityInfo.name));
+  Intent launch=new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(new ComponentName(ri.activityInfo.packageName,ri.activityInfo.name)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
   try{a.startActivity(launch);}catch(ActivityNotFoundException|SecurityException failure){Toast.makeText(a,"Selected app unavailable",Toast.LENGTH_SHORT).show();}
  }
  static String networkState(Context c){

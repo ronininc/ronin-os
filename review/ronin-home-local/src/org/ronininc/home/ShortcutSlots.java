@@ -12,12 +12,12 @@ final class ShortcutSlots {
   Intent q=new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER);
   ArrayList<ResolveInfo> result=new ArrayList<>();
   for(ResolveInfo a:c.getPackageManager().queryIntentActivities(q,0))if(eligible(a,c.getPackageName()))result.add(a);
-  result.sort(Comparator.comparing(a->a.loadLabel(c.getPackageManager()).toString(),String.CASE_INSENSITIVE_ORDER));return result;
+  result.sort(Comparator.comparing(a->AppLooks.label(c,a),String.CASE_INSENSITIVE_ORDER));return result;
  }
  static List<String> defaults(Context c,String side,List<ResolveInfo> available){
   List<String> targets=side.equals("left")?List.of("Kingmaker","Hermes","Solomon","OpenBot"):List.of("ChatGPT","Claude","Grok","Muse");
   ArrayList<String> pins=new ArrayList<>();
-  for(String name:targets)for(ResolveInfo a:available){String label=a.loadLabel(c.getPackageManager()).toString();if(label.equalsIgnoreCase(name)||label.toLowerCase(Locale.ROOT).startsWith(name.toLowerCase(Locale.ROOT)+" ")){if(!pins.contains(id(a)))pins.add(id(a));break;}}
+  for(String name:targets)for(ResolveInfo a:available){String label=AppLooks.label(c,a);if(label.equalsIgnoreCase(name)||label.toLowerCase(Locale.ROOT).startsWith(name.toLowerCase(Locale.ROOT)+" ")){if(!pins.contains(id(a)))pins.add(id(a));break;}}
   return pins;
  }
  static List<String> get(Context c,String side,List<ResolveInfo> available){
